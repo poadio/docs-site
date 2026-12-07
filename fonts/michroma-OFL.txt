@@ -1,0 +1,2 @@
+Michroma, Copyright 2011 The Michroma Project Authors (Vernon Adams).
+Licence : SIL Open Font License 1.1 (https://openfontlicense.org). Sous-ensemble latin servi par Google Fonts.
