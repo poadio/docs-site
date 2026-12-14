@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="fr" data-version="0.93"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Flux temps réel · poad docs 0.93</title><meta name="description" content="Des sources qui ne s’arrêtent jamais (GTFS-RT, WebSocket, SSE), écrites au fil de l’eau dans une table du projet et diffusées en temps réel."><link rel="canonical" href="https://docs.poad.io/0.93/fr/flux-temps-reel/"><link rel="alternate" hreflang="en" href="/0.93/en/flux-temps-reel/"><link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png"><link rel="apple-touch-icon" href="/brand/icon-180.png"><meta name="theme-color" content="#0b1220"><script>
+      // Thème avant le premier rendu (pas d'éclair clair) : choix mémorisé, sinon préférence du système.
+      (function () {
+        var s = null;
+        try { s = localStorage.getItem('poad-docs-theme'); } catch (e) {}
+        var dark = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('theme-dark', dark);
+      })();
+    </script><link rel="stylesheet" href="/_astro/Base.DC1PJVYi.css"></head><body><a class="skip" href="#content">Aller au contenu</a><header class="top"><button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav" data-menu><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M4 6h16M4 18h16"/></svg></button><a class="brand" href="/0.93/fr/" aria-label="Accueil de la documentation"><picture><source srcset="/brand/icon-64.webp" type="image/webp"><img src="/brand/icon-192.png" width="30" height="30" alt=""></picture><span class="wordmark">POAD</span><span class="brand-docs">docs</span></a><button class="search-btn" type="button" data-search-open aria-haspopup="dialog"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-btn__label">Rechercher</span><kbd>⌘K</kbd></button><div class="top-actions"><a class="top-link" href="https://ui.poad.io/" title="Composants UI"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/></svg><span>Composants UI</span></a><details class="pick" data-pick="version"><summary aria-label="Version"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></svg><span>0.93</span><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="pick__list" role="list"><li><a href="/0.93/fr/flux-temps-reel/" aria-current="true"><b>0.93</b><small>engine 0.93.x · actuelle</small></a></li></ul></details><details class="pick" data-pick="lang"><summary aria-label="Langue"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg><span>FR</span><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul class="pick__list" role="list"><li><a href="/0.93/fr/flux-temps-reel/" hreflang="fr" lang="fr" aria-current="true" data-lang-link="fr"><b>Français</b><small>FR</small></a></li><li><a href="/0.93/en/flux-temps-reel/" hreflang="en" lang="en" data-lang-link="en"><b>English</b><small>EN</small></a></li></ul></details><button class="icon-btn" type="button" aria-label="Thème clair ou sombre" title="Thème clair ou sombre" data-theme-toggle><span class="when-light"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="when-dark"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button></div></header><div class="shell"><nav id="nav" class="nav" aria-label="Sujets"><ul role="list"><li><a href="/0.93/fr/demarrer/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg><span>Démarrer</span></a></li><li><a href="/0.93/fr/base-de-donnees/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg><span>Base de données</span></a></li><li><a href="/0.93/fr/authentification/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Authentification</span></a></li><li><a href="/0.93/fr/stockage/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></svg><span>Stockage</span></a></li><li><a href="/0.93/fr/fonctions/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>Fonctions</span></a></li><li><a href="/0.93/fr/flows/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg><span>Flows</span></a></li><li><a href="/0.93/fr/flux-temps-reel/" aria-current="page"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.859a10 10 0 0 1 14 0M8.5 16.429a5 5 0 0 1 7 0"/></svg><span>Flux temps réel</span></a></li><li><a href="/0.93/fr/api-publiee/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>API publiée</span></a></li><li><a href="/0.93/fr/connecteurs/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a6 6 0 0 1-12 0V8z"/></svg><span>Connecteurs</span></a></li><li><a href="/0.93/fr/variables-et-credentials/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5"/></svg><span>Variables et connexions</span></a></li><li><a href="/0.93/fr/assistants/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a6 6 0 0 1-12 0V8z"/></svg><span>Assistants (MCP)</span></a></li><li><a href="/0.93/fr/code-mode/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg><span>Code Mode (MCP)</span></a></li><li><a href="/0.93/fr/journaux/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg><span>Journaux</span></a></li><li><a href="/0.93/fr/evenements-applications/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>Événements des applications</span></a></li><li><a href="/0.93/fr/tests/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg><span>Tests</span></a></li><li><a href="/0.93/fr/applications-en-fichiers/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg><span>Applications en fichiers</span></a></li><li><a href="/0.93/fr/avant-la-mise-en-production/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Avant la mise en production</span></a></li><li><a href="/0.93/fr/depot-git/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M15 6a9 9 0 0 0-9 9"/></svg><span>Dépôt git</span></a></li></ul><a class="nav__ext" href="https://ui.poad.io/"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/></svg>Composants UI<span aria-hidden="true">↗</span></a><p class="nav__foot">Documentation de poad, version de l’engine <b>0.93</b> · <code>9c65394</code></p></nav><div class="scrim" data-scrim hidden></div><main id="content" class="main"><p class="vnote" data-vnote hidden>Cette page correspond à la version <b>0.93</b> de la documentation.</p><div class="page"><article class="article"><header class="article__head"><span class="article__icon"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.859a10 10 0 0 1 14 0M8.5 16.429a5 5 0 0 1 7 0"/></svg></span><h1>Flux temps réel</h1></header><p class="lead">Des sources qui ne s’arrêtent jamais (GTFS-RT, WebSocket, SSE), écrites au fil de l’eau dans une table du projet et diffusées en temps réel.</p><div class="poad-block-view"><p>Un flux est une source qui ne s’arrête jamais : un fil GTFS-RT interrogé toutes les 30 s, un WebSocket de positions de navires, un flux SSE. poad s’y connecte en continu, décode chaque message et l’écrit au fil de l’eau dans une table du projet, que vos applications lisent et suivent en temps réel.</p><ul><li><span class="poad-bv__li"><b>État courant</b> : une ligne par clé (un arrêt de train, un navire), mise à jour seulement quand elle change.</span></li><li><span class="poad-bv__li"><b>Historique</b>, si vous le demandez : une ligne par changement, gardée le temps choisi.</span></li><li><span class="poad-bv__li"><b>Diffusion</b> sur un canal du temps réel, en plus de la table ou à sa place.</span></li></ul><h2 id="dans-la-console">Dans la console</h2><p><b>Data › Flux temps réel</b> liste les flux du projet avec leur état en direct (connecté, débit, dernier message, dernière erreur). Chaque carte a <b>Démarrer</b> / <b>Arrêter</b>, <b>Voir en direct</b> (la table du flux, mode « En direct »), <b>Modifier</b> et <b>Journaux</b>.</p><ol><li><span class="poad-bv__li"><b>Nouveau flux</b>, puis choisissez un <b>Modèle</b> : le nom, la description et la déclaration se remplissent ; changer de modèle les remplace.</span></li><li><span class="poad-bv__li"><b>Connexion</b> : si le modèle demande une connexion que le projet n’a pas, <b>Créer la connexion</b> la crée en un clic (avec sa clé quand il en faut une).</span></li><li><span class="poad-bv__li"><b>Essayer</b> : quelques messages lus et décodés, les premières lignes affichées ; rien n’est écrit.</span></li><li><span class="poad-bv__li"><b>Créer le flux</b> : le fichier <code>poad/streams/&lt;nom&gt;.yaml</code> est écrit, la table naît par une migration et le flux démarre dans les secondes qui suivent.</span></li></ol><div class="poad-bv__alert" role="note" data-type="warning" style="text-align:left"><b>Jamais d’écrasement en douce</b><br/>Un nom déjà pris est refusé. Un flux qui écrirait dans la table d’un autre flux demande une confirmation explicite : la console la pose dans une boîte de dialogue, l’API et le MCP attendent <code>share_table: true</code>.</div><h2 id="les-modeles">Les modèles</h2><div class="poad-bv__table-wrap" tabindex="0"><table class="poad-bv__table"><thead><tr><th scope="col">Modèle</th><th scope="col">Source</th><th scope="col">Table</th><th scope="col">Rythme</th></tr></thead><tbody><tr><td>SNCF : horaires temps réel</td><td>GTFS-RT TripUpdates, transport.data.gouv.fr</td><td><code>sncf_arrets_temps_reel</code></td><td>toutes les 30 s</td></tr><tr><td>SNCF : alertes trafic</td><td>GTFS-RT Alerts, transport.data.gouv.fr</td><td><code>sncf_alertes</code></td><td>toutes les 2 min</td></tr><tr><td>GTFS-RT : positions des véhicules</td><td>GTFS-RT VehiclePositions de votre réseau</td><td><code>vehicules_positions</code></td><td>toutes les 15 s</td></tr><tr><td>AIS : positions des navires</td><td>WebSocket aisstream.io (clé gratuite)</td><td><code>navires_positions</code></td><td>en continu</td></tr></tbody></table></div><h3 id="sncf-horaires-temps-reel">SNCF : horaires temps réel</h3><p>Retards, suppressions et arrêts des TER, Intercités et TGV : une ligne par arrêt de chaque trajet en cours (clé <code>trip_id</code> + <code>stop_id</code>), et 7 jours d’historique des changements. Données ouvertes, sans clé.</p><div class="poad-bv__code"><span class="poad-bv__lang" data-title="">poad/streams/sncf-horaires.yaml</span><pre tabindex="0"><code class="hljs"><span class="poad-hl-comment"># Flux temps réel sncf-horaires (https://docs.poad.io/fr/flux-temps-reel/) : lu par le service streams de l&#x27;engine</span>
+<span class="poad-hl-key">title</span>: <span class="poad-hl-string">&quot;SNCF : horaires temps réel&quot;</span>
+<span class="poad-hl-key">template</span>: sncf-horaires-temps-reel
+<span class="poad-hl-key">connection</span>: transport-data-gouv
+<span class="poad-hl-key">transport</span>: poll
+<span class="poad-hl-key">path</span>: /resource/sncf-gtfs-rt-trip-updates
+<span class="poad-hl-key">every</span>: 30s
+<span class="poad-hl-key">decoder</span>: gtfs-rt
+<span class="poad-hl-key">records</span>:
+  <span class="poad-hl-key">path</span>: entity
+  <span class="poad-hl-key">each</span>: trip_update.stop_time_update
+<span class="poad-hl-key">table</span>: public.sncf_arrets_temps_reel
+<span class="poad-hl-key">key</span>:
+  - trip_id
+  - stop_id
+<span class="poad-hl-key">columns</span>:
+  <span class="poad-hl-key">trip_id</span>:
+    <span class="poad-hl-key">type</span>: text
+    <span class="poad-hl-key">from</span>: trip_update.trip.trip_id
+  <span class="poad-hl-key">stop_id</span>:
+    <span class="poad-hl-key">type</span>: text
+    <span class="poad-hl-key">from</span>: $item.stop_id
+  <span class="poad-hl-key">ordre</span>:
+    <span class="poad-hl-key">type</span>: integer
+    <span class="poad-hl-key">from</span>: $index
+  <span class="poad-hl-key">date_depart_trajet</span>:
+    <span class="poad-hl-key">type</span>: date
+    <span class="poad-hl-key">from</span>: trip_update.trip.start_date
+  <span class="poad-hl-key">etat_trajet</span>:
+    <span class="poad-hl-key">type</span>: text
+    <span class="poad-hl-key">from</span>: trip_update.trip.schedule_relationship
+  <span class="poad-hl-key">etat_arret</span>:
+    <span class="poad-hl-key">type</span>: text
+    <span class="poad-hl-key">from</span>: $item.schedule_relationship
+  <span class="poad-hl-key">arrivee</span>:
+    <span class="poad-hl-key">type</span>: timestamptz
+    <span class="poad-hl-key">from</span>: $item.arrival.time
+  <span class="poad-hl-key">retard_arrivee_s</span>:
+    <span class="poad-hl-key">type</span>: integer
+    <span class="poad-hl-key">from</span>: $item.arrival.delay
+  <span class="poad-hl-key">depart</span>:
+    <span class="poad-hl-key">type</span>: timestamptz
+    <span class="poad-hl-key">from</span>: $item.departure.time
+  <span class="poad-hl-key">retard_depart_s</span>:
+    <span class="poad-hl-key">type</span>: integer
+    <span class="poad-hl-key">from</span>: $item.departure.delay
+  <span class="poad-hl-key">maj_producteur</span>:
+    <span class="poad-hl-key">type</span>: timestamptz
+    <span class="poad-hl-key">from</span>: trip_update.timestamp
+<span class="poad-hl-key">snapshot</span>: <span class="poad-hl-keyword">true</span>
+<span class="poad-hl-key">history</span>:
+  <span class="poad-hl-key">table</span>: public.sncf_arrets_temps_reel_historique
+  <span class="poad-hl-key">retention</span>: 7d
+  <span class="poad-hl-key">columns</span>:
+    - trip_id
+    - stop_id
+    - etat_trajet
+    - etat_arret
+    - arrivee
+    - retard_arrivee_s
+    - depart
+    - retard_depart_s
+<span class="poad-hl-key">read</span>:
+  - anon
+  - authenticated
+<span class="poad-hl-key">enabled</span>: <span class="poad-hl-keyword">true</span></code></pre></div><h3 id="sncf-alertes-trafic">SNCF : alertes trafic</h3><p>Travaux, perturbations, arrêts déplacés, texte en français. La SNCF publie la description en HTML : <code>as: html</code> la range en texte lisible (voir <a href="/0.93/fr/flux-temps-reel/#nettoyer-un-texte-html">Nettoyer un texte HTML</a>).</p><div class="poad-bv__code"><span class="poad-bv__lang" data-title="">poad/streams/sncf-alertes.yaml</span><pre tabindex="0"><code class="hljs"><span class="poad-hl-comment"># Flux temps réel sncf-alertes (https://docs.poad.io/fr/flux-temps-reel/) : lu par le service streams de l&#x27;engine</span>
+<span class="poad-hl-key">title</span>: <span class="poad-hl-string">&quot;SNCF : alertes trafic&quot;</span>
+<span class="poad-hl-key">template</span>: sncf-alertes
+<span class="poad-hl-key">connection</span>: transport-data-gouv
+<span class="poad-hl-key">transport</span>: poll
+<span class="poad-hl-key">path</span>: /resource/sncf-gtfs-rt-service-alerts
+<span class="poad-hl-key">every</span>: 2m
+<span class="poad-hl-key">decoder</span>: gtfs-rt
+<span class="poad-hl-key">records</span>: entity
+<span class="poad-hl-key">filter</span>:
+  <span class="poad-hl-key">where</span>:
+    <span class="poad-hl-key">alert</span>:
+      <span class="poad-hl-key">exists</span>: <span class="poad-hl-keyword">true</span>
+<span class="poad-hl-key">table</span>: public.sncf_alertes
+<span class="poad-hl-key">key</span>: id
+<span class="poad-hl-key">columns</span>:
+  <span class="poad-hl-key">id</span>:
+    <span class="poad-hl-key">type</span>: text
+    <span class="poad-hl-key">from</span>: id
+  <span class="poad-hl-key">titre</span>:
+    <span class="poad-hl-key">type</span>: text
+    <span class="poad-hl-key">from</span>: alert.header_text.text
+  <span class="poad-hl-key">description</span>:
+    <span class="poad-hl-key">type</span>: text
+    <span class="poad-hl-key">from</span>: alert.description_text.text
+    <span class="poad-hl-key">as</span>: html
+  <span class="poad-hl-key">cause</span>:
+    <span class="poad-hl-key">type</span>: text
+    <span class="poad-hl-key">from</span>: alert.cause
+  <span class="poad-hl-key">effet</span>:
+    <span class="poad-hl-key">type</span>: text
+    <span class="poad-hl-key">from</span>: alert.effect
+  <span class="poad-hl-key">debut</span>:
+    <span class="poad-hl-key">type</span>: timestamptz
+    <span class="poad-hl-key">from</span>: <span class="poad-hl-string">&quot;alert.active_period[0].start&quot;</span>
+  <span class="poad-hl-key">fin</span>:
+    <span class="poad-hl-key">type</span>: timestamptz
+    <span class="poad-hl-key">from</span>: <span class="poad-hl-string">&quot;alert.active_period[0].end&quot;</span>
+  <span class="poad-hl-key">entites</span>:
+    <span class="poad-hl-key">type</span>: jsonb
+    <span class="poad-hl-key">from</span>: alert.informed_entity
+<span class="poad-hl-key">snapshot</span>: <span class="poad-hl-keyword">true</span>
+<span class="poad-hl-key">read</span>:
+  - anon
+  - authenticated
+<span class="poad-hl-key">enabled</span>: <span class="poad-hl-keyword">true</span></code></pre></div><h3 id="gtfs-rt-positions-des-vehicules">GTFS-RT : positions des véhicules</h3><p>Les positions des bus, trams ou trains d’un réseau qui publie un flux GTFS-RT VehiclePositions : une ligne par véhicule, retirée après 10 min sans nouvelles. Remplacez <code>path</code> par le chemin du flux de votre réseau (et la connexion si le réseau n’est pas sur transport.data.gouv.fr).</p><div class="poad-bv__code"><span class="poad-bv__lang" data-title="">poad/streams/gtfs-rt-vehicules.yaml</span><pre tabindex="0"><code class="hljs"><span class="poad-hl-comment"># Flux temps réel gtfs-rt-vehicules (https://docs.poad.io/fr/flux-temps-reel/) : lu par le service streams de l&#x27;engine</span>
+<span class="poad-hl-key">title</span>: Positions des véhicules
+<span class="poad-hl-key">template</span>: gtfs-rt-vehicules
+<span class="poad-hl-key">connection</span>: transport-data-gouv
+<span class="poad-hl-key">transport</span>: poll
+<span class="poad-hl-key">path</span>: /resource/votre-reseau-gtfs-rt-vehicle-positions
+<span class="poad-hl-key">every</span>: 15s
+<span class="poad-hl-key">decoder</span>: gtfs-rt
+<span class="poad-hl-key">records</span>: entity
+<span class="poad-hl-key">filter</span>:
+  <span class="poad-hl-key">where</span>:
+    <span class="poad-hl-key">vehicle</span>:
+      <span class="poad-hl-key">exists</span>: <span class="poad-hl-keyword">true</span>
+<span class="poad-hl-key">table</span>: public.vehicules_positions
+<span class="poad-hl-key">key</span>: vehicule
+<span class="poad-hl-key">columns</span>:
+  <span class="poad-hl-key">vehicule</span>:
+    <span class="poad-hl-key">type</span>: text
+    <span class="poad-hl-key">from</span>: vehicle.vehicle.id
+  <span class="poad-hl-key">trip_id</span>:
+    <span class="poad-hl-key">type</span>: text
+    <span class="poad-hl-key">from</span>: vehicle.trip.trip_id
+  <span class="poad-hl-key">route_id</span>:
+    <span class="poad-hl-key">type</span>: text
+    <span class="poad-hl-key">from</span>: vehicle.trip.route_id
+  <span class="poad-hl-key">latitude</span>:
+    <span class="poad-hl-key">type</span>: double precision
+    <span class="poad-hl-key">from</span>: vehicle.position.latitude
+  <span class="poad-hl-key">longitude</span>:
+    <span class="poad-hl-key">type</span>: double precision
+    <span class="poad-hl-key">from</span>: vehicle.position.longitude
+  <span class="poad-hl-key">cap</span>:
+    <span class="poad-hl-key">type</span>: real
+    <span class="poad-hl-key">from</span>: vehicle.position.bearing
+  <span class="poad-hl-key">vitesse_ms</span>:
+    <span class="poad-hl-key">type</span>: real
+    <span class="poad-hl-key">from</span>: vehicle.position.speed
+  <span class="poad-hl-key">etat</span>:
+    <span class="poad-hl-key">type</span>: text
+    <span class="poad-hl-key">from</span>: vehicle.current_status
+  <span class="poad-hl-key">arret</span>:
+    <span class="poad-hl-key">type</span>: text
+    <span class="poad-hl-key">from</span>: vehicle.stop_id
+  <span class="poad-hl-key">vu_a</span>:
+    <span class="poad-hl-key">type</span>: timestamptz
+    <span class="poad-hl-key">from</span>: vehicle.timestamp
+<span class="poad-hl-key">expire</span>: 10m
+<span class="poad-hl-key">read</span>:
+  - anon
+  - authenticated
+<span class="poad-hl-key">enabled</span>: <span class="poad-hl-keyword">true</span></code></pre></div><h3 id="ais-positions-des-navires">AIS : positions des navires</h3><p>Les positions AIS des navires par WebSocket (aisstream.io, clé gratuite créée sur leur site), sur les côtes de France métropolitaine : une ligne par navire, retirée après 30 min sans nouvelles, 2 jours d’historique, et chaque lot de positions diffusé sur le canal <code>navires</code>. <code>{{secret}}</code> est remplacé par la clé au moment de l’envoi, hors du service des flux.</p><div class="poad-bv__code"><span class="poad-bv__lang" data-title="">poad/streams/ais-navires.yaml</span><pre tabindex="0"><code class="hljs"><span class="poad-hl-comment"># Flux temps réel ais-navires (https://docs.poad.io/fr/flux-temps-reel/) : lu par le service streams de l&#x27;engine</span>
+<span class="poad-hl-key">title</span>: <span class="poad-hl-string">&quot;AIS : positions des navires&quot;</span>
+<span class="poad-hl-key">template</span>: ais-navires
+<span class="poad-hl-key">connection</span>: aisstream
+<span class="poad-hl-key">transport</span>: websocket
+<span class="poad-hl-key">path</span>: /v0/stream
+<span class="poad-hl-key">subscribe</span>: <span class="poad-hl-string">&quot;{\&quot;APIKey\&quot;:\&quot;</span><span class="poad-hl-expr">{{secret}}</span><span class="poad-hl-string">\&quot;,\&quot;BoundingBoxes\&quot;:[[[41.2,-5.5],[51.2,9.8]]],\&quot;FilterMessageTypes\&quot;:[\&quot;PositionReport\&quot;]}&quot;</span>
+<span class="poad-hl-key">decoder</span>: json
+<span class="poad-hl-key">records</span>: <span class="poad-hl-string">&quot;&quot;</span>
+<span class="poad-hl-key">filter</span>:
+  <span class="poad-hl-key">where</span>:
+    <span class="poad-hl-key">MessageType</span>: PositionReport
+<span class="poad-hl-key">table</span>: public.navires_positions
+<span class="poad-hl-key">broadcast</span>:
+  <span class="poad-hl-key">channel</span>: navires
+  <span class="poad-hl-key">event</span>: positions
+  <span class="poad-hl-key">rows</span>: changed
+<span class="poad-hl-key">key</span>: mmsi
+<span class="poad-hl-key">columns</span>:
+  <span class="poad-hl-key">mmsi</span>:
+    <span class="poad-hl-key">type</span>: bigint
+    <span class="poad-hl-key">from</span>: MetaData.MMSI
+  <span class="poad-hl-key">nom</span>:
+    <span class="poad-hl-key">type</span>: text
+    <span class="poad-hl-key">from</span>: MetaData.ShipName
+  <span class="poad-hl-key">latitude</span>:
+    <span class="poad-hl-key">type</span>: double precision
+    <span class="poad-hl-key">from</span>: Message.PositionReport.Latitude
+  <span class="poad-hl-key">longitude</span>:
+    <span class="poad-hl-key">type</span>: double precision
+    <span class="poad-hl-key">from</span>: Message.PositionReport.Longitude
+  <span class="poad-hl-key">cap</span>:
+    <span class="poad-hl-key">type</span>: real
+    <span class="poad-hl-key">from</span>: Message.PositionReport.TrueHeading
+  <span class="poad-hl-key">route_fond</span>:
+    <span class="poad-hl-key">type</span>: real
+    <span class="poad-hl-key">from</span>: Message.PositionReport.Cog
+  <span class="poad-hl-key">vitesse_noeuds</span>:
+    <span class="poad-hl-key">type</span>: real
+    <span class="poad-hl-key">from</span>: Message.PositionReport.Sog
+  <span class="poad-hl-key">statut</span>:
+    <span class="poad-hl-key">type</span>: integer
+    <span class="poad-hl-key">from</span>: Message.PositionReport.NavigationalStatus
+  <span class="poad-hl-key">vu_a</span>:
+    <span class="poad-hl-key">type</span>: timestamptz
+    <span class="poad-hl-key">from</span>: MetaData.time_utc
+<span class="poad-hl-key">expire</span>: 30m
+<span class="poad-hl-key">history</span>:
+  <span class="poad-hl-key">table</span>: public.navires_positions_historique
+  <span class="poad-hl-key">retention</span>: 2d
+  <span class="poad-hl-key">columns</span>:
+    - mmsi
+    - latitude
+    - longitude
+    - vitesse_noeuds
+    - vu_a
+<span class="poad-hl-key">read</span>:
+  - anon
+  - authenticated
+<span class="poad-hl-key">batch</span>:
+  <span class="poad-hl-key">max</span>: <span class="poad-hl-number">2000</span>
+  <span class="poad-hl-key">every</span>: 2s
+<span class="poad-hl-key">enabled</span>: <span class="poad-hl-keyword">true</span></code></pre></div><h2 id="la-connexion">La connexion</h2><p>Un flux nomme une connexion (<code>connection:</code>) : elle porte l’adresse et l’authentification. Les modèles SNCF et GTFS-RT utilisent <code>transport-data-gouv</code>, sans secret. Le modèle AIS utilise <code>aisstream</code> : sa clé est saisie une fois dans la console, rangée au coffre du projet, jamais réaffichée. Un flux ne contient jamais de secret, et un en-tête d’authentification dans <code>headers</code> est refusé. Détail : <a href="/0.93/fr/variables-et-credentials/">Variables et connexions</a>.</p><div class="poad-bv__code"><span class="poad-bv__lang" data-title="">poad/connections/transport-data-gouv.yaml</span><pre tabindex="0"><code class="hljs"><span class="poad-hl-comment"># Point d&#x27;accès national aux données de transport (données ouvertes, sans clé)</span>
+<span class="poad-hl-key">title</span>: transport.data.gouv.fr (données ouvertes)
+<span class="poad-hl-key">base_url</span>: https://proxy.transport.data.gouv.fr
+<span class="poad-hl-key">auth</span>:
+  <span class="poad-hl-key">type</span>: none
+<span class="poad-hl-key">allow</span>:
+  <span class="poad-hl-key">methods</span>: [GET]</code></pre></div><h2 id="essayer-avant-de-creer">Essayer avant de créer</h2><p><b>Essayer</b> (ou <code>stream_test</code> du MCP) lit quelques messages, 10 s au plus, les décode et montre les lignes prêtes : nombre de messages, d’éléments, de lignes, écartés par le filtre ou sans clé, illisibles, et la première erreur. Rien n’est écrit, aucune table n’est créée.</p><h2 id="la-table-produite">La table produite</h2><ul><li><span class="poad-bv__li"><b>État courant</b> : les colonnes déclarées, clé primaire <code>key</code>, plus <code>_updated_at</code>. Une ligne n’est réécrite que si elle a changé : rien ne bouge quand la source répète la même chose.</span></li><li><span class="poad-bv__li"><code>snapshot: true</code> (interrogation) : chaque réponse est l’état complet, une clé absente est retirée.</span></li><li><span class="poad-bv__li"><code>expire</code> (WebSocket, SSE) : une clé pas revue depuis cette durée est retirée.</span></li><li><span class="poad-bv__li"><b>Historique</b> (<code>history</code>) : table <code>&lt;table&gt;_historique</code>, une ligne par changement avec <code>_received_at</code>, purgée après <code>retention</code>. Hypertable TimescaleDB si l’extension est installée, sinon table ordinaire.</span></li><li><span class="poad-bv__li">Supprimer un flux retire son fichier et l’arrête : <b>les tables restent</b>. Une migration les retire si vous n’en voulez plus.</span></li></ul><p>Les tables naissent par une migration de <code>poad/migrations/</code>, écrite à l’enregistrement : leur structure est versionnée comme le reste de la base.</p><h2 id="qui-peut-lire">Qui peut lire</h2><p>Le RLS est activé sur les tables du flux. <code>read: [anon, authenticated]</code> crée la politique de lecture « flux &lt;nom&gt; : lecture » pour ces rôles ; sans <code>read</code>, seule la clé <code>service_role</code> lit. Personne n’écrit dans ces tables par l’API : seul le service des flux y écrit. L’API et le temps réel de la table sont activés d’office.</p><div class="poad-bv__alert" role="note" data-type="info" style="text-align:left"><b><code>anon</code> = tout le monde</b><br/>Les modèles ouvrent la lecture à <code>anon</code> parce que leurs données sont publiques. Pour des données privées, retirez <code>anon</code> de <code>read</code> ; pour une règle plus fine, ajoutez vos politiques (<a href="/0.93/fr/base-de-donnees/#decider-qui-voit-quoi">Décider qui voit quoi</a>).</div><h2 id="temps-reel">Temps réel</h2><p>La table du flux est publiée pour le temps réel (<code>realtime: true</code>) : une application lit l’état courant puis suit ses changements, sous son RLS. Un flux avec <code>broadcast</code> diffuse aussi chaque lot sur un canal (<code>{ stream, rows }</code>, <code>max</code> lignes par message) : une carte reçoit les positions sans relire la table.</p><div class="poad-bv__code"><span class="poad-bv__lang">typescript</span><pre tabindex="0"><code class="hljs"><span class="poad-hl-keyword">import</span> { createClient } <span class="poad-hl-keyword">from</span> <span class="poad-hl-string">&#x27;@poadio/client-js&#x27;</span>;
+
+<span class="poad-hl-keyword">const</span> poad = createClient(POAD_URL, ANON_KEY);
+
+<span class="poad-hl-comment">// Lire l&#x27;état courant, comme toute table</span>
+<span class="poad-hl-keyword">const</span> { data: alertes } = <span class="poad-hl-keyword">await</span> poad.from(<span class="poad-hl-string">&#x27;sncf_alertes&#x27;</span>).find({ limit: <span class="poad-hl-number">20</span> });
+
+<span class="poad-hl-comment">// Suivre ses changements (le RLS décide des lignes reçues)</span>
+poad.channel(<span class="poad-hl-string">&#x27;alertes&#x27;</span>)
+  .on(<span class="poad-hl-string">&#x27;change&#x27;</span>, { table: <span class="poad-hl-string">&#x27;sncf_alertes&#x27;</span> }, (e) =&gt; console.log(e.event, e.record))
+  .subscribe();
+
+<span class="poad-hl-comment">// Ou écouter la diffusion d&#x27;un flux (broadcast: navires, event: positions)</span>
+poad.channel(<span class="poad-hl-string">&#x27;navires&#x27;</span>)
+  .on(<span class="poad-hl-string">&#x27;broadcast&#x27;</span>, <span class="poad-hl-string">&#x27;positions&#x27;</span>, (payload) =&gt; {
+    <span class="poad-hl-keyword">for</span> (<span class="poad-hl-keyword">const</span> navire <span class="poad-hl-keyword">of</span> payload.rows) console.log(navire.mmsi, navire.latitude, navire.longitude);
+  })
+  .subscribe();</code></pre></div><h2 id="format-de-la-declaration">Format de la déclaration</h2><div class="poad-bv__table-wrap" tabindex="0"><table class="poad-bv__table"><thead><tr><th scope="col">Clé</th><th scope="col">Défaut</th><th scope="col">Rôle</th></tr></thead><tbody><tr><td><code>title</code>, <code>description</code></td><td>nom du flux</td><td>présentation (console, MCP)</td></tr><tr><td><code>connection</code></td><td>obligatoire</td><td>nom d’une connexion : adresse et authentification</td></tr><tr><td><code>transport</code></td><td><code>poll</code></td><td><code>poll</code> (interrogé à intervalle), <code>websocket</code>, <code>sse</code></td></tr><tr><td><code>path</code></td><td><code>/</code></td><td>chemin sous l’adresse de la connexion</td></tr><tr><td><code>method</code>, <code>body</code>, <code>headers</code></td><td><code>GET</code></td><td>requête de <code>poll</code> ; aucun en-tête d’authentification</td></tr><tr><td><code>every</code></td><td><code>30s</code></td><td>intervalle de <code>poll</code>, de 5 s à 1 jour</td></tr><tr><td><code>subscribe</code></td><td>—</td><td>WebSocket : premier message envoyé ; <code>{{secret}}</code> y est posé hors du service</td></tr><tr><td><code>decoder</code></td><td><code>json</code></td><td><code>json</code>, <code>gtfs-rt</code> (protobuf GTFS Realtime, <code>poll</code>), <code>siri-lite</code></td></tr><tr><td><code>records</code></td><td>message entier (<code>entity</code> en GTFS-RT)</td><td>chemin des éléments, ou <code>{ path, each }</code> : une ligne par élément de <code>each</code></td></tr><tr><td><code>filter</code></td><td>—</td><td><code>where</code> (égalités, liste, <code>{ exists: true }</code>), <code>bbox</code> <code>[ouest, sud, est, nord]</code></td></tr><tr><td><code>table</code></td><td>obligatoire</td><td><code>public.&lt;nom&gt;</code></td></tr><tr><td><code>key</code></td><td>obligatoire</td><td>colonne ou liste : clé primaire de l’état courant</td></tr><tr><td><code>columns</code></td><td>obligatoire</td><td>voir Colonnes ci-dessous</td></tr><tr><td><code>snapshot</code></td><td><code>false</code></td><td><code>poll</code> : chaque réponse est l’état complet</td></tr><tr><td><code>expire</code></td><td>—</td><td>retirer une clé pas revue depuis cette durée (10 s au moins)</td></tr><tr><td><code>history</code></td><td>—</td><td><code>true</code> ou <code>{ table, retention, columns }</code></td></tr><tr><td><code>realtime</code></td><td><code>true</code></td><td>changements de la table servis aux applications</td></tr><tr><td><code>read</code></td><td>rien</td><td>rôles qui lisent : <code>anon</code>, <code>authenticated</code></td></tr><tr><td><code>broadcast</code></td><td>—</td><td><code>{ channel, event, private, rows, max }</code> ; <code>broadcast: trains</code> suffit</td></tr><tr><td><code>store</code></td><td><code>true</code></td><td><code>false</code> : diffusion seule, aucune table</td></tr><tr><td><code>batch</code></td><td><code>{ max: 1000, every: 1s }</code></td><td>regroupement des écritures (WebSocket, SSE)</td></tr><tr><td><code>enabled</code></td><td><code>true</code></td><td>marche / arrêt, écrit par « Démarrer » / « Arrêter »</td></tr></tbody></table></div><h3 id="colonnes">Colonnes</h3><div class="poad-bv__table-wrap" tabindex="0"><table class="poad-bv__table"><thead><tr><th scope="col">Option</th><th scope="col">Rôle</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>text</code>, <code>integer</code>, <code>bigint</code>, <code>smallint</code>, <code>numeric</code>, <code>real</code>, <code>double precision</code>, <code>boolean</code>, <code>timestamptz</code>, <code>timestamp</code>, <code>date</code>, <code>jsonb</code>, <code>geometry</code></td></tr><tr><td><code>from</code></td><td>chemin dans l’élément (<code>trip.trip_id</code>, <code>alert.active_period[0].start</code>) ; <code>$item</code> et <code>$index</code> avec <code>each</code> ; <code>geometry</code> : <code>[longitude, latitude]</code></td></tr><tr><td><code>as</code></td><td><code>epoch</code> / <code>epoch_ms</code> : date donnée en nombre ; <code>html</code> : texte tiré d’un HTML</td></tr><tr><td><code>value</code></td><td>constante</td></tr><tr><td><code>description</code></td><td>commentaire de la colonne</td></tr></tbody></table></div><h2 id="nettoyer-un-texte-html">Nettoyer un texte HTML</h2><p>Avec <code>as: html</code> (colonnes <code>text</code> seulement), poad retire les balises, scripts et styles, décode les entités (<code>&amp;nbsp;</code>, <code>&amp;eacute;</code>…) et change les paragraphes et <code>&lt;br&gt;</code> en sauts de ligne. Sans cette option, le texte est gardé tel quel.</p><div class="poad-bv__code"><span class="poad-bv__lang">yaml</span><pre tabindex="0"><code class="hljs"><span class="poad-hl-key">columns</span>:
+  <span class="poad-hl-key">description</span>:
+    <span class="poad-hl-key">type</span>: text
+    <span class="poad-hl-key">from</span>: alert.description_text.text
+    <span class="poad-hl-key">as</span>: html        <span class="poad-hl-comment"># « &lt;p&gt;Travaux &lt;b&gt;entre&lt;/b&gt; Lyon&amp;nbsp;et Dijon&lt;/p&gt; » → « Travaux entre Lyon et Dijon »</span></code></pre></div><h2 id="dans-git">Dans git</h2><p>Chaque flux est un fichier <code>poad/streams/&lt;nom&gt;.yaml</code>, le même en local et sur poad.io. En local, la console l’écrit et vous le commitez ; sur poad.io, la console le commite pour vous. Vous pouvez aussi l’écrire à la main : poad le relit dans les secondes qui suivent. Une déclaration fausse ne fait pas tomber les autres flux : le flux est marqué invalide, avec le chemin de chaque problème.</p><h2 id="api-et-mcp">API et MCP</h2><div class="poad-bv__table-wrap" tabindex="0"><table class="poad-bv__table"><thead><tr><th scope="col">Méthode</th><th scope="col">Chemin</th><th scope="col">Rôle</th></tr></thead><tbody><tr><td><code>GET</code></td><td><code>/streams/v1/streams</code></td><td>les flux et leur état en direct</td></tr><tr><td><code>POST</code></td><td><code>/streams/v1/streams</code></td><td>créer : <code>{ name, yaml }</code> ; 409 <code>stream_exists</code> si le nom est pris, 409 <code>stream_table_in_use</code> si la table est celle d’un autre flux (sauf <code>share_table: true</code>)</td></tr><tr><td><code>GET</code> · <code>PUT</code> · <code>DELETE</code></td><td><code>/streams/v1/streams/&lt;nom&gt;</code></td><td>lire, remplacer, supprimer (les tables restent)</td></tr><tr><td><code>POST</code></td><td><code>/streams/v1/streams/&lt;nom&gt;/start</code> · <code>stop</code></td><td>démarrer, arrêter</td></tr><tr><td><code>POST</code></td><td><code>/streams/v1/streams/&lt;nom&gt;/test</code></td><td>essai sans rien écrire</td></tr><tr><td><code>GET</code></td><td><code>/streams/v1/templates</code></td><td>les modèles</td></tr></tbody></table></div><p>Clé <code>service_role</code>. Le serveur MCP du projet a les mêmes gestes : <code>stream_list</code>, <code>stream_get</code>, <code>stream_list_templates</code>, <code>stream_test</code>, <code>stream_save</code> (<code>create: true</code> refuse un nom pris ; <code>share_table: true</code> pour partager une table), <code>stream_set_enabled</code>, <code>stream_delete</code>.</p><h2 id="journaux">Journaux</h2><p>Tout passe par le puits de logs (<a href="/0.93/fr/journaux/">Journaux</a>) : chaque ligne porte <code>stream=&lt;nom&gt;</code>. Jamais le contenu d’un message, une valeur de ligne ni le secret de la connexion.</p><div class="poad-bv__code"><span class="poad-bv__lang">bash</span><pre tabindex="0"><code class="hljs"><span class="poad-hl-keyword">poad</span> logs streams stream=sncf-alertes      <span class="poad-hl-comment"># démarrage, interrogations, lots écrits, erreurs</span>
+<span class="poad-hl-keyword">poad</span> logs egress stream=sncf-alertes       <span class="poad-hl-comment"># chaque appel sortant du flux (GET 200, WebSocket ouvert…)</span>
+<span class="poad-hl-keyword">poad</span> logs data channel=navires             <span class="poad-hl-comment"># diffusions du temps réel</span></code></pre></div><h2 id="limites">Limites</h2><ul><li><span class="poad-bv__li">Un seul service de flux par engine : un même flux ne se partage pas entre deux engines.</span></li><li><span class="poad-bv__li">SIRI : SIRI Lite (JSON) seulement, pas SIRI XML.</span></li><li><span class="poad-bv__li">GTFS-RT : les extensions propriétaires du protobuf sont ignorées.</span></li><li><span class="poad-bv__li">TimescaleDB en édition Apache-2.0 : l’historique est purgé par poad, sans politique de rétention de TimescaleDB.</span></li></ul></div><nav class="pager" aria-label="Précédent / Suivant"><a class="pager__prev" href="/0.93/fr/flows/"><small>Précédent</small><b>Flows</b></a><a class="pager__next" href="/0.93/fr/api-publiee/"><small>Suivant</small><b>API publiée</b></a></nav></article><aside class="toc" aria-label="Sur cette page"><p>Sur cette page</p><ol role="list"><li class="toc__l2"><a href="#dans-la-console">Dans la console</a></li><li class="toc__l2"><a href="#les-modeles">Les modèles</a></li><li class="toc__l3"><a href="#sncf-horaires-temps-reel">SNCF : horaires temps réel</a></li><li class="toc__l3"><a href="#sncf-alertes-trafic">SNCF : alertes trafic</a></li><li class="toc__l3"><a href="#gtfs-rt-positions-des-vehicules">GTFS-RT : positions des véhicules</a></li><li class="toc__l3"><a href="#ais-positions-des-navires">AIS : positions des navires</a></li><li class="toc__l2"><a href="#la-connexion">La connexion</a></li><li class="toc__l2"><a href="#essayer-avant-de-creer">Essayer avant de créer</a></li><li class="toc__l2"><a href="#la-table-produite">La table produite</a></li><li class="toc__l2"><a href="#qui-peut-lire">Qui peut lire</a></li><li class="toc__l2"><a href="#temps-reel">Temps réel</a></li><li class="toc__l2"><a href="#format-de-la-declaration">Format de la déclaration</a></li><li class="toc__l3"><a href="#colonnes">Colonnes</a></li><li class="toc__l2"><a href="#nettoyer-un-texte-html">Nettoyer un texte HTML</a></li><li class="toc__l2"><a href="#dans-git">Dans git</a></li><li class="toc__l2"><a href="#api-et-mcp">API et MCP</a></li><li class="toc__l2"><a href="#journaux">Journaux</a></li><li class="toc__l2"><a href="#limites">Limites</a></li></ol></aside></div></main></div><dialog class="search" data-search aria-label="Rechercher"><div class="search__box"><div class="search__field"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Rechercher dans la documentation…" aria-label="Rechercher" autocomplete="off" spellcheck="false" data-search-input><button class="icon-btn" type="button" aria-label="Fermer" data-search-close><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><ol class="search__results" role="list" data-search-results></ol><p class="search__status" data-search-status>Tapez au moins deux lettres.</p></div></dialog><script>(function(){const searchIndexUrl = "/0.93/fr/search.json";
+const searchText = {"empty":"Aucun résultat pour","hint":"Tapez au moins deux lettres.","loading":"Chargement de l’index…"};
+
+      window.__poadDocs = { searchIndexUrl, searchText };
+    })();</script><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.DeOEQWep.js"></script><script>
+    // Arrivé d'une autre version (lien de la console d'un projet sur un autre engine) : bandeau discret
+    (function () { var f = new URLSearchParams(location.search).get('from'); var n = document.querySelector('[data-vnote]');
+      if (f && n && /^\d+\.\d+$/.test(f)) { n.hidden = false; history.replaceState(null, '', location.pathname + location.hash); } })();
+  </script></body></html>
