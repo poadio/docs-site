@@ -29,8 +29,8 @@ Current version: 0.93. Languages: English (/0.93/en/), French (/0.93/fr/).
 
 - [Applications](https://docs.poad.io/0.93/en/applications.md): Design an application in the console: the Designer, component settings, stores, events, Preview and publishing.
 - [Application events](https://docs.poad.io/0.93/en/evenements-applications.md): What happens when a record is loaded, created, changed, saved or deleted in an application: the order of events, how to cancel an operation and how to command a component, the events common to every component, the page and the application.
-- [Forms](https://docs.poad.io/0.93/en/formulaires.md): Lay out a record in sections, tabs and columns, link tables (dropdowns, tags, related lists) and let every user personalize their layout.
 - [AI chat](https://docs.poad.io/0.93/en/chat-ia.md): A conversation with AI in an application: the project AI service with no key in the browser, a function or a store, history, events.
+- [Forms](https://docs.poad.io/0.93/en/formulaires.md): Lay out a record in sections, tabs and columns, link tables (dropdowns, tags, related lists) and let every user personalize their layout.
 - [Texts and formulas](https://docs.poad.io/0.93/en/textes-et-formules.md): One syntax across the whole platform: a value read with {{ path }}, a computation with {{ formula }} (= optional), a whole value as a formula with = … A displayed text (the Text of a component, a label) stays a text: a leading = is written as is, and a computation goes inside {{ }}.
 - [Address and parameters](https://docs.poad.io/0.93/en/adresse-et-parametres.md): A page’s address parameters (/game/:id, ?turn=3): declare them in the inspector, give them a type and a default value, and use them everywhere as variables.
 - [Formula values](https://docs.poad.io/0.93/en/valeurs-a-formules.md): A value holding {{ }} reads as chips, is edited in a large editor and checked against its type; a store waits instead of sending an empty value.
@@ -65,9 +65,9 @@ Current version: 0.93. Languages: English (/0.93/en/), French (/0.93/fr/).
 - [Tests](https://docs.poad.io/0.93/en/tests.md): Test the database, functions and flows of the project, locally as on poad.io, without leaving anything behind.
 - [Changes](https://docs.poad.io/0.93/en/modifications.md): Everything that changed in the project, in plain words; go back to a moment or to an object's version; what your branch changes, before you merge.
 - [Git repository](https://docs.poad.io/0.93/en/depot-git.md): The code of your project in its own git repository: clone, branch, push; a push to a branch updates, all or nothing, the environments that follow it automatically; production waits for “Update”.
+- [poad push and poad pull](https://docs.poad.io/0.93/en/push-pull.md): Code through git, data never: references always, the data set on demand.
 - [Team](https://docs.poad.io/0.93/en/equipe.md): Working together: organization roles, project roles, invitations, removal, transfer, teams, protected branches, Integrators and Release managers.
   - [Enterprise SSO](https://docs.poad.io/0.93/en/equipe/sso-entreprise.md): Sign in to poad.io with the company account: verified domain, OpenID Connect or SAML 2.0 provider, required SSO.
-- [poad push and poad pull](https://docs.poad.io/0.93/en/push-pull.md): Code through git, data never: references always, the data set on demand.
 
 ## Démarrer (français)
 
@@ -94,8 +94,8 @@ Current version: 0.93. Languages: English (/0.93/en/), French (/0.93/fr/).
 
 - [Applications](https://docs.poad.io/0.93/fr/applications.md): Dessiner une application dans la console : le Designer, les réglages des composants, les stores, les événements, l’Aperçu et la publication.
 - [Événements des applications](https://docs.poad.io/0.93/fr/evenements-applications.md): Ce qui se passe quand on charge, crée, modifie, enregistre ou supprime une fiche dans une application : l’ordre des événements, comment annuler une opération, commander un composant, les événements communs des composants, de la page et de l’application.
-- [Formulaires](https://docs.poad.io/0.93/fr/formulaires.md): Disposer une fiche en sections, onglets et colonnes, relier les tables (listes déroulantes, étiquettes, listes liées) et laisser chaque utilisateur personnaliser sa disposition.
 - [Chat IA](https://docs.poad.io/0.93/fr/chat-ia.md): Une conversation avec l’IA dans une application : service IA du projet sans clé dans le navigateur, fonction ou store, historique, événements.
+- [Formulaires](https://docs.poad.io/0.93/fr/formulaires.md): Disposer une fiche en sections, onglets et colonnes, relier les tables (listes déroulantes, étiquettes, listes liées) et laisser chaque utilisateur personnaliser sa disposition.
 - [Textes et formules](https://docs.poad.io/0.93/fr/textes-et-formules.md): Une seule syntaxe dans toute la plateforme : une valeur lue avec {{ chemin }}, un calcul avec {{ formule }} (= facultatif), une valeur entière en formule avec = … Un texte affiché (le Texte d’un composant, un libellé) reste un texte : un = au début s’y écrit tel quel, et un calcul s’y met entre {{ }}.
 - [Adresse et paramètres](https://docs.poad.io/0.93/fr/adresse-et-parametres.md): Les paramètres de l’adresse d’une page (/partie/:id, ?tour=3) : les déclarer dans l’inspecteur, leur donner un type et une valeur par défaut, et les utiliser partout comme variables.
 - [Valeurs à formules](https://docs.poad.io/0.93/fr/valeurs-a-formules.md): Une valeur qui contient des {{ }} se lit en puces, s’édite en grand, se contrôle par son type ; un store attend au lieu d’envoyer une valeur vide.
@@ -130,6 +130,6 @@ Current version: 0.93. Languages: English (/0.93/en/), French (/0.93/fr/).
 - [Tests](https://docs.poad.io/0.93/fr/tests.md): Tester la base, les fonctions et les flows du projet, en local comme sur poad.io, sans rien laisser derrière soi.
 - [Modifications](https://docs.poad.io/0.93/fr/modifications.md): Tout ce qui a changé dans le projet, en phrases ; revenir à un moment ou à une version d’un objet ; ce que ta branche change, avant de fusionner.
 - [Dépôt git](https://docs.poad.io/0.93/fr/depot-git.md): Le code de ton projet dans son propre dépôt git : cloner, brancher, pousser ; un push sur une branche met à jour, tout ou rien, les environnements qui la suivent en automatique ; la production attend « Mettre à jour ».
+- [poad push et poad pull](https://docs.poad.io/0.93/fr/push-pull.md): Le code par git, les données jamais : références toujours, jeu de données à la demande.
 - [Équipe](https://docs.poad.io/0.93/fr/equipe.md): Travailler à plusieurs : rôles dans l’organisation, rôle par projet, invitations, retrait, transfert, équipes, branches protégées, Intégrateurs et Responsables des mises en ligne.
   - [SSO d’entreprise](https://docs.poad.io/0.93/fr/equipe/sso-entreprise.md): Se connecter à poad.io avec le compte de l’entreprise : domaine vérifié, fournisseur OpenID Connect ou SAML 2.0, SSO exigé.
-- [poad push et poad pull](https://docs.poad.io/0.93/fr/push-pull.md): Le code par git, les données jamais : références toujours, jeu de données à la demande.
