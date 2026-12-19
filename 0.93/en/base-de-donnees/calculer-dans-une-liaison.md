@@ -15,7 +15,7 @@ A component that shows a figure or groups (KPI, text, heading, badge, meter, pro
 - **Condition**: added to the store filter, before the calculation (“delays over 5 min”).
 - **Compare**: the previous period on a date column. The store must filter a period on that column; the KPI variation comes from it.
 
-Under the value, the KPI says what it covers: “average over 2,189 rows”. The **Calculation basis** property hides it. While calculating, the value gives way to a skeleton of the same height: nothing moves.
+Under the value, the KPI says what it covers: “average over 2,189 rows”. The **Calculation basis** property hides it. While calculating, the value gives way to a skeleton of the same height: nothing moves. A bound KPI never shows the catalogue example values (the 11200 comparison of a new indicator), even in the designer: an example property you have not written stays empty.
 
 ### A chart
 

@@ -26,6 +26,7 @@ poad logs flow=traiter-dossier            # toutes les exécutions d'un flow
 poad logs run=dafb44e1                    # une exécution, par le début de son identifiant
 poad logs request=99110867                # une requête, d'un service à l'autre
 poad logs auth event=auth_mail_sent      # e-mails de l'auth envoyés (hébergé)
+poad logs app event=app_map_load_error   # couches de carte refusées
 ```
 
 ## Niveaux

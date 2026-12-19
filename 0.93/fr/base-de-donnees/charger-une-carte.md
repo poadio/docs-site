@@ -31,6 +31,12 @@ Le mode **Texte** montre la même chose en lignes : `store|Nom|clé=valeur|…`.
 
 Avec beaucoup d’objets, seuls les points se regroupent en bulles : les lignes et les polygones arrivent toujours, jusqu’à 5 000. Une couche liée à une fonction SQL est lue en entier par `/rpc/<fonction>/geo`, avec ses arguments ; elle est relue quand ils changent.
 
+## Lignes et polygones au zoom
+
+Pour une colonne géométrique, la carte envoie toujours son zoom (niveau entier), même en mode *Tout*. La base simplifie alors chaque ligne et chaque polygone au pixel près (`ST_SimplifyPreserveTopology`, tolérance de 360 / (256 · 2zoom) degrés) et arrondit ses coordonnées à ce pixel : 3 décimales au zoom 5, 4 au zoom 10, 6 dès le zoom 15. À l’écran, rien ne change ; la réponse, elle, est bien plus légère. À chaque changement de niveau (après 250 ms de calme), la couche est relue à ce niveau. Les points ne bougent pas.
+
+Une réponse reste limitée à 2 Mo. Une couche lue en entier et refusée (`geo_too_large`) est relue au zoom de la carte, puis sur l’emprise visible. Si rien ne passe, la légende la marque en erreur : un « ! » rouge à la place de son symbole, et « Couche trop lourde : zoomez ou filtrez » en bulle. La ligne `app_map_load_error` part au puits.
+
 ## Dessiner sur la carte
 
 **Dessin** (point, ligne, polygone, rectangle, sélection) pose une barre sur la carte. L’événement « Dessin » donne `event.geometry` (la dernière forme, en GeoJSON), `event.feature` et `event.features`. Le clic donne `event.lng`, `event.lat` et, sur un objet, `event.key` et `event.properties`.
@@ -71,7 +77,7 @@ const { data, error } = await poad.from('gares').geo({
 });
 ```
 
-La réponse dit son `mode` : des points (`features`) ou des grappes (`clusters`). `in_bbox` compte les points de l’emprise ; chaque grappe donne son centre, son nombre de points, sa mesure (`value`) et l’emprise de ses points (un clic zoome dessus).
+La réponse dit son `mode` : des points (`features`) ou des grappes (`clusters`). `in_bbox` compte les points de l’emprise ; chaque grappe donne son centre, son nombre de points, sa mesure (`value`) et l’emprise de ses points (un clic zoome dessus). Pour une colonne de lignes ou de polygones, `shapes` les décompte (`in_bbox`, `returned`, `cap`, `truncated`) et donne, avec un zoom, la `tolerance` de leur simplification, en degrés.
 
 ```json
 { "mode": "features", "in_bbox": 812, "truncated": false,
@@ -87,7 +93,7 @@ La réponse dit son `mode` : des points (`features`) ou des grappes (`clusters`)
 | --- | --- |
 | `geometry` | Une colonne PostGIS `geometry` ou `geography`, dans n’importe quel SRID. Une ligne ou un polygone rend aussi sa forme (`geometry`, GeoJSON simplifié au zoom) et un point sur sa surface. |
 | `latitude`, `longitude` | À la place de `geometry` : deux colonnes numériques. |
-| `bbox`, `zoom` | L’emprise visible en degrés et le zoom de la carte (0 à 24). Sans `bbox` : tout le résultat filtré. Sans `zoom` : des points jusqu’au plafond, jamais de grappes. |
+| `bbox`, `zoom` | L’emprise visible en degrés et le zoom de la carte (0 à 24). Sans `bbox` : tout le résultat filtré. Sans `zoom` : des points jusqu’au plafond, jamais de grappes, et des lignes et polygones entiers (6 décimales). Avec `zoom` : lignes et polygones simplifiés au pixel de ce zoom. |
 | `cap` | Points au plus : 5 000 (défaut et maximum). `truncated: true` s’il en reste. |
 | `cluster` | `{ cell, measure }` : taille de la cellule en pixels (60 par défaut, de 10 à 512) et mesure de chaque grappe (`count`, `sum`, `avg`, `min`, `max` d’une colonne numérique). `false` : toujours des points. |
 | `select` | Les colonnes rendues avec chaque point (`row`), 64 au plus. La clé (`key`) est la clé primaire, ou la colonne de `key`. |
@@ -108,7 +114,7 @@ create index gares_lon_lat_idx on public.gares (lon, lat);
 
 ## Limites et erreurs
 
-- 5 000 points, 4 000 grappes, 64 colonnes par point, 5 secondes (`geo_timeout`), 2 Mo par réponse (`geo_too_large` : réduis `cap` ou `select`).
+- 5 000 points, 4 000 grappes, 64 colonnes par point, 5 secondes (`geo_timeout`), 2 Mo par réponse : refus 413, `kind: too_large`, code `geo_too_large`. Son aide (`hint`) conseille, pour des lignes et polygones, d’envoyer `zoom` (simplification au pixel), de réduire `bbox` ou de filtrer ; pour des points, de réduire `cap`, `select` ou `bbox`.
 - Une emprise qui traverse l’antiméridien se découpe en deux requêtes ; une emprise qui déborde du monde y est ramenée.
 - Une colonne inconnue (`geo_unknown_column`) ou une requête mal formée (`geo_invalid`) : erreur 400 avec le chemin en cause.
 - Une réponse identique est gardée 2 secondes, et oubliée dès que la table change.
@@ -136,4 +142,4 @@ L’outil `db_geo` prend la même requête, plus `table` (ou `rpc`), sous le rô
 
 ## Dans les journaux
 
-Chaque chargement écrit une ligne : `poad logs data event=geo` montre la table, le mode, le nombre de points de l’emprise, de points ou de grappes rendus, le zoom, le temps et le cache ; `event=geo_refused` et `event=geo_timeout` les refus et les délais dépassés. Jamais l’emprise regardée ni une valeur. Côté application, `poad logs app event=app_map_load` donne le premier chargement de chaque carte (mode, points, grappes, emprise), et `poad logs calc=carteGares` tout ce qu’a lu une carte, serveur et navigateur ensemble.
+Chaque chargement écrit une ligne : `poad logs data event=geo` montre la table, le mode, le nombre de points de l’emprise, de points ou de grappes rendus, le zoom, le temps et le cache ; `tolerance` s’y ajoute quand des lignes ou polygones sont simplifiés. `event=geo_refused` et `event=geo_timeout` donnent les refus et les délais dépassés ; un refus de taille porte `bytes`, `max_bytes`, `shapes`, `zoom` et `tolerance`. Jamais l’emprise regardée ni une valeur. Côté application, `poad logs app event=app_map_load` donne le premier chargement de chaque carte (mode, points, grappes, emprise), `event=app_map_load_error` une couche refusée (`store`, `component`, `error_code`, `source_code`, `status`, `request_id` de la ligne `geo_refused`, `mode`, `zoom`), et `poad logs calc=carteGares` tout ce qu’a lu une carte, serveur et navigateur ensemble.

@@ -15,7 +15,7 @@ Un composant qui montre un chiffre ou des groupes (KPI, texte, titre, badge, jau
 - **Condition** : ajoutée au filtre du store, avant le calcul (« retards de plus de 5 min »).
 - **Comparer** : la période précédente sur une colonne de date. Le store doit filtrer une période sur cette colonne ; la variation du KPI en est déduite.
 
-Sous la valeur, le KPI dit sur quoi il porte : « moyenne sur 2 189 lignes ». La propriété **Base du calcul** la cache. Pendant le calcul, la valeur laisse place à un squelette de même hauteur : rien ne bouge.
+Sous la valeur, le KPI dit sur quoi il porte : « moyenne sur 2 189 lignes ». La propriété **Base du calcul** la cache. Pendant le calcul, la valeur laisse place à un squelette de même hauteur : rien ne bouge. Un KPI lié ne montre jamais les valeurs d’exemple du catalogue (la comparaison 11200 d’un indicateur neuf), même dans le designer : une propriété d’exemple que tu n’as pas écrite reste vide.
 
 ### Un graphique
 

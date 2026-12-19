@@ -31,6 +31,12 @@ The **Text** mode shows the same thing as lines: `store|Name|key=value|…`. The
 
 With many objects, only points are grouped into bubbles: lines and polygons always arrive, up to 5,000. A layer bound to an SQL function is read whole through `/rpc/<function>/geo`, with its arguments; it is read again when they change.
 
+## Lines and polygons at the zoom
+
+For a geometry column, the map always sends its zoom (whole level), even in *All* mode. The database then simplifies each line and each polygon to the pixel (`ST_SimplifyPreserveTopology`, tolerance of 360 / (256 · 2zoom) degrees) and rounds its coordinates to that pixel: 3 decimals at zoom 5, 4 at zoom 10, 6 from zoom 15. On screen, nothing changes; the response is much lighter. At each change of level (after 250 ms of calm), the layer is read again at that level. Points do not move.
+
+A response stays limited to 2 MB. A layer read whole and refused (`geo_too_large`) is read again at the map zoom, then on the visible extent. If nothing gets through, the legend marks it in error: a red “!” instead of its symbol, and “Layer too heavy: zoom in or filter” as a tooltip. The `app_map_load_error` line goes to the log sink.
+
 ## Drawing on the map
 
 **Drawing** (point, line, polygon, rectangle, selection) puts a toolbar on the map. The “Drawing” event gives `event.geometry` (the last shape, as GeoJSON), `event.feature` and `event.features`. A click gives `event.lng`, `event.lat` and, on an object, `event.key` and `event.properties`.
@@ -71,7 +77,7 @@ const { data, error } = await poad.from('gares').geo({
 });
 ```
 
-The response states its `mode`: points (`features`) or clusters (`clusters`). `in_bbox` counts the points of the extent; each cluster gives its center, its number of points, its measure (`value`) and the extent of its points (a click zooms on it).
+The response states its `mode`: points (`features`) or clusters (`clusters`). `in_bbox` counts the points of the extent; each cluster gives its center, its number of points, its measure (`value`) and the extent of its points (a click zooms on it). For a column of lines or polygons, `shapes` counts them (`in_bbox`, `returned`, `cap`, `truncated`) and gives, with a zoom, the `tolerance` of their simplification, in degrees.
 
 ```json
 { "mode": "features", "in_bbox": 812, "truncated": false,
@@ -87,7 +93,7 @@ The response states its `mode`: points (`features`) or clusters (`clusters`). `i
 | --- | --- |
 | `geometry` | A PostGIS `geometry` or `geography` column, in any SRID. A line or a polygon also returns its shape (`geometry`, GeoJSON simplified to the zoom) and a point on its surface. |
 | `latitude`, `longitude` | Instead of `geometry`: two numeric columns. |
-| `bbox`, `zoom` | The visible extent in degrees and the map zoom (0 to 24). Without `bbox`: the whole filtered result. Without `zoom`: points up to the cap, never clusters. |
+| `bbox`, `zoom` | The visible extent in degrees and the map zoom (0 to 24). Without `bbox`: the whole filtered result. Without `zoom`: points up to the cap, never clusters. With `zoom`: lines and polygons simplified to the pixel of that zoom; without it, they arrive whole (6 decimals). |
 | `cap` | Points at most: 5,000 (default and maximum). `truncated: true` when some are left. |
 | `cluster` | `{ cell, measure }`: cell size in pixels (60 by default, 10 to 512) and measure of each cluster (`count`, `sum`, `avg`, `min`, `max` of a numeric column). `false`: always points. |
 | `select` | The columns returned with each point (`row`), 64 at most. The key (`key`) is the primary key, or the column given in `key`. |
@@ -108,7 +114,7 @@ create index gares_lon_lat_idx on public.gares (lon, lat);
 
 ## Limits and errors
 
-- 5,000 points, 4,000 clusters, 64 columns per point, 5 seconds (`geo_timeout`), 2 MB per response (`geo_too_large`: lower `cap` or `select`).
+- 5,000 points, 4,000 clusters, 64 columns per point, 5 seconds (`geo_timeout`), 2 MB per response: refused with 413, `kind: too_large`, code `geo_too_large`. Its help (`hint`) advises, for lines and polygons, to send `zoom` (simplified to the pixel), reduce `bbox` or filter; for points, to reduce `cap`, `select` or `bbox`.
 - An extent that crosses the antimeridian is split into two requests; an extent that goes beyond the world is brought back to it.
 - An unknown column (`geo_unknown_column`) or a malformed request (`geo_invalid`): error 400 with the path at fault.
 - An identical response is kept 2 seconds, and forgotten as soon as the table changes.
@@ -136,4 +142,4 @@ The `db_geo` tool takes the same request, plus `table` (or `rpc`), under the rol
 
 ## In the logs
 
-Each load writes a line: `poad logs data event=geo` shows the table, the mode, the number of points of the extent, of points or clusters returned, the zoom, the time and the cache; `event=geo_refused` and `event=geo_timeout` the refusals and timeouts. Never the extent looked at nor a value. On the application side, `poad logs app event=app_map_load` gives the first load of each map (mode, points, clusters, extent), and `poad logs calc=carteGares` everything a map read, server and browser together.
+Each load writes a line: `poad logs data event=geo` shows the table, the mode, the number of points of the extent, of points or clusters returned, the zoom, the time and the cache; `tolerance` is added when lines or polygons are simplified. `event=geo_refused` and `event=geo_timeout` give the refusals and timeouts; a size refusal carries `bytes`, `max_bytes`, `shapes`, `zoom` and `tolerance`. Never the extent looked at nor a value. On the application side, `poad logs app event=app_map_load` gives the first load of each map (mode, points, clusters, extent), `event=app_map_load_error` a refused layer (`store`, `component`, `error_code`, `source_code`, `status`, `request_id` of the `geo_refused` line, `mode`, `zoom`), and `poad logs calc=carteGares` everything a map read, server and browser together.

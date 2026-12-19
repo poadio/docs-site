@@ -42,7 +42,9 @@ Every `/rest/v1` error has the same shape, in the requested language (`Accept-La
 | required | 422 | required field empty (`column`) |
 | invalid | 422 | value refused by a CHECK or malformed |
 | session | 401 | session expired or missing |
-| timeout, unavailable | 504, 503 | too long, database unavailable |
+| too_large | 413 | body too large, or map over 2 MB (`geo_too_large`, with a translated `hint`: send the zoom, filter) |
+| timeout | 500 | too long (504 before engine 0.93.153: test `kind`, not the status) |
+| unavailable | 503 | database unavailable |
 
 A bulk write that touches no row is still a success; the `x-poad-rows` header says how many rows were touched. The technical detail goes to the logs with the same `request_id`: `poad logs data error_kind=duplicate`.
 

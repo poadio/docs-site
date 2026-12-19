@@ -26,6 +26,7 @@ poad logs flow=traiter-dossier            # all the runs of a flow
 poad logs run=dafb44e1                    # one run, by the start of its ID
 poad logs request=99110867                # one request, across services
 poad logs auth event=auth_mail_sent      # auth e-mails sent (hosted)
+poad logs app event=app_map_load_error   # refused map layers
 ```
 
 ## Levels

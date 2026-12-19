@@ -42,7 +42,9 @@ Toute erreur de `/rest/v1` a la même forme, dans la langue demandée (`Accept-L
 | required | 422 | champ obligatoire vide (`column`) |
 | invalid | 422 | valeur refusée par un CHECK ou mal formée |
 | session | 401 | session expirée ou absente |
-| timeout, unavailable | 504, 503 | trop long, base indisponible |
+| too_large | 413 | corps trop gros, ou carte de plus de 2 Mo (`geo_too_large`, avec une aide `hint` traduite : envoyer le zoom, filtrer) |
+| timeout | 500 | trop long (504 avant l’engine 0.93.153 : teste `kind`, pas le statut) |
+| unavailable | 503 | base indisponible |
 
 Une écriture de masse qui ne touche aucune ligne reste un succès ; l’en-tête `x-poad-rows` dit combien de lignes ont été touchées. Le détail technique va au puits de logs avec le même `request_id` : `poad logs data error_kind=duplicate`.
 
