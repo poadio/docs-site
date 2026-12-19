@@ -1,0 +1,52 @@
+# Journaux
+
+> Tout ce qui s’exécute pour ton projet écrit au même endroit : les services de l’engine, tes fonctions, les étapes de tes flows. Un seul écran et une seule commande pour comprendre ce qui s’est passé.
+
+*Chaque ligne garde de quoi la retrouver : la requête, la fonction, le flow, l’exécution, l’étape.*
+
+- Services — auth, données, fichiers
+- Ton code — console.log d’une fonction
+- Étapes de flow — sortie des conteneurs
+- Journaux — un seul endroit
+
+## L’écran Journaux
+
+- En haut, le nombre de lignes par tranche de temps, coloré par niveau. Glisse sur le graphique pour zoomer sur une période.
+- Les pastilles masquent un niveau ou ne gardent qu’un service.
+- Une ligne s’ouvre sur ses attributs. « filtrer » à côté d’une valeur ne garde que les lignes qui la partagent : toute une requête, toute une exécution.
+- « Direct » fait arriver les nouvelles lignes au fil de l’eau.
+
+## En ligne de commande
+
+```bash
+poad logs flows since=15m                 # un service
+poad logs level=warn since=1h             # ce qui a mal tourné
+poad logs function=hello -f               # une fonction, en direct
+poad logs flow=traiter-dossier            # toutes les exécutions d'un flow
+poad logs run=dafb44e1                    # une exécution, par le début de son identifiant
+poad logs request=99110867                # une requête, d'un service à l'autre
+poad logs auth event=auth_mail_sent      # e-mails de l'auth envoyés (hébergé)
+```
+
+## Niveaux
+
+| Niveau | Ce qu’il signale |
+| --- | --- |
+| debug | Le détail utile pour comprendre un comportement. |
+| info | Le fonctionnement normal : une requête servie, une étape terminée. |
+| warning | Un refus ou une anomalie sans gravité : requête rejetée, sortie d’erreur d’un conteneur. |
+| error | Un échec : une requête en erreur, une étape qui ne se termine pas. |
+| fatal | Un service qui ne peut pas démarrer. |
+
+## Écrire dans les journaux
+
+Rien à installer. Dans une fonction, `console.log` suffit. Dans une étape de flow, ce que le conteneur écrit sur sa sortie devient des lignes, avec le nom du flow, de l’exécution et de l’étape.
+
+> **Jamais de secret dans une ligne**
+> Un journal se lit, se cherche et se partage. N’y écris ni mot de passe, ni jeton, ni clé.
+
+Les lignes sont gardées quelques jours, puis retirées automatiquement.
+
+## Dans la console
+
+- Projet › Journaux

@@ -1,0 +1,52 @@
+# Logs
+
+> Everything that runs for your project writes to the same place: the engine’s services, your functions, your flow steps. One screen and one command to understand what happened.
+
+*Each line keeps what you need to find it again: the request, the function, the flow, the run, the step.*
+
+- Services — auth, data, files
+- Your code — console.log from a function
+- Flow steps — container output
+- Logs — one place
+
+## The Logs screen
+
+- At the top, the number of lines per time bucket, colored by level. Drag across the chart to zoom in on a period.
+- The chips hide a level or keep only one service.
+- A line opens to show its attributes. “filter” next to a value keeps only the lines that share it: a whole request, a whole run.
+- “Live” streams new lines as they arrive.
+
+## From the command line
+
+```bash
+poad logs flows since=15m                 # one service
+poad logs level=warn since=1h             # what went wrong
+poad logs function=hello -f               # one function, live
+poad logs flow=traiter-dossier            # all the runs of a flow
+poad logs run=dafb44e1                    # one run, by the start of its ID
+poad logs request=99110867                # one request, across services
+poad logs auth event=auth_mail_sent      # auth e-mails sent (hosted)
+```
+
+## Levels
+
+| Level | What it signals |
+| --- | --- |
+| debug | Detail that helps you understand a behavior. |
+| info | Normal operation: a request served, a step finished. |
+| warning | A refusal or a minor anomaly: a rejected request, a container’s error output. |
+| error | A failure: a request in error, a step that doesn’t finish. |
+| fatal | A service that cannot start. |
+
+## Write to the logs
+
+Nothing to install. In a function, `console.log` is enough. In a flow step, whatever the container writes to its output becomes lines, with the name of the flow, the run and the step.
+
+> **Never a secret in a line**
+> A log is read, searched and shared. Never write a password, a token or a key in it.
+
+Lines are kept for a few days, then removed automatically.
+
+## In the console
+
+- Project › Logs
