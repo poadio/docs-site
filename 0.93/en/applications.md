@@ -69,6 +69,24 @@ The order of events, cancelling an operation, page and application events: [Appl
 
 Everything you do in the designer stays a draft. **Publish** lists the changes (new or changed pages), takes a version note, and makes a numbered version of it: visitors see it on their next load. **Keep private** publishes without opening the application to everyone. Each published version stays in **History**.
 
+## State of an application
+
+An application has a single state, the same in the list, the Home, Publications and the canvas:
+
+| State | What visitors see |
+| --- | --- |
+| **Live · version N** | Published and **Open**: anyone can open its address. |
+| **Private · version N** | Published but **Private**: only people with the preview link see it. Its published pages are indeed online. |
+| **Never published** | Nothing: there is only a draft. No preview link yet: it appears at the first publication. |
+
+The MCP says it the same way: `front_list` returns `state` (`published`, `private` or `never_published`), and `preview_url` only for a published, Private application.
+
+## Delete an application
+
+**Delete**, in the list of applications, asks you to type its name again. Deleting is final: its pages, its draft and its published versions are erased, its `poad/fronts/<name>` folder is removed and its address no longer answers. The project’s tables, users and files do not change. It is the same deletion from the console, the API or the MCP.
+
+On poad.io, a deletion made in the console is a commit of the project repository: “Application Prêts : supprimée” (the message is in French). The `front_deleted` line goes to the log sink, with the name, the folder and the origin (`via`).
+
 > **In git**
 > An application is a folder of the project, versioned by git: [Applications as files](https://docs.poad.io/0.93/en/applications-en-fichiers/).
 

@@ -69,6 +69,24 @@ L’ordre des événements, l’annulation d’une opération, les événements 
 
 Tout ce que tu fais dans le designer reste un brouillon. **Publier** liste les changements (pages nouvelles ou modifiées), accepte une note de version, et en fait une version numérotée : les visiteurs la voient à leur prochain chargement. **Garder privée** publie sans ouvrir l’application à tous. Chaque version publiée reste dans l’**Historique**.
 
+## État d’une application
+
+Une application a un seul état, le même dans la liste, l’Accueil, Publications et le canevas :
+
+| État | Ce que voient les visiteurs |
+| --- | --- |
+| **En ligne · version N** | Publiée et **Ouverte** : tout le monde peut ouvrir son adresse. |
+| **Privée · version N** | Publiée mais **Privée** : seuls ceux qui ont le lien d’aperçu la voient. Ses pages publiées sont bien en ligne. |
+| **Jamais publiée** | Rien : il n’y a qu’un brouillon. Pas encore de lien d’aperçu : il apparaît à la première publication. |
+
+Le MCP le dit de la même façon : `front_list` rend `state` (`published`, `private` ou `never_published`), et `preview_url` seulement pour une application publiée et Privée.
+
+## Supprimer une application
+
+**Supprimer**, dans la liste des applications, demande de retaper son nom. La suppression est définitive : ses pages, son brouillon et ses versions publiées sont effacés, son dossier `poad/fronts/<nom>` est retiré et son adresse ne répond plus. Les tables, les utilisateurs et les fichiers du projet ne changent pas. C’est la même suppression depuis la console, l’API ou le MCP.
+
+Sur poad.io, une suppression faite dans la console est un commit du dépôt du projet : « Application Prêts : supprimée ». La ligne `front_deleted` part au puits, avec le nom, le dossier et l’origine (`via`).
+
 > **Dans git**
 > Une application est un dossier du projet, versionné par git : [Applications en fichiers](https://docs.poad.io/0.93/fr/applications-en-fichiers/).
 

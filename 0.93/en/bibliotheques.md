@@ -24,7 +24,7 @@ To lighten later, import instead `tokens.css`, `base.css`, then the sheet of eac
 
 ## Engine version
 
-A recent library may call a route that an older engine does not serve. The component then shows “Engine X or later required”, and the browser console says so too. Today, `@poadio/data` 0.2.66 needs **engine 0.93.129 or later**.
+A recent library may call a route that an older engine does not serve. The component then shows “Engine X or later required”, and the browser console says so too. Today, `@poadio/data` 0.2.67 needs **engine 0.93.129 or later**.
 
 ### By package
 

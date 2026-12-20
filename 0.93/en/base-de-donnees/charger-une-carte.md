@@ -33,9 +33,11 @@ With many objects, only points are grouped into bubbles: lines and polygons alwa
 
 ## Lines and polygons at the zoom
 
-For a geometry column, the map always sends its zoom (whole level), even in *All* mode. The database then simplifies each line and each polygon to the pixel (`ST_SimplifyPreserveTopology`, tolerance of 360 / (256 · 2zoom) degrees) and rounds its coordinates to that pixel: 3 decimals at zoom 5, 4 at zoom 10, 6 from zoom 15. On screen, nothing changes; the response is much lighter. At each change of level (after 250 ms of calm), the layer is read again at that level. Points do not move.
+For a geometry column, the map always sends its zoom (whole level, rounded down), even in *All* mode. The database then simplifies each line and each polygon to MapLibre’s **half pixel** (512-pixel tiles: tolerance of 360 / (1024 · 2zoom) degrees, half a pixel to one pixel until the next level) and rounds its coordinates to that pixel: 3 decimals at zoom 5, 5 at zoom 10, 6 from zoom 12. When the database allows it (PostGIS linked to GEOS 3.12 or later), it uses `ST_CoverageSimplify`: two neighbouring polygons keep their shared edge, with no gap or overlap. Otherwise (the engine image, GEOS 3.10), each shape is simplified on its own (`ST_SimplifyPreserveTopology`). On screen, nothing changes; the response is much lighter. At each change of level (after 250 ms of calm), the layer is read again at that level. Points do not move.
 
-A response stays limited to 2 MB. A layer read whole and refused (`geo_too_large`) is read again at the map zoom, then on the visible extent. If nothing gets through, the legend marks it in error: a red “!” instead of its symbol, and “Layer too heavy: zoom in or filter” as a tooltip. The `app_map_load_error` line goes to the log sink (with the `request_id` of the refused read) and, from engine 0.93.155, counts in the display errors of the application Home.
+A map that fits itself to its data reads **once** when it opens: it sends `fit` (its size in pixels, its padding, its maximum zoom) and the server computes the extent of the result and the fit zoom itself (the one of `fitBounds`), simplifies shapes at that level and returns it in `fit.zoom`.
+
+A response stays limited to 2 MB. A refused layer (`geo_too_large`) is read again on the visible extent, unless the view already holds the whole result: that second read carries the `x-poad-geo-fallback: extent` header, and the `geo_refused` line marks it `fallback`. If nothing gets through, the legend marks it in error: a red “!” instead of its symbol, and “Layer too heavy: zoom in or filter” as a tooltip. A single `app_map_load_error` line goes to the log sink (with the `request_id` of the refused read and `fallback` when the fallback was tried) and counts in the display errors of the application Home.
 
 ## Drawing on the map
 
@@ -93,11 +95,12 @@ The response states its `mode`: points (`features`) or clusters (`clusters`). `i
 | --- | --- |
 | `geometry` | A PostGIS `geometry` or `geography` column, in any SRID. A line or a polygon also returns its shape (`geometry`, GeoJSON simplified to the zoom) and a point on its surface. |
 | `latitude`, `longitude` | Instead of `geometry`: two numeric columns. |
-| `bbox`, `zoom` | The visible extent in degrees and the map zoom (0 to 24). Without `bbox`: the whole filtered result. Without `zoom`: points up to the cap, never clusters. With `zoom`: lines and polygons simplified to the pixel of that zoom; without it, they arrive whole (6 decimals). |
+| `bbox`, `zoom` | The visible extent in degrees and the map zoom (0 to 24). Without `bbox`: the whole filtered result. Without `zoom`: points up to the cap, never clusters. With `zoom`: lines and polygons simplified to the half pixel of that zoom; without it, they arrive whole (6 decimals). |
 | `cap` | Points at most: 5,000 (default and maximum). `truncated: true` when some are left. |
 | `cluster` | `{ cell, measure }`: cell size in pixels (60 by default, 10 to 512) and measure of each cluster (`count`, `sum`, `avg`, `min`, `max` of a numeric column). `false`: always points. |
 | `select` | The columns returned with each point (`row`), 64 at most. The key (`key`) is the primary key, or the column given in `key`. |
 | `extent` | `true`: also returns the extent of the whole filtered result, to fit the map. |
+| `fit` | `{ width, height, padding, max_zoom }`: the map size in pixels (1 to 16,384), its padding (0 by default) and its maximum zoom (24 by default), as in `fitBounds`. The server computes the extent of the whole result and the fit zoom, simplifies at that level and returns `extent` and `fit: { zoom, tolerance }`. Not with `bbox`. |
 | `where`, `search`, `computed` | The current query of the store, as for [a calculation](https://docs.poad.io/0.93/en/base-de-donnees/calculer-dans-une-liaison/). |
 
 ## An index on the position
@@ -114,7 +117,7 @@ create index gares_lon_lat_idx on public.gares (lon, lat);
 
 ## Limits and errors
 
-- 5,000 points, 4,000 clusters, 64 columns per point, 5 seconds (`geo_timeout`), 2 MB per response: refused with 413, `kind: too_large`, code `geo_too_large`. Its help (`hint`) advises, for lines and polygons, to send `zoom` (simplified to the pixel), reduce `bbox` or filter; for points, to reduce `cap`, `select` or `bbox`.
+- 5,000 points, 4,000 clusters, 64 columns per point, 5 seconds (`geo_timeout`), 2 MB per response: refused with 413, `kind: too_large`, code `geo_too_large`. Its help (`hint`) advises, for lines and polygons, to send `zoom` (simplified to the half pixel), reduce `bbox` or filter; for points, to reduce `cap`, `select` or `bbox`.
 - An extent that crosses the antimeridian is split into two requests; an extent that goes beyond the world is brought back to it.
 - An unknown column (`geo_unknown_column`) or a malformed request (`geo_invalid`): error 400 with the path at fault.
 - An identical response is kept 2 seconds, and forgotten as soon as the table changes.
@@ -142,4 +145,4 @@ The `db_geo` tool takes the same request, plus `table` (or `rpc`), under the rol
 
 ## In the logs
 
-Each load writes a line: `poad logs data event=geo` shows the table, the mode, the number of points of the extent, of points or clusters returned, the zoom, the time and the cache; `tolerance` is added when lines or polygons are simplified. `event=geo_refused` and `event=geo_timeout` give the refusals and timeouts; a size refusal carries `bytes`, `max_bytes`, `shapes`, `zoom` and `tolerance`. Never the extent looked at nor a value. On the application side, `poad logs app event=app_map_load` gives the first load of each map (`read_mode`, points, clusters, extent), `event=app_map_load_error` a refused layer (`store`, `component`, `error_code`, `source_code`, `status`, `request_id` of the `geo_refused` line, `read_mode`, `zoom`), and `poad logs calc=carteGares` everything a map read, server and browser together.
+Each load writes a line: `poad logs data event=geo` shows the table, the mode, the number of points of the extent, of points or clusters returned, the zoom, the time and the cache; `tolerance` and `simplify` (`coverage`: shared edges kept; `topology`: shape by shape) are added when lines or polygons are simplified, `fit_zoom` for a fitted read. `event=geo_refused` and `event=geo_timeout` give the refusals and timeouts; a size refusal carries `bytes`, `max_bytes`, `shapes`, `zoom`, `tolerance`, `simplify`, `fit` and `fallback` (the client will read the visible extent again). Never the extent looked at nor a value. On the application side, `poad logs app event=app_map_load` gives the first load of each map (`read_mode`, points, clusters, extent, `fit`), `event=app_map_load_error` a refused layer (`store`, `component`, `error_code`, `source_code`, `status`, `request_id` of the `geo_refused` line, `read_mode`, `zoom`, `fallback`), and `poad logs calc=carteGares` everything a map read, server and browser together.
