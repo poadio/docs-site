@@ -67,7 +67,7 @@ Un store sur une table peut inclure ses relations vers une seule ligne : avec `i
 - **Un champ, une entrée** : une règle ajoutée à un champ déjà relié complète son entrée. Deux champs qui lisent la même colonne sont signalés par un avertissement (`field_same_column`).
 - **Déclarer un champ** s’ouvre sur le genre **Colonne** : un défaut ou une règle sur une colonne. **Formule (calculé)** se choisit dans la liste ; une formule vide (« = » seul) n’est jamais enregistrée, et le champ garde sa liaison. Aucune erreur ne s’affiche avant que la formule soit commencée ; ensuite, chaque erreur s’affiche sous le champ déclaré, en français, jamais dans un bandeau au-dessus.
 - **Changer de source** : `store_fields_remapped` donne aussi `lookups: [{ field, key, to }]` ; `to` vaut `null` quand la clé est à relier à la main.
-- Une valeur technique sans libellé s’affiche lisible : `en_cours` devient « En cours ».
+- Une valeur technique sans libellé s’affiche lisible, accents compris : `en_cours` devient « En cours », `demandee` « Demandée ».
 
 ### Tableau de tâches et calendrier
 
@@ -90,9 +90,10 @@ Les colonnes du **Tableau de tâches** sont les choix du champ Statut, avec leur
 | **Fiche** | Une ligne lue par l’identifiant de l’adresse (`/<table>/:id`), en lecture seule. |
 | **Liste et fiche** | Le tableau à gauche ; la ligne cliquée devient la fiche de droite, modifiable ; **Ajouter**. |
 
-- Chaque champ a un libellé lisible (`materiel_id` → « Matériel »).
+- Chaque champ a un libellé lisible, par la même règle que les formulaires, les listes, les fiches, les listes liées et les messages des contraintes : une clé étrangère prend le nom de sa relation (`materiel_id` → « Matériel »), `created_at` devient « Créé le » (`updated_at` : « Modifié le »), une valeur de choix montre son libellé (« En panne », « Demandée », jamais `en_panne`).
 - Une clé étrangère devient une liste qui montre le libellé de la ligne liée ; un `CHECK` devient une liste de choix ; une colonne `NOT NULL` sans défaut devient Obligatoire.
-- Les colonnes remplies par le serveur (clé, `created_at`, auteur) sont cachées en saisie ; une date de création reste lisible dans la Liste et la Fiche.
+- Les colonnes remplies par la base ne sont jamais à saisir : défaut `now()` (ou `current_timestamp`…), auteur `auth.uid()`, identité, colonne générée. Une date proposée (défaut `current_date`) reste un champ, qu’on peut changer. Une date de création reste lisible dans la Liste et la Fiche. La même règle vaut pour un gabarit relié à une table.
+- Une clé étrangère obligatoire, rendue par sa liste, porte l’astérisque comme tout champ Obligatoire.
 - Une table hors de l’API (`auth.users`, tables internes) est refusée (`table_outside_api`).
 - MCP : `front_save` avec `from_table: { table, kind }`, `kind` valant `form`, `list`, `record` ou `list-record`. Chaque page générée laisse une ligne `front_page_generated` (table, sorte, champs).
 
@@ -110,7 +111,7 @@ L’ordre des événements, l’annulation d’une opération, les événements 
 
 ## Aperçu
 
-**Aperçu** fait tourner la page pour de vrai, avec les données et les droits de la session (ou de l’utilisateur choisi dans **Voir comme**). La barre du bas propose **Design** (retour au designer) et **Inspecteur** (l’état des stores, leur graphe, la trace des événements). **Lecture** ouvre l’application en vrai, brouillon compris, dans un nouvel onglet.
+**Aperçu** fait tourner la page pour de vrai, avec les données et les droits de la session (ou de l’utilisateur choisi dans **Voir comme**). La barre du bas propose **Design** (retour au designer) et **Inspecteur** (l’état des stores, leur graphe, la trace des événements). L’inspecteur montre les stores de la page, puis ceux de l’application, marqués **Application** (lus une fois, lisibles sur toutes les pages) ; il reste ouvert sur une page refusée et sur l’écran de connexion. **Lecture** ouvre l’application en vrai, brouillon compris, dans un nouvel onglet.
 
 ## Accès d’une page
 
@@ -125,10 +126,15 @@ Exemple : réserver une page aux gestionnaires dont le rôle est rangé dans une
 "access": "= profil.current.role = 'gestionnaire'"
 ```
 
-- Une page à condition demande d’abord la connexion. Connecté, pour qui la condition est fausse : son entrée du menu disparaît, et son adresse directe affiche « Accès refusé » au lieu de la page. Une ligne `app_page_denied` part au puits (la page, la raison, les stores lus ; jamais l’utilisateur).
+- Une page à condition demande d’abord la connexion. Connecté, pour qui la condition est fausse : son entrée du menu disparaît, et son adresse directe affiche « Accès refusé » au lieu de la page. Une ligne `app_page_denied` part au puits (la page, la raison, les stores lus ; l’identifiant de l’utilisateur, `user_id`, comme toute ligne, jamais son e-mail ni une valeur lue par la condition).
 - Le menu suit l’accès des pages, partout : menu du layout, barre du haut, barre de navigation. Dans **Menu**, une entrée peut aussi avoir sa propre condition : l’œil de l’entrée, **Visible si…**. L’étiquette **Condition** marque une page réservée, dans le menu et dans la liste des pages.
 - **Voir comme**, en haut du designer, propose aussi les utilisateurs du projet (recherche par e-mail). L’aperçu montre alors son menu, ses pages et ses données, en lecture seule. Seul l’identifiant est gardé, jamais un jeton.
 - Une condition illisible est signalée à l’enregistrement (`page_access_invalid`, `menu_visible_invalid`) et vaut « faux » à l’affichage.
+- **Une fonction SQL dans la condition** : `= est_gestionnaire()`, ou `= est_gestionnaire() or profil.current.role = 'admin'`. Le panneau Logique propose les fonctions booléennes du projet à la complétion, pour une page comme pour une entrée du menu.
+- Sa valeur vient du serveur, jamais du navigateur : il appelle la fonction avec la session du visiteur (son rôle et son identifiant) ; dans l’aperçu, pour l’utilisateur choisi sous **Voir comme**. L’appel est en lecture seule, coupé après 3 secondes, toujours annulé.
+- Le résultat est gardé une minute. Tant que l’appel court, ni la page ni l’entrée ne s’affichent ; un échec (fonction écartée, refus, délai) vaut un refus.
+- Seules les fonctions écrites dans les conditions de l’application (pages et menu, 8 au plus par condition) sont appelées, et seulement si un droit pourrait les appeler (mêmes règles que les [Droits sans SQL](https://docs.poad.io/0.93/fr/base-de-donnees/droits-sans-sql/) : exécutable par `authenticated`, une seule version, une seule valeur) et si elles renvoient un booléen. Sinon, l’enregistrement avertit (`page_access_function`, `menu_visible_function`) et la condition vaut « faux ».
+- Journaux : `front_access_call` (service meta), une ligne par appel avec la fonction, le résultat (`true`, `false` ou `error` et son `error_code`) et la durée, jamais la valeur d’un argument. Une page refusée par la fonction laisse `app_page_denied` avec `reason=function` (le serveur a répondu non) ou `reason=function_error` (l’appel a échoué) et `function=…` : `poad logs app event=app_page_denied reason=function_error`.
 
 > **Cacher une page ne protège pas les données**
 > L’API reste ouverte à qui a le droit de lire. Ce sont les droits de la base qui protègent les lignes : règle-les dans [Droits sans SQL](https://docs.poad.io/0.93/fr/base-de-donnees/droits-sans-sql/). L’inspecteur de la page met un lien vers les droits de chaque table qu’elle lit.

@@ -35,7 +35,7 @@ La règle est la même dans une page, un flow, une transformation et un e-mail :
 
 ## Le panneau Logique
 
-Dans le designer, une condition ou une formule ne s’écrit pas dans un petit champ : elle s’ouvre dans le **panneau Logique**, au-dessus du canevas, qui reste visible et suit chaque changement valide sans attendre « Appliquer ». **Annuler** remet la valeur d’avant ; ouvrir puis fermer ne réécrit rien.
+Dans le designer, une condition ou une formule ne s’écrit pas dans un petit champ : elle s’ouvre dans le **panneau Logique**, au-dessus du canevas, qui reste visible et suit chaque changement valide sans attendre « Appliquer ». **Annuler** remet la valeur d’avant ; ouvrir puis fermer ne réécrit rien. **Échap** ferme le panneau ; avec des modifications pas encore appliquées, il demande d’abord « Abandonner les modifications ? » : **Abandonner** ferme sans rien garder, **Continuer** rend le panneau tel quel.
 
 - **Visible, Désactivé, Lecture seule, Obligatoire** : `Toujours · Jamais · Si…`. « Si… » ouvre le panneau ; ensuite l’inspecteur montre un résumé, par exemple « ƒ Si actif et taille > 1 000 », qui le rouvre.
 - **Une propriété en formule** (couleur, nombre, icône…, bouton ƒ) et **un texte à {{ }}** (bouton `</>`, ou ses pastilles) s’ouvrent dans le même panneau.

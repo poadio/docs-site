@@ -25,7 +25,7 @@ Une variable a une valeur par défaut, propre au projet, et peut avoir une valeu
 
 ## Variables secrètes
 
-Où ranger une clé ? Si le service a un connecteur au catalogue (OVH, Todoist…), crée une connexion. Sinon, range chaque clé dans une variable de type **Secret** (**Réglages › Variables**, puis **Texte** ou **Secret** à la création). Jamais de secret dans une variable `PUBLIC_`, lisible par tout visiteur.
+Où ranger une clé ? Si le service a un connecteur au catalogue (OVH, Todoist…), crée une connexion. Sinon, range chaque clé dans une variable de type **Secret** (**Réglages › Variables**, puis **Texte** ou **Secret** à la création). Jamais de secret dans une variable `PUBLIC_`, lisible par tout visiteur. Le bandeau de **Réglages › Variables** le rappelle : « Service au catalogue : une Connexion (Automatisation › Services externes). Sinon : une variable Secrète ici. »
 
 - Sa valeur va au coffre de l’engine. Elle n’est jamais relue : ni par la console, ni par l’API, ni par le MCP, ni dans les journaux. L’écran dit seulement **Renseignée** ou **À renseigner** ; **Remplacer** en saisit une nouvelle.
 - Jamais dans git : le fichier des variables ne garde que son nom, sa description et le fait qu’elle est secrète. Pas de valeur par défaut, pas de valeur par application, jamais `PUBLIC_`.
@@ -119,7 +119,7 @@ Ce que la console règle ici est écrit dans le projet, sans aucune valeur secr�
 `values` : les champs non secrets (hôte, port, expéditeur, région, endpoint, bucket…). `secrets` : seulement les noms des secrets, à saisir dans chaque environnement. `uses` : où sert chaque connexion ; `"storage.backend": null` dit le disque de l’engine. Une connexion attendue par le fichier et absente de l’environnement reprend ses valeurs à sa création : il ne reste qu’à taper les secrets.
 
 > **Ce qui n’est jamais appliqué tout seul**
-> Une nouvelle adresse (hôte, port, endpoint…) pour une connexion qui a des secrets : ressaisis-les dans la console, sinon ils partiraient vers une adresse que personne n’a vérifiée. Un autre lieu de stockage : il passe par Réglages › Stockage, qui dit ce qui sera supprimé.
+> Une nouvelle adresse (hôte, port, endpoint…) pour une connexion qui a des secrets : ressaisis-les dans la console, sinon ils partiraient vers une adresse que personne n’a vérifiée. Un autre lieu de stockage : il passe par Stockage › Emplacement, qui dit ce qui sera supprimé.
 
 Le fournisseur et les modèles d’IA par défaut choisis dans l’écran IA sont rangés de la même façon dans `poad/ai/settings.json`. Ils passent avant `[ai]` de `poad/config.toml`, qui continue de servir quand le fichier ne fixe rien.
 

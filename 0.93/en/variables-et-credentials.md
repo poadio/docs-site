@@ -25,7 +25,7 @@ A variable has a default value, specific to the project, and can have a value sp
 
 ## Secret variables
 
-Where to put a key? If the service has a connector in the catalog (OVH, Todoist…), create a connection. Otherwise, put each key in a variable of type **Secret** (**Settings › Variables**, then **Text** or **Secret** when creating it). Never a secret in a `PUBLIC_` variable, readable by any visitor.
+Where to put a key? If the service has a connector in the catalog (OVH, Todoist…), create a connection. Otherwise, put each key in a variable of type **Secret** (**Settings › Variables**, then **Text** or **Secret** when creating it). Never a secret in a `PUBLIC_` variable, readable by any visitor. The banner of **Settings › Variables** says so: “A service in the catalog: a Connection (Automation › External services). Otherwise: a Secret variable here.”
 
 - Its value goes to the engine’s vault. It is never read back: not by the console, the API, the MCP, nor in the logs. The screen only says **Set** or **To fill in**; **Replace** types a new one.
 - Never in git: the variables file only keeps its name, its description and the fact that it is secret. No default value, no value per application, never `PUBLIC_`.
@@ -119,7 +119,7 @@ What the console sets here is written into the project, without any secret value
 `values`: the non-secret fields (host, port, sender, region, endpoint, bucket…). `secrets`: only the names of the secrets, to enter in each environment. `uses`: where each connection serves; `"storage.backend": null` means the engine disk. A connection the file expects and the environment lacks takes its values back when it is created: only the secrets are left to type.
 
 > **What is never applied on its own**
-> A new address (host, port, endpoint…) for a connection that has secrets: enter them again in the console, otherwise they would go to an address nobody checked. Another storage place: it goes through Settings › Storage, which says what will be deleted.
+> A new address (host, port, endpoint…) for a connection that has secrets: enter them again in the console, otherwise they would go to an address nobody checked. Another storage place: it goes through Storage › Location, which says what will be deleted.
 
 The default AI provider and models chosen in the AI screen are kept the same way in `poad/ai/settings.json`. They come before `[ai]` of `poad/config.toml`, which still applies when the file sets nothing.
 

@@ -41,4 +41,4 @@ Permissions are RLS policies on `storage.objects` and `storage.buckets`, written
 
 ## In the console
 
-- Data › Files
+- Storage › Files

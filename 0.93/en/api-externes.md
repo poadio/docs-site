@@ -11,7 +11,7 @@
 
 ## Declare an API
 
-1. Open **External APIs**, then **New**. Give a namespace (`meteo`) and the service address.
+1. Open **API › External APIs**, then **New**. Give a namespace (`meteo`) and the service address.
 2. In **Settings**, pick the security: **Token**, **Header**, **Parameter**, **ID** (user and password), **Login**, **Connection** or **None**. The key is a project variable, picked from the list (**Create** if it does not exist): never written in the API. Choose who can call: Members (default), All, or roles.
 3. In **Functions**, add what you want to call: method, route (`/alerts/{zone}` creates the `zone` argument), arguments, the part of the response to keep, cache.
 4. **Test** makes a real call and shows the response and how long it took.

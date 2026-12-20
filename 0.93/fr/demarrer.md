@@ -57,11 +57,12 @@ Première fois ? [Ma première application](https://docs.poad.io/0.93/fr/ma-prem
 
 ### Le menu de la console
 
-À gauche, **Accueil** puis sept groupes : **Applications**, **Base de données**, **Utilisateurs**, **Data**, **Automatisation**, **Livraison**, **Réglages**. Chaque groupe se replie, et l’écran ouvert ouvre le sien. Les écrans rares sont derrière **Plus (n)**, en fin de groupe.
+À gauche, **Accueil** puis neuf groupes : **Applications**, **Base de données**, **Utilisateurs**, **API**, **Stockage**, **Data**, **Automatisation**, **Livraison**, **Réglages**. Chaque groupe se replie, et l’écran ouvert ouvre le sien. Les écrans rares sont derrière **Plus (n)**, en fin de groupe.
 
 - **Filtrer** trouve un écran sans les accents, et par ses anciens noms (« Connexions » trouve Services externes). **Entrée** ouvre le premier résultat, **Échap** vide le filtre.
+- **API** rassemble tout ce qui touche aux API : l’API publiée à des tiers (**Routes**, **Consommateurs**, **Usage**, **Accès**), **GraphQL** (venu de Base de données), les **API externes** que le projet appelle (venues d’Automatisation) et le serveur **MCP** (venu de Réglages). **Stockage** rassemble **Fichiers** (les buckets, venus de Data) et **Emplacement** (où le contenu des fichiers est rangé : disque de l’engine, S3…, venu de Réglages).
 - Onglets **Tout**, **Favoris**, **Récents**. L’étoile d’une entrée l’épingle : un écran (Tables, Éditeur SQL) dans tous tes projets, un objet (une table, une application) dans ce projet seulement. **Récents** garde les 10 derniers écrans de ce projet.
-- Nouveaux noms : **Services externes** (avant Connexions), **Écran de connexion** d’une application (avant Connexion), **Vue d’ensemble** d’une application (avant Accueil), **Utilisateurs › Comptes** (avant Authentification › Utilisateurs), **Utilisateurs › Sécurité** (avant Authentification › Réglages), **Réglages › Accès à l’API** (avant API › Réglages), **Réglages › Stockage** et **Data › Fichiers**. Les adresses des écrans ne changent pas.
+- Nouveaux noms : **Services externes** (avant Connexions), **Écran de connexion** d’une application (avant Connexion), **Vue d’ensemble** d’une application (avant Accueil), **Utilisateurs › Comptes** (avant Authentification › Utilisateurs), **Utilisateurs › Sécurité** (avant Authentification › Réglages), **API › Accès** (avant Réglages de l’API), **API › Routes** (avant API publiée), **Stockage › Emplacement** (avant Réglages du stockage). Les adresses des écrans ne changent pas.
 
 ## Ou sur poad.io, sans rien installer
 

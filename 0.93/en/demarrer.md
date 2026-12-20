@@ -57,11 +57,12 @@ First time? [My first application](https://docs.poad.io/0.93/en/ma-premiere-appl
 
 ### The console menu
 
-On the left, **Home** then seven groups: **Applications**, **Database**, **Users**, **Data**, **Automation**, **Delivery**, **Settings**. Each group folds, and the open screen opens its own. Rarely used screens sit behind **More (n)**, at the end of the group.
+On the left, **Home** then nine groups: **Applications**, **Database**, **Users**, **API**, **Storage**, **Data**, **Automation**, **Delivery**, **Settings**. Each group folds, and the open screen opens its own. Rarely used screens sit behind **More (n)**, at the end of the group.
 
 - **Filter** finds a screen ignoring accents, and by its former names (“Connections” finds External services). **Enter** opens the first result, **Esc** clears the filter.
+- **API** gathers everything about APIs: the API published to third parties (**Routes**, **Consumers**, **Usage**, **Access**), **GraphQL** (moved from Database), the **External APIs** the project calls (moved from Automation) and the **MCP** server (moved from Settings). **Storage** gathers **Files** (the buckets, moved from Data) and **Location** (where file contents are kept: the engine’s disk, S3…, moved from Settings).
 - **All**, **Favorites**, **Recent** tabs. The star of an entry pins it: a screen (Tables, SQL editor) in all your projects, an object (a table, an application) in this project only. **Recent** keeps the last 10 screens of this project.
-- New names: **External services** (formerly Connections), an application’s **Sign-in screen**, an application’s **Overview** (formerly Home), **Users › Accounts** (formerly Authentication › Users), **Users › Security** (formerly Authentication › Settings), **Settings › API access** (formerly API › Settings), **Settings › Storage** and **Data › Files**. Screen addresses do not change.
+- New names: **External services** (formerly Connections), an application’s **Sign-in screen**, an application’s **Overview** (formerly Home), **Users › Accounts** (formerly Authentication › Users), **Users › Security** (formerly Authentication › Settings), **API › Access** (formerly API settings), **API › Routes** (formerly Published API), **Storage › Location** (formerly Storage settings). Screen addresses do not change.
 
 ## Or on poad.io, nothing to install
 

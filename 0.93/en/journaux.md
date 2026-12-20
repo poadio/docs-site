@@ -42,7 +42,7 @@ poad logs variable=TVDB_KEY             # one variable: saved, removed (never it
 
 ## Write to the logs
 
-Nothing to install. In a function, `console.log` is enough. In a flow step, whatever the container writes to its output becomes lines, with the name of the flow, the run and the step.
+Nothing to install. In a function, `console.log` is enough. In a flow step, whatever the container writes to its output becomes lines, with the name of the flow, the run and the step. Applications send theirs from the browser (`poad logs app`): an attribute can be a list of simple values, such as the fields in error of `app_store_write_error`, kept up to 20 items, each text cut at 120 characters, secrets masked.
 
 > **Never a secret in a line**
 > A log is read, searched and shared. Never write a password, a token or a key in it.

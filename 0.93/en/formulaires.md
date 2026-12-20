@@ -59,9 +59,9 @@ A column that references another table (foreign key) becomes a dropdown when the
   "where": { "pays_id": "{{ commandes.current.pays_id }}" } } }
 ```
 
-Une table de liaison (plusieurs à plusieurs) donne un champ d’**étiquettes** (`kind: "many"`) : ajouter ou retirer une étiquette écrit dans la table de liaison **dans la même transaction** que la fiche, y compris pour une fiche nouvelle (la clé créée est reportée). Une table qui référence la fiche (un à plusieurs) donne une **liste liée** (`kind: "related"`) avec Ajouter et Supprimer.
+A link table (many to many) gives a **tags** field (`kind: "many"`): adding or removing a tag writes to the link table **in the same transaction** as the record, including for a new record: the record and its rows go in a single batch, the created key is carried over, and a refusal writes nothing. The link table must have a single-column key (an `id` column and the unique pair): with a composite key, multiple choice is not offered and the designer says why. A table that references the record (one to many) gives a **related list** (`kind: "related"`) with Add and Delete.
 
-> Le même mécanisme vaut partout où une clé étrangère se modifie : formulaire, tableau, fenêtre Créer. Le générateur de pages et le MCP proposent ces champs d’eux-mêmes.
+> The same dropdown is used wherever the form edits a foreign key, Create dialog included. The page generator and the MCP propose these fields on their own.
 
 ## Create and check a record
 
@@ -71,21 +71,24 @@ A **Save** with nothing to write (no change, or an empty record) stops the actio
 
 - **Required**, ticked on a bound field, becomes a store rule: everything is checked at once, and each error shows under its field, with its label.
 - When you bind a table, `NOT NULL` columns without a default make their fields Required, and the choices of a `CHECK` constraint fill the lists.
+- The asterisk follows the same rule for every field, whatever its component: a required foreign key shown as its list (“Matériel”) has it too.
+- Labels with nothing declared: a foreign key takes the name of its relation (`materiel_id` → “Matériel”), `created_at` becomes “Created” (“Créé le” in French), a choice value its label (“En panne”). The same rule serves lists, records, related lists and constraint messages.
+- A column filled by the database (`now()` or `auth.uid()` default, identity, generated column) is never a field to enter, in a bound template as in a “From a table” page.
 - A refusal shows only once.
 - An error that names two fields shows under each of them: a refused `CHECK (fin > debut)` shows its message under both fields, like an overlap.
 - A date without a time entered for a date-time column (`timestamptz`) is saved at midnight, browser local time, and no longer at midnight UTC (01:00 in Paris). A date with its time keeps it; a `date` column stays a day.
-- Binding a template removes its examples (titles, subtitle, series, choices, values, people’s names) and gives the title the page’s name; a button that adds a row to the bound store gets the label “Add”. A title written with `{{ }}` stays as it is.
+- Binding a template removes its examples (titles, subtitle, series, choices, values, people’s names) and gives the title the page’s name; a button that adds a row to the bound store gets the label “Add”. A title written with `{{ }}` stays as it is. The `front_template_applied` line names the cleared examples (`examples_cleared`, `component.property`) and the example components removed entirely (`examples_removed`), 20 at most each: `poad logs app event=front_template_applied`.
 - A bound template shows a foreign key by the label of the linked row (`categorie.nom`), never by its key; it no longer has example text, and never targets `auth.users` nor the author columns (`created_by`, `updated_by`), filled by the database.
 
-## With the **Personalize** option (`personalize`), every signed-in user rearranges their record in the published application: **Personalize** button, drag or arrows, eye to hide, **Default** to go back to the designer layout. `personalizeRoles` limits the option to roles. Locked fields do not move.
+## Personalize
+
+With the **Personalize** option (`personalize`), every signed-in user rearranges their record in the published application: **Personalize** button, drag or arrows, eye to hide, **Default** to go back to the designer layout. `personalizeRoles` limits the option to roles. Locked fields do not move.
 
 Every user’s layout is kept in a system table under RLS: users read and write only their own, and the server refuses a layout for a form that does not allow it. A personal layout only arranges and hides: it adds no field and bypasses no policy.
 
-Through the MCP
+## Through the MCP
 
-## The `front_form_layout` tool reads the layout (without `ops`) or applies gestures at once:
-
-L’outil `front_form_layout` lit la disposition (sans `ops`) ou applique des gestes en une fois :
+The `front_form_layout` tool reads the layout (without `ops`) or applies gestures at once:
 
 ```json
 front_form_layout { "front": "…", "page": "commande", "form": "fiche", "ops": [
@@ -96,12 +99,12 @@ front_form_layout { "front": "…", "page": "commande", "form": "fiche", "ops": 
   { "op": "lock", "field": "numero", "locked": true } ] }
 ```
 
-## The catalog offers the **Fiche commande** (order record) example: an order with its customer (searchable dropdown, Open and Create), its tags as many-to-many, and the Lines tab with the related list of order lines.
+## Example: Order record
 
-Logs
+The catalog offers the **Fiche commande** (order record) example: an order with its customer (searchable dropdown, Open and Create), its tags as many-to-many, and the Lines tab with the related list of order lines.
 
-## Journaux
+## Logs
 
-- `front_form_layout` (meta) : une modification de disposition dans le designer ou par le MCP.
-- `form_layout_saved`, `form_layout_reset`, `form_layout_refused` (data) : la disposition personnelle d’un utilisateur.
-- `app_form_related_saved`, `app_relation_created`, `app_related_error` (app) : l’enregistrement avec les tables liées.
+- `front_form_layout` (meta): a layout change in the designer or through the MCP.
+- `form_layout_saved`, `form_layout_reset`, `form_layout_refused` (data): a user’s personal layout.
+- `app_form_related_saved`, `app_relation_created`, `app_related_error` (app): saving with linked tables.

@@ -42,7 +42,7 @@ poad logs variable=TVDB_KEY             # une variable : enregistrée, retirée 
 
 ## Écrire dans les journaux
 
-Rien à installer. Dans une fonction, `console.log` suffit. Dans une étape de flow, ce que le conteneur écrit sur sa sortie devient des lignes, avec le nom du flow, de l’exécution et de l’étape.
+Rien à installer. Dans une fonction, `console.log` suffit. Dans une étape de flow, ce que le conteneur écrit sur sa sortie devient des lignes, avec le nom du flow, de l’exécution et de l’étape. Les applications envoient les leurs depuis le navigateur (`poad logs app`) : un attribut peut y être une liste de valeurs simples, comme les champs en erreur d’`app_store_write_error`, gardée jusqu’à 20 éléments, chaque texte coupé à 120 caractères, secrets masqués.
 
 > **Jamais de secret dans une ligne**
 > Un journal se lit, se cherche et se partage. N’y écris ni mot de passe, ni jeton, ni clé.

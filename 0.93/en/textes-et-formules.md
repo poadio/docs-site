@@ -35,7 +35,7 @@ The rule is the same in a page, a flow, a transformation and an e-mail: the same
 
 ## The Logic panel
 
-In the designer, a condition or a formula is not written in a small field: it opens in the **Logic panel**, above the canvas, which stays visible and follows every valid change without waiting for “Apply”. **Cancel** puts the previous value back; opening then closing rewrites nothing.
+In the designer, a condition or a formula is not written in a small field: it opens in the **Logic panel**, above the canvas, which stays visible and follows every valid change without waiting for “Apply”. **Cancel** puts the previous value back; opening then closing rewrites nothing. **Esc** closes the panel; with changes not applied yet, it first asks “Discard the changes?”: **Discard** closes without keeping anything, **Continue** gives the panel back as it was.
 
 - **Visible, Disabled, Read-only, Required**: `Always · Never · If…`. “If…” opens the panel; then the inspector shows a summary such as “ƒ If active and size > 1,000” that reopens it.
 - **A property as a formula** (color, number, icon…, ƒ button) and **a text with {{ }}** (`</>` button, or its pills) open in the same panel.

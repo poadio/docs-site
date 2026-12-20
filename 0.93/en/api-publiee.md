@@ -109,7 +109,7 @@ if (!consommateur) return Response.json({ error: 'reserved for the published API
 
 ## Consumers, keys and limits
 
-A consumer is a third party you open the API to. In the Consumers screen (API section of the menu), you give it a name, scopes, a rate per minute and, if you want, a daily quota and the list of addresses from which its keys are accepted. Consumers and their keys live in the database, not in git.
+A consumer is a third party you open the API to. In **API › Consumers**, you give it a name, scopes, a rate per minute and, if you want, a daily quota and the list of addresses from which its keys are accepted. Consumers and their keys live in the database, not in git.
 
 **1. Create the consumer**  
 Its name can’t be changed afterwards. Its scopes open the routes that require one; a route without a scope accepts any valid key.
@@ -165,7 +165,7 @@ The Usage screen counts calls and errors per consumer and per route. Each call a
 
 ## API access
 
-The Settings screen (API section of the menu) configures the published API for the whole project. It writes `poad/api/settings.json`, stored in git next to the definitions; everything in it is optional, and the engine applies it within a few seconds, without a restart. These settings apply to the routes and the documentation, never to the console.
+**API › Access** configures the published API for the whole project. It writes `poad/api/settings.json`, stored in git next to the definitions; everything in it is optional, and the engine applies it within a few seconds, without a restart. These settings apply to the routes and the documentation, never to the console.
 
 | Setting | What it does |
 | --- | --- |
@@ -206,9 +206,9 @@ The summaries, descriptions and tags of the routes make the quality of this docu
 
 ## In the console
 
-- Settings › Published API
-- Settings › Consumers
-- Settings › API usage
-- Settings › API access
+- API › Routes
+- API › Consumers
+- API › Usage
+- API › Access
 - Automation › Functions
 - Delivery › Logs

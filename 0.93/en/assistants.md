@@ -11,7 +11,7 @@
 
 ## Creating a token
 
-In the MCP screen (Project section of the menu), “New token”. One token per assistant or per person: it can be revoked on its own, without affecting the others. It is shown only once; the project keeps only its fingerprint.
+In **API › MCP**, “New token”. One token per assistant or per person: it can be revoked on its own, without affecting the others. It is shown only once; the project keeps only its fingerprint.
 
 | Role | What the token sees |
 | --- | --- |
@@ -98,6 +98,6 @@ Since engine 0.90.5, the assistant can write a short script that chains the tool
 
 ## In the console
 
-- Settings › MCP
+- API › MCP
 - Database › RLS policies
 - Delivery › Logs

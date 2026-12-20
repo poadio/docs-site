@@ -28,7 +28,8 @@ A condition can also call a SQL function of the project by its name: `est_gestio
 For a rule that reads another table (“their profile is a manager”), write the function first, as a [named query](https://docs.poad.io/0.93/en/base-de-donnees/requete-nommee/) or in SQL, then call it by its name in the condition.
 
 - A function left out is shown with its reason, never hidden: `authenticated` cannot execute it (`GRANT EXECUTE … TO authenticated`), it returns several rows, or several versions share its name. poad’s internal functions are never offered.
-- An equality between a column and a value of the same type is written as such (`emprunteur_id = (select auth.uid())`): the column’s index is used. Remember to index the columns your conditions compare; the **Missing index** check reminds you.
+- A function called with no column of the row (`est_gestionnaire()`, `seuil(3)`, `peut_voir(auth.uid())`) is evaluated once per query: poad writes it `(select …)`, like `auth.uid()`. A function that receives a column (`gere_materiel(materiel_id)`) runs for every row: prefer a condition on an indexed column then.
+- On its own, an equality between a column and a value of the same type (`emprunteur_id = user.id`, written `emprunteur_id = (select auth.uid())`) uses the column’s index: remember to index the columns your conditions compare; the **Missing index** check reminds you. A “function OR own rows” condition (`est_gestionnaire() or emprunteur_id = user.id`) is still a full scan of the table, now fast: the function is computed only once (a few milliseconds instead of 847 on 50,000 rows).
 - Cancelling a condition always puts the cell back as it was.
 - “Own rows” is also offered when the key leads to a profiles table whose key references `auth.users`, whatever that table is called.
 

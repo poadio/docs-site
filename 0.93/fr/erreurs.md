@@ -68,7 +68,7 @@ Sans écrire de migration : **Base de données › Tables › Contraintes** donn
 - vérification : la condition dite en clair, par exemple « « Retour » doit être supérieur ou égal à « Emprunt » » ;
 - exclusion : la période en chevauche une autre.
 
-- Dans une phrase, une colonne prend son libellé : le libellé déclaré, sinon le nom de la relation pour une clé étrangère (`materiel_id` → « Matériel », jamais « Materiel id »), sinon son nom rendu lisible (`debut` → « Début »).
+- Dans une phrase, une colonne prend son libellé : le libellé déclaré, sinon le nom de la relation pour une clé étrangère (`materiel_id` → « Matériel », jamais « Materiel id »), « Créé le » pour `created_at`, sinon son nom rendu lisible (`debut` → « Début ») : la même règle que les formulaires et les listes des applications.
 - La réponse porte `labels`, le libellé écrit pour chaque colonne citée (`{ "materiel_id": "Matériel" }`). `@poadio/data` le transmet : dans une application, le libellé du champ du formulaire lié le remplace (« Du », « Au »).
 - Une contrainte `NOT NULL` a sa pastille **Obligatoire** dans l’écran Contraintes ; sans message, la phrase est « … est obligatoire. ».
 

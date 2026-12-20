@@ -109,7 +109,7 @@ if (!consommateur) return Response.json({ error: 'réservé à l’API publiée'
 
 ## Consommateurs, clés et limites
 
-Un consommateur est un tiers à qui tu ouvres l’API. Dans l’écran Consommateurs (section API du menu), tu lui donnes un nom, des scopes, un débit par minute et, si tu le veux, un quota par jour et la liste des adresses d’où ses clés sont acceptées. Les consommateurs et leurs clés vivent dans la base, pas dans git.
+Un consommateur est un tiers à qui tu ouvres l’API. Dans **API › Consommateurs**, tu lui donnes un nom, des scopes, un débit par minute et, si tu le veux, un quota par jour et la liste des adresses d’où ses clés sont acceptées. Les consommateurs et leurs clés vivent dans la base, pas dans git.
 
 **1. Créer le consommateur**  
 Son nom ne change plus ensuite. Ses scopes ouvrent les routes qui en exigent un ; une route sans scope accepte toute clé valide.
@@ -165,7 +165,7 @@ L’écran Usage compte les appels et les erreurs par consommateur et par route.
 
 ## Accès à l’API
 
-L’écran Réglages (section API du menu) règle l’API publiée pour tout le projet. Il écrit `poad/api/settings.json`, rangé dans git à côté des définitions ; tout y est facultatif, et l’engine l’applique en quelques secondes, sans redémarrage. Ces réglages valent pour les routes et la documentation, jamais pour la console.
+**API › Accès** règle l’API publiée pour tout le projet. Il écrit `poad/api/settings.json`, rangé dans git à côté des définitions ; tout y est facultatif, et l’engine l’applique en quelques secondes, sans redémarrage. Ces réglages valent pour les routes et la documentation, jamais pour la console.
 
 | Réglage | Ce qu’il fait |
 | --- | --- |
@@ -206,9 +206,9 @@ Les résumés, les descriptions et les étiquettes des routes font la qualité d
 
 ## Dans la console
 
-- Réglages › API publiée
-- Réglages › Consommateurs
-- Réglages › Usage de l’API
-- Réglages › Accès à l’API
+- API › Routes
+- API › Consommateurs
+- API › Usage
+- API › Accès
 - Automatisation › Fonctions
 - Livraison › Journaux

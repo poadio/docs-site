@@ -41,4 +41,4 @@ Les droits sont des politiques RLS sur `storage.objects` et `storage.buckets`, �
 
 ## Dans la console
 
-- Data › Fichiers
+- Stockage › Fichiers

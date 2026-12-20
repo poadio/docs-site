@@ -71,10 +71,13 @@ Un **Enregistrer** qui n’a rien à écrire (aucune modification, ou une fiche 
 
 - **Obligatoire**, coché sur un champ relié, devient une règle du store : tout est vérifié d’un coup, et chaque erreur s’affiche sous son champ, avec son libellé.
 - En liant une table, les colonnes `NOT NULL` sans valeur par défaut rendent leurs champs Obligatoires, et les choix d’une contrainte `CHECK` remplissent les listes.
+- L’astérisque suit la même règle pour tout champ, quel que soit son composant : une clé étrangère obligatoire rendue par sa liste (« Matériel ») l’a aussi.
+- Libellés sans rien déclarer : une clé étrangère prend le nom de sa relation (`materiel_id` → « Matériel »), `created_at` devient « Créé le », une valeur de choix son libellé (« En panne »). La même règle sert aux listes, aux fiches, aux listes liées et aux messages des contraintes.
+- Une colonne remplie par la base (défaut `now()` ou `auth.uid()`, identité, colonne générée) n’est jamais un champ à saisir, dans un gabarit relié comme dans une page « Depuis une table ».
 - Un refus s’affiche une seule fois.
 - Une erreur qui nomme deux champs s’affiche sous chacun d’eux : une vérification `CHECK (fin > debut)` refusée montre son message sous les deux champs, comme un chevauchement.
 - Une date sans heure saisie pour une colonne date-heure (`timestamptz`) est enregistrée à minuit, heure locale du navigateur, et non plus à minuit UTC (01:00 à Paris). Une date avec son heure la garde ; une colonne `date` reste un jour.
-- Relier un gabarit retire ses exemples (titres, sous-titre, séries, choix, valeurs, noms de personnes) et donne au titre le nom de la page ; un bouton qui ajoute une ligne au store relié prend le libellé « Ajouter ». Un titre écrit en `{{ }}` reste tel quel.
+- Relier un gabarit retire ses exemples (titres, sous-titre, séries, choix, valeurs, noms de personnes) et donne au titre le nom de la page ; un bouton qui ajoute une ligne au store relié prend le libellé « Ajouter ». Un titre écrit en `{{ }}` reste tel quel. La ligne `front_template_applied` nomme les exemples effacés (`examples_cleared`, `composant.propriété`) et les composants d’exemple retirés tout entiers (`examples_removed`), 20 au plus chacun : `poad logs app event=front_template_applied`.
 - Un gabarit relié montre une clé étrangère par le libellé de la ligne liée (`categorie.nom`), jamais par sa clé ; il n’a plus de texte d’exemple, et ne vise jamais `auth.users` ni les colonnes d’auteur (`created_by`, `updated_by`), remplies par la base.
 
 ## Personnaliser

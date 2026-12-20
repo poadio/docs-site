@@ -11,7 +11,7 @@
 
 ## Déclarer une API
 
-1. Ouvre **API externes**, puis **Nouvelle**. Donne un espace (`meteo`) et l’adresse du service.
+1. Ouvre **API › API externes**, puis **Nouvelle**. Donne un espace (`meteo`) et l’adresse du service.
 2. Dans **Réglages**, choisis la sécurité : **Jeton**, **En-tête**, **Paramètre**, **Identifiant** (utilisateur et mot de passe), **Login**, **Connexion** ou **Aucune**. La clé est une variable du projet, choisie dans la liste (**Créer** si elle n’existe pas) : jamais écrite dans l’API. Choisis qui peut appeler : Membres (par défaut), Tous, ou des rôles.
 3. Dans **Fonctions**, ajoute ce que tu veux appeler : méthode, route (`/alerts/{zone}` crée l’argument `zone`), arguments, partie de la réponse à garder, cache.
 4. **Tester** fait un vrai appel et montre la réponse et la durée.

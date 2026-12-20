@@ -28,7 +28,8 @@ Une condition peut aussi appeler une fonction SQL du projet par son nom : `est_g
 Pour une règle qui lit une autre table (« son profil est gestionnaire »), écris d’abord la fonction, en [requête nommée](https://docs.poad.io/0.93/fr/base-de-donnees/requete-nommee/) ou en SQL, puis appelle-la par son nom dans la condition.
 
 - Une fonction écartée est dite avec sa raison, jamais tue : `authenticated` ne peut pas l’exécuter (`GRANT EXECUTE … TO authenticated`), elle renvoie plusieurs lignes, ou plusieurs versions portent ce nom. Les fonctions internes de poad ne sont jamais proposées.
-- Une égalité entre une colonne et une valeur du même type est écrite telle quelle (`emprunteur_id = (select auth.uid())`) : l’index de la colonne sert. Pense à indexer les colonnes que tes conditions comparent ; le contrôle **Index manquant** le rappelle.
+- Une fonction appelée sans colonne de la ligne (`est_gestionnaire()`, `seuil(3)`, `peut_voir(auth.uid())`) est évaluée une seule fois par requête : poad l’écrit `(select …)`, comme `auth.uid()`. Une fonction qui reçoit une colonne (`gere_materiel(materiel_id)`) tourne pour chaque ligne : préfère alors une condition sur une colonne indexée.
+- Seule, une égalité entre une colonne et une valeur du même type (`emprunteur_id = user.id`, écrite `emprunteur_id = (select auth.uid())`) passe par l’index de la colonne : pense à indexer les colonnes que tes conditions comparent ; le contrôle **Index manquant** le rappelle. Une condition « fonction OU ses lignes » (`est_gestionnaire() or emprunteur_id = user.id`) reste un parcours complet de la table, désormais rapide : la fonction n’est calculée qu’une fois (quelques millisecondes au lieu de 847 sur 50 000 lignes).
 - Annuler une condition remet toujours la case comme elle était.
 - « Ses lignes » est aussi proposé quand la clé mène à une table de profils dont la clé référence `auth.users`, quel que soit le nom de cette table.
 
