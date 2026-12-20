@@ -63,6 +63,17 @@ Une table de liaison (plusieurs à plusieurs) donne un champ d’**étiquettes**
 
 > La même liste déroulante sert partout où le formulaire modifie une clé étrangère, fenêtre Créer comprise. Le générateur de pages et le MCP proposent ces champs d’eux-mêmes.
 
+## Créer et vérifier une fiche
+
+Un store **Enregistrement** sur une table, sans clé ni dépendance, est une fiche à créer : la page s’ouvre sur une fiche nouvelle, ses champs la remplissent, et **Enregistrer** crée la ligne.
+
+Un **Enregistrer** qui n’a rien à écrire (aucune modification, ou une fiche vide) arrête l’action et le dit (`nothing_to_save`, `nothing_filled`) : les actions suivantes ne tournent pas.
+
+- **Obligatoire**, coché sur un champ relié, devient une règle du store : tout est vérifié d’un coup, et chaque erreur s’affiche sous son champ, avec son libellé.
+- En liant une table, les colonnes `NOT NULL` sans valeur par défaut rendent leurs champs Obligatoires, et les choix d’une contrainte `CHECK` remplissent les listes.
+- Un refus s’affiche une seule fois.
+- Relier un gabarit retire ses exemples (titres, séries, choix, valeurs) et donne au titre le nom de la page.
+
 ## Personnaliser
 
 Avec l’option **Personnaliser** (`personalize`), chaque utilisateur connecté réorganise sa fiche dans l’application publiée : bouton **Personnaliser**, glisser ou flèches, œil pour masquer, **Par défaut** pour revenir à la disposition du designer. `personalizeRoles` limite l’option à des rôles. Les champs verrouillés ne bougent pas.

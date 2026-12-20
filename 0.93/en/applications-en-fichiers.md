@@ -73,7 +73,7 @@ An application published for the first time on poad.io gets its address when you
 
 ## Publish: open or private
 
-Publishing means opening: the **first** publication of an application makes it **Open** (anyone can open its address), unless you tick **Keep private** in the Publish window. **Private**: only people with the preview link see it. An application already published keeps its visibility at each new publication; change it in **Visibility** (pages canvas). Either way, data stays protected by RLS.
+Publishing means opening: the **first** publication of an application makes it **Open** (anyone can open its address), unless you tick **Keep private** in the Publish window, or its visibility is already set to Private (**Visibility**, `settings.access`, or `access` in `front.json`): the box is then already ticked. **Private**: only people with the preview link see it. An application already published keeps its visibility at each new publication, unless you ask explicitly (`access: "public"`); change it in **Visibility** (pages canvas). Either way, data stays protected by RLS.
 
 | From | How |
 | --- | --- |

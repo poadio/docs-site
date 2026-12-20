@@ -23,6 +23,13 @@ Create and Update always get a `WITH CHECK`: nobody can write a row they would n
 = user.email_verified and (user.email_domain = 'masociete.fr' or user.organization_id = organisation_id)
 ```
 
+A condition can also call a SQL function of the project that returns true or false, for example `fn.est_gestionnaire`. Each argument is linked on its own: to the row’s column with the same name (`p_objet_id` → `objet_id`), otherwise, for a uuid argument, to the signed-in user (`auth.uid()`).
+
+For a rule that reads another table (“their profile is a manager”), write the function first, as a [named query](https://docs.poad.io/0.93/en/base-de-donnees/requete-nommee/) or in SQL, then pick it under **fn** in the Logic panel.
+
+- Cancelling a condition always puts the cell back as it was.
+- “Own rows” is also offered when the key leads to a profiles table whose key references `auth.users`, whatever that table is called.
+
 ## The User object
 
 One name per notion, everywhere: `user.<name>` in a formula, `auth.<name>()` in SQL.

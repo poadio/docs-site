@@ -63,6 +63,17 @@ Une table de liaison (plusieurs à plusieurs) donne un champ d’**étiquettes**
 
 > Le même mécanisme vaut partout où une clé étrangère se modifie : formulaire, tableau, fenêtre Créer. Le générateur de pages et le MCP proposent ces champs d’eux-mêmes.
 
+## Create and check a record
+
+A **Record** store on a table, with no key and no dependency, is a record to create: the page opens on a new record, its fields fill it in, and **Save** creates the row.
+
+A **Save** with nothing to write (no change, or an empty record) stops the action and says so (`nothing_to_save`, `nothing_filled`): the following actions do not run.
+
+- **Required**, ticked on a bound field, becomes a store rule: everything is checked at once, and each error shows under its field, with its label.
+- When you bind a table, `NOT NULL` columns without a default make their fields Required, and the choices of a `CHECK` constraint fill the lists.
+- A refusal shows only once.
+- Binding a template removes its examples (titles, series, choices, values) and gives the title the page’s name.
+
 ## With the **Personalize** option (`personalize`), every signed-in user rearranges their record in the published application: **Personalize** button, drag or arrows, eye to hide, **Default** to go back to the designer layout. `personalizeRoles` limits the option to roles. Locked fields do not move.
 
 Every user’s layout is kept in a system table under RLS: users read and write only their own, and the server refuses a layout for a form that does not allow it. A personal layout only arranges and hides: it adds no field and bypasses no policy.

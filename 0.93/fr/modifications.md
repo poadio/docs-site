@@ -10,6 +10,7 @@ Chaque geste dans la console (une page, une table, un flow, une fonction…) est
 - Filtres : type d’objet (pages, tables, flows, fonctions, sources), personne, période, branche.
 - Un changement fait hors de la console (un commit à la main, un `git push`) apparaît aussi, avec son message.
 - À droite, le détail : ce qui a été ajouté (+), modifié (~) ou retiré (−) dans l’objet, le SQL ou le code en couleurs.
+- Les messages disent ce qui a changé, un verbe par objet : la page changée seule, « Table prets : temps réel activé », les liens d’un flow en phrases.
 - **Ouvrir** mène à l’objet ; **Versions** ouvre sa fiche (voir plus bas).
 
 ## Revenir à un moment
@@ -28,6 +29,8 @@ Une sorte de Time Machine : **Revenir à…**, au-dessus du fil, remet le projet
 - **Versions**, dans le détail d’un changement, ouvre la fiche de l’objet : toutes ses versions, du plus récent au plus ancien, avec **Supprimé** quand il a été supprimé.
 - Clique une version : la différence avec aujourd’hui s’affiche, puis **Revenir à cette version** remet cet objet seul ; le reste du projet reste tel quel.
 - Un objet supprimé se retrouve aussi par **Objets supprimés**, au-dessus du fil : chaque ligne ouvre sa fiche, pour le faire revenir tel qu’il était.
+- Une page supprimée y figure dès sa suppression du brouillon, même si la version publiée la contient encore : ouvre ses versions pour la faire revenir.
+- Les stores et les réglages communs d’une application reviennent par les versions de l’application.
 - **Ouvrir** mène à l’objet (sauf s’il est supprimé). Une table ne revient pas ainsi : sa structure vit dans les migrations ; sa fiche liste ses migrations et propose **Écrire la migration inverse**.
 
 ## Les migrations ne se défont pas

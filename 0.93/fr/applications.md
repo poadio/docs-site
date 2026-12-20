@@ -49,6 +49,30 @@ Un store est une source de données non visuelle. Il se crée en bas du designer
 
 Pour une table : **Ce que lit le store** (**Liste**, **Enregistrement**, **Détail**), les **Colonnes** lues, un **Filtre**, un **Tri**, **Charger à l’affichage**, **Temps réel**. Le store ne lit que les colonnes cochées et celles qu’un composant utilise.
 
+Un store sur une table peut inclure ses relations vers une seule ligne : avec `include: ["materiel"]`, les champs `materiel.nom`, `materiel.etat`… se lisent, en lecture seule, dans les liaisons, les filtres, les formules et les colonnes. Un libellé lié se filtre aussi : `materiel_nom: "Vélo"` garde les lignes dont la clé mène à « Vélo ».
+
+```json
+{ "name": "prets", "type": "store", "store": { "table": "prets",
+  "include": ["materiel"],
+  "where": { "materiel_nom": "Vélo" } } }
+```
+
+- **Recherche** : `ilike`, `notIlike` et la recherche ignorent les accents et les majuscules : « velo » trouve « Vélo ».
+- **Barre de filtres** : les filtres se règlent en cases. La valeur écrite reste `colonne=Libellé|genre|options`, et une colonne peut être `relation.colonne`.
+- **Temps réel d’une vue** : la vue suit les tables qu’elle lit (`realtimeFrom`, rempli à l’enregistrement, 20 tables au plus). Une vue qui ne lit aucune table ne peut pas être en temps réel (`store_realtime_view`).
+- **Un champ, une entrée** : une règle ajoutée à un champ déjà relié complète son entrée. Deux champs qui lisent la même colonne sont signalés par un avertissement (`field_same_column`).
+- **Changer de source** : `store_fields_remapped` donne aussi `lookups: [{ field, key, to }]` ; `to` vaut `null` quand la clé est à relier à la main.
+- Une valeur technique sans libellé s’affiche lisible : `en_cours` devient « En cours ».
+
+### Tableau de tâches et calendrier
+
+Les colonnes du **Tableau de tâches** sont les choix du champ Statut, avec leur valeur, leur libellé, leur couleur et leur ordre. Elles s’affichent même vides. poad les remplit depuis la contrainte `CHECK` de la colonne, et **Depuis la base** les relit.
+
+- Une carte dont la valeur n’est dans aucune colonne va dans **Autres**, qui n’apparaît que s’il le faut.
+- Le rôle **Échéance** montre la date limite sur la carte.
+- **Calendrier** : la barre du haut (‹ Aujourd’hui ›) change de période ; elle s’affiche par défaut. Sans date, il s’ouvre sur le mois courant.
+- Les comptages ont des graduations entières.
+
 ## Événements, code et actions
 
 Chaque événement se remplit en **Actions** (des étapes, sans code) ou en **Code** (TypeScript, exécuté dans le navigateur). Le code reçoit les stores, les composants (`ui`), l’utilisateur et la page :
@@ -69,6 +93,8 @@ L’ordre des événements, l’annulation d’une opération, les événements 
 
 Tout ce que tu fais dans le designer reste un brouillon. **Publier** liste les changements (pages nouvelles ou modifiées), accepte une note de version, et en fait une version numérotée : les visiteurs la voient à leur prochain chargement. **Garder privée** publie sans ouvrir l’application à tous. Chaque version publiée reste dans l’**Historique**.
 
+Une application est **Ouverte** par défaut : si personne n’a réglé sa visibilité, elle s’ouvre à tous dès sa première publication. Réglée sur **Privée** avant (dans **Visibilité**, par `settings.access` depuis le MCP ou l’API, ou par `access` dans `front.json`), elle reste privée, première publication comprise : la fenêtre Publier coche déjà **Garder privée**. Ensuite, publier ne change plus l’accès, sauf si tu le demandes (`access: "public"`).
+
 ## État d’une application
 
 Une application a un seul état, le même dans la liste, l’Accueil, Publications et le canevas :
@@ -85,7 +111,7 @@ Le MCP le dit de la même façon : `front_list` rend `state` (`published`, `priv
 
 **Supprimer**, dans la liste des applications, demande de retaper son nom. La suppression est définitive : ses pages, son brouillon et ses versions publiées sont effacés, son dossier `poad/fronts/<nom>` est retiré et son adresse ne répond plus. Les tables, les utilisateurs et les fichiers du projet ne changent pas. C’est la même suppression depuis la console, l’API ou le MCP.
 
-Sur poad.io, une suppression faite dans la console est un commit du dépôt du projet : « Application Prêts : supprimée ». La ligne `front_deleted` part au puits, avec le nom, le dossier et l’origine (`via`).
+Sur poad.io, une suppression est un commit du dépôt du projet, qu’elle vienne de la console, de l’API ou du MCP : « Application Prêts : supprimée ». La ligne `front_deleted` part au puits, avec le nom, le dossier et l’origine (`via`).
 
 > **Dans git**
 > Une application est un dossier du projet, versionné par git : [Applications en fichiers](https://docs.poad.io/0.93/fr/applications-en-fichiers/).

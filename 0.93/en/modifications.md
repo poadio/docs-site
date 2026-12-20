@@ -10,6 +10,7 @@ Every action in the console (a page, a table, a flow, a function…) is already 
 - Filters: object type (pages, tables, flows, functions, sources), person, period, branch.
 - A change made outside the console (a manual commit, a `git push`) shows up too, with its message.
 - On the right, the detail: what was added (+), changed (~) or removed (−) in the object, SQL or code in colour.
+- Messages say what changed, one verb per object: only the changed page, “Table prets : temps réel activé”, a flow’s links in sentences (messages are in French).
 - **Open** goes to the object; **Versions** opens its sheet (see below).
 
 ## Go back to a moment
@@ -28,6 +29,8 @@ A kind of Time Machine: **Go back to…**, above the feed, puts the project back
 - **Versions**, in a change's detail, opens the object's sheet: all its versions, newest first, with **Deleted** when it was deleted.
 - Click a version: the difference with today shows, then **Go back to this version** restores this object only; the rest of the project stays as it is.
 - A deleted object can also be found through **Deleted objects**, above the feed: each row opens its sheet, to bring it back as it was.
+- A deleted page is listed there as soon as it is deleted from the draft, even if the published version still contains it: open its versions to bring it back.
+- An application’s stores and shared settings come back through the application’s versions.
 - **Open** goes to the object (unless it was deleted). A table does not go back this way: its structure lives in migrations; its sheet lists its migrations and offers **Write the inverse migration**.
 
 ## Migrations are never undone

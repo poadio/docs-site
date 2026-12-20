@@ -49,6 +49,30 @@ A store is a non-visual data source. It is created at the bottom of the designer
 
 For a table: **What the store reads** (**List**, **Record**, **Detail**), the **Columns** read, a **Filter**, a **Sort**, **Load when shown**, **Realtime**. The store only reads the ticked columns and those a component uses.
 
+A store on a table can include its relations to a single row: with `include: ["materiel"]`, the fields `materiel.nom`, `materiel.etat`… can be read, read-only, in bindings, filters, formulas and columns. A linked label can be filtered too: `materiel_nom: "Vélo"` keeps the rows whose key leads to “Vélo”.
+
+```json
+{ "name": "prets", "type": "store", "store": { "table": "prets",
+  "include": ["materiel"],
+  "where": { "materiel_nom": "Vélo" } } }
+```
+
+- **Search**: `ilike`, `notIlike` and search ignore accents and case: “velo” finds “Vélo”.
+- **Filter bar**: filters are set in fields. The written value stays `column=Label|kind|options`, and a column can be `relation.column`.
+- **Realtime of a view**: the view follows the tables it reads (`realtimeFrom`, filled in on save, 20 tables at most). A view that reads no table cannot be realtime (`store_realtime_view`).
+- **One field, one entry**: a rule added to a field already bound completes its entry. Two fields that read the same column are flagged with a warning (`field_same_column`).
+- **Changing the source**: `store_fields_remapped` also gives `lookups: [{ field, key, to }]`; `to` is `null` when the key must be linked by hand.
+- A technical value without a label shows readable: `en_cours` becomes “En cours”.
+
+### Task board and calendar
+
+The columns of the **Task board** are the choices of the Status field, with their value, label, colour and order. They show even when empty. poad fills them from the column’s `CHECK` constraint, and **From the database** reads them again.
+
+- A card whose value is in no column goes into **Others**, which only appears when needed.
+- The **Due date** role shows the deadline on the card.
+- **Calendar**: the top bar (‹ Today ›) changes the period; it shows by default. Without a date, it opens on the current month.
+- Counts have whole-number ticks.
+
 ## Events, code and actions
 
 Each event is filled with **Actions** (steps, no code) or **Code** (TypeScript, run in the browser). The code receives the stores, the components (`ui`), the user and the page:
@@ -69,6 +93,8 @@ The order of events, cancelling an operation, page and application events: [Appl
 
 Everything you do in the designer stays a draft. **Publish** lists the changes (new or changed pages), takes a version note, and makes a numbered version of it: visitors see it on their next load. **Keep private** publishes without opening the application to everyone. Each published version stays in **History**.
 
+An application is **Open** by default: if nobody set its visibility, it opens to everyone at its first publication. Set to **Private** beforehand (in **Visibility**, through `settings.access` from the MCP or the API, or through `access` in `front.json`), it stays private, first publication included: the Publish window already ticks **Keep private**. After that, publishing no longer changes access, unless you ask for it (`access: "public"`).
+
 ## State of an application
 
 An application has a single state, the same in the list, the Home, Publications and the canvas:
@@ -85,7 +111,7 @@ The MCP says it the same way: `front_list` returns `state` (`published`, `privat
 
 **Delete**, in the list of applications, asks you to type its name again. Deleting is final: its pages, its draft and its published versions are erased, its `poad/fronts/<name>` folder is removed and its address no longer answers. The project’s tables, users and files do not change. It is the same deletion from the console, the API or the MCP.
 
-On poad.io, a deletion made in the console is a commit of the project repository: “Application Prêts : supprimée” (the message is in French). The `front_deleted` line goes to the log sink, with the name, the folder and the origin (`via`).
+On poad.io, a deletion is a commit of the project repository, whether it comes from the console, the API or the MCP: “Application Prêts : supprimée” (the message is in French). The `front_deleted` line goes to the log sink, with the name, the folder and the origin (`via`).
 
 > **In git**
 > An application is a folder of the project, versioned by git: [Applications as files](https://docs.poad.io/0.93/en/applications-en-fichiers/).

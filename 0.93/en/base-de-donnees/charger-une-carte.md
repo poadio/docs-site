@@ -33,7 +33,7 @@ With many objects, only points are grouped into bubbles: lines and polygons alwa
 
 ## Lines and polygons at the zoom
 
-For a geometry column, the map always sends its zoom (whole level, rounded down), even in *All* mode. The database then simplifies each line and each polygon to MapLibre’s **half pixel** (512-pixel tiles: tolerance of 360 / (1024 · 2zoom) degrees, half a pixel to one pixel until the next level) and rounds its coordinates to that pixel: 3 decimals at zoom 5, 5 at zoom 10, 6 from zoom 12. When the database allows it (PostGIS linked to GEOS 3.12 or later), it uses `ST_CoverageSimplify`: two neighbouring polygons keep their shared edge, with no gap or overlap. Otherwise (the engine image, GEOS 3.10), each shape is simplified on its own (`ST_SimplifyPreserveTopology`). On screen, nothing changes; the response is much lighter. At each change of level (after 250 ms of calm), the layer is read again at that level. Points do not move.
+For a geometry column, the map always sends its zoom (whole level, rounded down), even in *All* mode. The database then simplifies each line and each polygon to MapLibre’s **half pixel** (512-pixel tiles: tolerance of 360 / (1024 · 2zoom) degrees, half a pixel to one pixel until the next level) and rounds its coordinates to that pixel: 3 decimals at zoom 5, 5 at zoom 10, 6 from zoom 12. The engine’s Postgres ships GEOS 3.15.1: the database uses `ST_CoverageSimplify`, and two neighbouring polygons (two municipalities, for example) keep their shared edge, with no gap or overlap. On a database whose PostGIS is linked to a GEOS older than 3.12, each shape is simplified on its own (`ST_SimplifyPreserveTopology`). On screen, nothing changes; the response is much lighter. At each change of level (after 250 ms of calm), the layer is read again at that level. Points do not move.
 
 A map that fits itself to its data reads **once** when it opens: it sends `fit` (its size in pixels, its padding, its maximum zoom) and the server computes the extent of the result and the fit zoom itself (the one of `fitBounds`), simplifies shapes at that level and returns it in `fit.zoom`.
 
@@ -142,6 +142,8 @@ The `db_geo` tool takes the same request, plus `table` (or `rpc`), under the rol
   "bbox": [-1.2, 44.8, 6.3, 48.9], "zoom": 7,
   "cluster": { "measure": { "fn": "avg", "field": "retard_min" } } }
 ```
+
+On poad.io, the screenshots the MCP takes show the base maps.
 
 ## In the logs
 

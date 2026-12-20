@@ -451,3 +451,9 @@ const poad = createClient<Database>(url, ANON_KEY);
 - Database › SQL functions
 - Database › Triggers
 - Database › Migrations
+
+### New table
+
+**Database › Tables › New table** takes a list of fields: name, type, Required, simple default. The `id` key is created automatically, and everything goes out in a single migration, with a commit “Table prets : créée (4 champs)” (the message is in French). Links, choices and position are added afterwards with **+** in the grid. The MCP tool `db_create_table` accepts `fields` too.
+
+A table’s **Constraints** tab sets the message the user sees when a constraint refuses a write: see [Errors](https://docs.poad.io/0.93/en/erreurs/).

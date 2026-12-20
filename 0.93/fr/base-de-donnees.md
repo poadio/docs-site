@@ -451,3 +451,9 @@ const poad = createClient<Database>(url, ANON_KEY);
 - Base de données › Fonctions SQL
 - Base de données › Déclencheurs
 - Base de données › Migrations
+
+### Nouvelle table
+
+**Base de données › Tables › Nouvelle table** prend une liste de champs : nom, type, Obligatoire, valeur par défaut simple. La clé `id` est créée d’office, et tout part en une seule migration, avec un commit « Table prets : créée (4 champs) ». Les liens, les choix et la position s’ajoutent ensuite avec **+** dans la grille. L’outil MCP `db_create_table` accepte aussi `fields`.
+
+L’onglet **Contraintes** d’une table règle le message que voit l’utilisateur quand une contrainte refuse une écriture : voir [Erreurs](https://docs.poad.io/0.93/fr/erreurs/).

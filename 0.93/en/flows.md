@@ -24,6 +24,10 @@ In the Flows screen, “New flow” opens the editor. You drag steps onto the gr
 | For each | Repeats steps for every item of a list. |
 | Set, Merge | Prepares values, joins branches. |
 
+- In the step search, **Enter** places the first suggested step.
+- Renaming a step updates the expressions that read it (`{{ steps.<name>… }}`).
+- The “On each new row or change” template starts from a Database write trigger.
+
 ## Six ways to start a flow
 
 | Trigger | Who starts it | How |
@@ -280,7 +284,7 @@ poad logs flows flow=traiter-dossier since=15m
 
 ## Testing a draft
 
-In the editor, “Test” runs the draft as shown, without saving it: no file written, no version created. The history marks the run “draft”, and the version the draft started from stays in its tooltip. “Save” remains the only action that creates a version. Through the API: `POST /flows/v1/flows/<name>/run` with `{ "definition": … }`; through the MCP: `flow_start` with `definition`.
+In the editor, “Test” runs the draft as shown, without saving it: no file written, no version created. The history marks the run “draft”, and the version the draft started from stays in its tooltip. The test output shows at the top of the step’s settings. “Save” remains the only action that creates a version. Through the API: `POST /flows/v1/flows/<name>/run` with `{ "definition": … }`; through the MCP: `flow_start` with `definition`.
 
 The keys of an object written in the flow (the values of a “Set”, for example) keep the order in which you typed them: the editor and the MCP read the file `poad/flows/<name>.json` as it is written.
 

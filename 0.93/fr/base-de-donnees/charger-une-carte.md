@@ -33,7 +33,7 @@ Avec beaucoup d’objets, seuls les points se regroupent en bulles : les lignes 
 
 ## Lignes et polygones au zoom
 
-Pour une colonne géométrique, la carte envoie toujours son zoom (niveau entier, arrondi vers le bas), même en mode *Tout*. La base simplifie alors chaque ligne et chaque polygone au **demi-pixel** de MapLibre (tuiles de 512 pixels : tolérance de 360 / (1024 · 2zoom) degrés, soit un demi-pixel à un pixel jusqu’au niveau suivant) et arrondit ses coordonnées à ce pixel : 3 décimales au zoom 5, 5 au zoom 10, 6 dès le zoom 12. Quand la base le permet (PostGIS lié à GEOS 3.12 ou plus), elle utilise `ST_CoverageSimplify` : deux polygones voisins gardent leur bord commun, sans trou ni chevauchement. Sinon (l’image de l’engine, GEOS 3.10), chaque forme est simplifiée seule (`ST_SimplifyPreserveTopology`). À l’écran, rien ne change ; la réponse, elle, est bien plus légère. À chaque changement de niveau (après 250 ms de calme), la couche est relue à ce niveau. Les points ne bougent pas.
+Pour une colonne géométrique, la carte envoie toujours son zoom (niveau entier, arrondi vers le bas), même en mode *Tout*. La base simplifie alors chaque ligne et chaque polygone au **demi-pixel** de MapLibre (tuiles de 512 pixels : tolérance de 360 / (1024 · 2zoom) degrés, soit un demi-pixel à un pixel jusqu’au niveau suivant) et arrondit ses coordonnées à ce pixel : 3 décimales au zoom 5, 5 au zoom 10, 6 dès le zoom 12. Le Postgres de l’engine embarque GEOS 3.15.1 : la base utilise `ST_CoverageSimplify`, et deux polygones voisins (deux communes, par exemple) gardent leur bord commun, sans trou ni chevauchement. Sur une base dont PostGIS est lié à un GEOS plus ancien que 3.12, chaque forme est simplifiée seule (`ST_SimplifyPreserveTopology`). À l’écran, rien ne change ; la réponse, elle, est bien plus légère. À chaque changement de niveau (après 250 ms de calme), la couche est relue à ce niveau. Les points ne bougent pas.
 
 Une carte qui se cadre sur ses données ne lit qu’**une fois** à l’ouverture : elle envoie `fit` (sa taille en pixels, sa marge, son zoom maximal) et le serveur calcule lui-même l’emprise du résultat et le zoom de cadrage (celui de `fitBounds`), simplifie les formes à ce niveau et le rend dans `fit.zoom`.
 
@@ -142,6 +142,8 @@ L’outil `db_geo` prend la même requête, plus `table` (ou `rpc`), sous le rô
   "bbox": [-1.2, 44.8, 6.3, 48.9], "zoom": 7,
   "cluster": { "measure": { "fn": "avg", "field": "retard_min" } } }
 ```
+
+Sur poad.io, les captures d’écran que prend le MCP affichent les fonds de carte.
 
 ## Dans les journaux
 

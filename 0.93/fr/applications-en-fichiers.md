@@ -73,7 +73,7 @@ Une application publiée pour la première fois sur poad.io reçoit son adresse 
 
 ## Publier : ouverte ou privée
 
-Publier, c’est ouvrir : la **première** publication d’une application la rend **Ouverte** (tout le monde peut ouvrir son adresse), sauf si tu coches **Garder privée** dans la fenêtre Publier. **Privée** : seuls ceux qui ont le lien d’aperçu la voient. Une application déjà publiée garde sa visibilité à chaque nouvelle publication ; elle se change dans **Visibilité** (canevas des pages). Dans tous les cas, les données restent protégées par le RLS.
+Publier, c’est ouvrir : la **première** publication d’une application la rend **Ouverte** (tout le monde peut ouvrir son adresse), sauf si tu coches **Garder privée** dans la fenêtre Publier, ou si sa visibilité est déjà réglée sur Privée (**Visibilité**, `settings.access`, ou `access` dans `front.json`) : la case est alors déjà cochée. **Privée** : seuls ceux qui ont le lien d’aperçu la voient. Une application déjà publiée garde sa visibilité à chaque nouvelle publication, sauf demande explicite (`access: "public"`) ; elle se change dans **Visibilité** (canevas des pages). Dans tous les cas, les données restent protégées par le RLS.
 
 | Depuis | Comment |
 | --- | --- |

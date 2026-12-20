@@ -39,6 +39,7 @@ Every `/rest/v1` error has the same shape, in the requested language (`Accept-La
 | forbidden_or_missing | 403 | update or delete a row by its key, nothing touched (missing or forbidden) |
 | duplicate | 409 | unique value already taken (`fields`, `existing`) |
 | linked | 409 | deleting a referenced row (`linked.resource`, `linked.count`) |
+| overlap | 409 | overlap with an existing row (exclusion constraint); `fields` gives its columns, and the error shows under those fields |
 | required | 422 | required field empty (`column`) |
 | invalid | 422 | value refused by a CHECK or malformed |
 | session | 401 | session expired or missing |
@@ -59,6 +60,21 @@ select poad.set_message('policy', 'tickets_insert_support',
 ```
 
 The name may be prefixed by the table (`tickets.tickets_insert_support`). An unknown name fails the migration; an empty message removes it. The assistant does it too (MCP tool `db_set_error_message`).
+
+Without writing a migration: **Database › Tables › Constraints** gives, for each constraint (unique, link, check, exclusion…), the message the user sees when it refuses a write. Without a message, the API says a default sentence:
+
+- unique: the value is already used;
+- link: the value does not exist;
+- check: the condition in plain words, for example “« Retour » doit être supérieur ou égal à « Emprunt »” (“Return” must be greater than or equal to “Loan”);
+- exclusion: the period overlaps another one.
+
+```sql
+select poad.set_message('constraint', 'prets.retour_apres_emprunt',
+  'Le retour ne peut pas précéder l''emprunt.',
+  'The return cannot come before the loan.');
+```
+
+Run in the SQL editor, `poad.set_message` also shows in **To save** and becomes a migration (object type `constraint` or `policy`). On the assistant side, `db_describe_table` returns each constraint’s message.
 
 ## In an application
 

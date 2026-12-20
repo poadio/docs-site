@@ -39,6 +39,7 @@ Toute erreur de `/rest/v1` a la même forme, dans la langue demandée (`Accept-L
 | forbidden_or_missing | 403 | modifier ou supprimer une ligne par sa clé, sans rien toucher (absente ou interdite) |
 | duplicate | 409 | valeur unique déjà prise (`fields`, `existing`) |
 | linked | 409 | suppression d’une ligne référencée (`linked.resource`, `linked.count`) |
+| overlap | 409 | chevauchement avec une ligne existante (contrainte d’exclusion) ; `fields` donne ses colonnes, et l’erreur s’affiche sous ces champs |
 | required | 422 | champ obligatoire vide (`column`) |
 | invalid | 422 | valeur refusée par un CHECK ou mal formée |
 | session | 401 | session expirée ou absente |
@@ -59,6 +60,21 @@ select poad.set_message('policy', 'tickets_insert_support',
 ```
 
 Le nom peut être préfixé par la table (`tickets.tickets_insert_support`). Un nom inconnu fait échouer la migration ; un message vide retire le message. L’assistant le fait aussi (outil MCP `db_set_error_message`).
+
+Sans écrire de migration : **Base de données › Tables › Contraintes** donne, pour chaque contrainte (unique, lien, vérification, exclusion…), le message que voit l’utilisateur quand elle refuse une écriture. Sans message, l’API dit une phrase par défaut :
+
+- unique : la valeur est déjà utilisée ;
+- lien : la valeur n’existe pas ;
+- vérification : la condition dite en clair, par exemple « « Retour » doit être supérieur ou égal à « Emprunt » » ;
+- exclusion : la période en chevauche une autre.
+
+```sql
+select poad.set_message('constraint', 'prets.retour_apres_emprunt',
+  'Le retour ne peut pas précéder l''emprunt.',
+  'The return cannot come before the loan.');
+```
+
+Lancé dans l’éditeur SQL, `poad.set_message` apparaît aussi dans **À enregistrer** et devient une migration (type d’objet `constraint` ou `policy`). Côté assistant, `db_describe_table` rend le message de chaque contrainte.
 
 ## Dans une application
 

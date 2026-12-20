@@ -24,6 +24,10 @@ Dans l’écran Flows, « Nouveau flow » ouvre l’éditeur. Tu glisses des ét
 | Pour chaque | Répète des étapes pour chaque élément d’une liste. |
 | Définir, Fusion | Prépare des valeurs, réunit des branches. |
 
+- Dans la recherche d’étape, **Entrée** pose la première étape proposée.
+- Renommer une étape met à jour les expressions qui la lisent (`{{ steps.<nom>… }}`).
+- Le modèle « À chaque nouvelle ligne ou modification » part d’un déclencheur Écriture en base.
+
 ## Six façons de lancer un flow
 
 | Déclencheur | Qui lance | Comment |
@@ -280,7 +284,7 @@ poad logs flows flow=traiter-dossier since=15m
 
 ## Tester un brouillon
 
-Dans l’éditeur, « Tester » lance le brouillon tel qu’il est affiché, sans l’enregistrer : aucun fichier écrit, aucune version créée. L’historique marque l’exécution « brouillon », et la version d’où partait le brouillon reste dans son infobulle. « Enregistrer » reste le seul geste qui crée une version. Par l’API : `POST /flows/v1/flows/<nom>/run` avec `{ "definition": … }` ; par le MCP : `flow_start` avec `definition`.
+Dans l’éditeur, « Tester » lance le brouillon tel qu’il est affiché, sans l’enregistrer : aucun fichier écrit, aucune version créée. L’historique marque l’exécution « brouillon », et la version d’où partait le brouillon reste dans son infobulle. La sortie du test s’affiche en haut des réglages de l’étape. « Enregistrer » reste le seul geste qui crée une version. Par l’API : `POST /flows/v1/flows/<nom>/run` avec `{ "definition": … }` ; par le MCP : `flow_start` avec `definition`.
 
 Les clés d’un objet écrit dans le flow (les valeurs d’un « Définir », par exemple) gardent l’ordre dans lequel tu les as saisies : l’éditeur et le MCP relisent le fichier `poad/flows/<nom>.json` tel qu’il est écrit.
 
