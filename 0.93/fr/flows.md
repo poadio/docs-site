@@ -18,7 +18,7 @@ Dans l’écran Flows, « Nouveau flow » ouvre l’éditeur. Tu glisses des ét
 | --- | --- |
 | Déclencheur | Le point de départ. Un flow peut en avoir plusieurs. |
 | Connecteur | Un traitement prêt à l’emploi, exécuté dans son propre conteneur : requête HTTP, PostgreSQL, analyse d’un média, image libre. |
-| Connexion | Une action d’un service branché dans l’écran Connexions : créer une tâche Todoist, une page Notion, lister des enregistrements Airtable, générer un texte par une IA… |
+| Connexion | Une action d’un service branché dans l’écran Services externes : créer une tâche Todoist, une page Notion, lister des enregistrements Airtable, générer un texte par une IA… |
 | Fonction | Appelle une fonction du projet. |
 | Si, Aiguillage | Choisit une branche selon une valeur. |
 | Pour chaque | Répète des étapes pour chaque élément d’une liste. |
@@ -211,17 +211,17 @@ Chaque service a son composant dans la palette, comme les nœuds de n8n : Todois
 La sortie de l’étape est un objet (les champs utiles et `data`, la réponse entière) ou, pour une liste, `items` avec `count`, `pages` et `truncated` : toutes les pages sont lues, 10 au plus. « Tester l’action » l’exécute une fois, pour de vrai, avec les valeurs écrites dans le formulaire.
 
 > **Erreurs claires**
-> Une connexion dont le service refuse l’authentification demande d’être réautorisée (écran Connexions). Un service saturé (429) est rappelé après une attente bornée. Une connexion par utilisateur agit au nom de l’utilisateur du déclencheur « Application » ; sans lui, l’étape est refusée.
+> Une connexion dont le service refuse l’authentification demande d’être réautorisée (écran Services externes). Un service saturé (429) est rappelé après une attente bornée. Une connexion par utilisateur agit au nom de l’utilisateur du déclencheur « Application » ; sans lui, l’étape est refusée.
 
 Dans les journaux, `poad logs flows action=create_task` ou `connection=mon-todoist` montre chaque appel : connexion, type, action, statut HTTP, durée et taille. Jamais un paramètre, un corps ni un secret.
 
 ## Mots de passe et clés
 
-Une étape qui appelle un service extérieur désigne une connexion de l’écran Connexions, par son nom : `"connection": "mon-airtable"` pour l’étape « Requête HTTP ». L’adresse devient un chemin (`/v0/…`), la sortie de l’engine ajoute le secret et ne l’envoie qu’aux hôtes déclarés par le type de la connexion. La valeur n’apparaît ni dans le fichier du flow, ni dans une expression, ni dans les journaux.
+Une étape qui appelle un service extérieur désigne une connexion de l’écran Services externes, par son nom : `"connection": "mon-airtable"` pour l’étape « Requête HTTP ». L’adresse devient un chemin (`/v0/…`), la sortie de l’engine ajoute le secret et ne l’envoie qu’aux hôtes déclarés par le type de la connexion. La valeur n’apparaît ni dans le fichier du flow, ni dans une expression, ni dans les journaux.
 
 Un connecteur qui attend un identifiant typé (un mot de passe de base, un serveur SFTP) garde sa clé `credential:`, toujours acceptée : elle désigne une connexion de ce type par son nom.
 
-Ce qui n’est pas secret et change d’un environnement à l’autre va dans les variables : `{{ vars.API_URL }}`.
+Ce qui n’est pas secret et change d’un environnement à l’autre va dans les variables : `{{ vars.API_URL }}`. La clé d’un service sans connecteur au catalogue va dans une variable Secret, lue de la même façon (`{{ vars.MA_CLE }}`), jamais affichée.
 
 ## Répéter des étapes : « Pour chaque »
 
@@ -306,6 +306,6 @@ poad logs meta grep=assistant since=1h      # assistant ouvert (flows, docked)�
 
 ## Dans la console
 
-- Projet › Flows
-- Projet › Connexions
-- Projet › Journaux
+- Automatisation › Flows
+- Automatisation › Services externes
+- Livraison › Journaux

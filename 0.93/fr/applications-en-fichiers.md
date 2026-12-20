@@ -62,8 +62,8 @@ poad logs cli event=front_port_assigned
 
 Rare, mais possible : tu modifies l’application dans la console pendant qu’un `git pull` change son dossier. La règle :
 
-- **Le dossier est plus récent** que le dernier enregistrement du brouillon : le dossier gagne. Le brouillon remplacé est gardé ; l’Accueil de l’application propose « Le rétablir ».
-- **Sinon**, rien n’est écrasé, ni dans la base ni dans le dossier. L’Accueil de l’application affiche un bandeau : « Garder le dossier » ou « Garder le brouillon ». Le MCP voit `file.state: "conflict"`.
+- **Le dossier est plus récent** que le dernier enregistrement du brouillon : le dossier gagne. Le brouillon remplacé est gardé ; la Vue d’ensemble de l’application propose « Le rétablir ».
+- **Sinon**, rien n’est écrasé, ni dans la base ni dans le dossier. La Vue d’ensemble de l’application affiche un bandeau : « Garder le dossier » ou « Garder le brouillon ». Le MCP voit `file.state: "conflict"`.
 
 > Rien n’est jamais écrasé en silence : chaque choix de l’engine laisse une ligne dans les journaux, et un éditeur ouvert dans la console qui enregistre sur un brouillon déjà changé est refusé (il relit, puis réapplique).
 

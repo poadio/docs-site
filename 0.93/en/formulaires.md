@@ -75,6 +75,7 @@ A **Save** with nothing to write (no change, or an empty record) stops the actio
 - An error that names two fields shows under each of them: a refused `CHECK (fin > debut)` shows its message under both fields, like an overlap.
 - A date without a time entered for a date-time column (`timestamptz`) is saved at midnight, browser local time, and no longer at midnight UTC (01:00 in Paris). A date with its time keeps it; a `date` column stays a day.
 - Binding a template removes its examples (titles, subtitle, series, choices, values, people’s names) and gives the title the page’s name; a button that adds a row to the bound store gets the label “Add”. A title written with `{{ }}` stays as it is.
+- A bound template shows a foreign key by the label of the linked row (`categorie.nom`), never by its key; it no longer has example text, and never targets `auth.users` nor the author columns (`created_by`, `updated_by`), filled by the database.
 
 ## With the **Personalize** option (`personalize`), every signed-in user rearranges their record in the published application: **Personalize** button, drag or arrows, eye to hide, **Default** to go back to the designer layout. `personalizeRoles` limits the option to roles. Locked fields do not move.
 

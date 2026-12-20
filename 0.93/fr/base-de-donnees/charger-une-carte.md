@@ -37,7 +37,7 @@ Pour une colonne géométrique, la carte envoie toujours son zoom (niveau entier
 
 Une carte qui se cadre sur ses données ne lit qu’**une fois** à l’ouverture : elle envoie `fit` (sa taille en pixels, sa marge, son zoom maximal) et le serveur calcule lui-même l’emprise du résultat et le zoom de cadrage (celui de `fitBounds`), simplifie les formes à ce niveau et le rend dans `fit.zoom`.
 
-Une réponse reste limitée à 2 Mo. Une couche refusée (`geo_too_large`) est relue sur l’emprise visible, sauf si la vue contient déjà tout le résultat : cette relecture porte l’en-tête `x-poad-geo-fallback: extent`, et la ligne `geo_refused` la marque `fallback`. Si rien ne passe, la légende la marque en erreur : un « ! » rouge à la place de son symbole, et « Couche trop lourde : zoomez ou filtrez » en bulle. Une seule ligne `app_map_load_error` part au puits (avec le `request_id` de la lecture refusée et `fallback` si le repli a été tenté) et compte dans les erreurs d’affichage de l’Accueil de l’application.
+Une réponse reste limitée à 2 Mo. Une couche refusée (`geo_too_large`) est relue sur l’emprise visible, sauf si la vue contient déjà tout le résultat : cette relecture porte l’en-tête `x-poad-geo-fallback: extent`, et la ligne `geo_refused` la marque `fallback`. Si rien ne passe, la légende la marque en erreur : un « ! » rouge à la place de son symbole, et « Couche trop lourde : zoomez ou filtrez » en bulle. Une seule ligne `app_map_load_error` part au puits (avec le `request_id` de la lecture refusée et `fallback` si le repli a été tenté) et compte dans les erreurs d’affichage de la Vue d’ensemble de l’application.
 
 ## Dessiner sur la carte
 

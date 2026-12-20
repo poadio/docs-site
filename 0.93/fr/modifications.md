@@ -12,6 +12,7 @@ Chaque geste dans la console (une page, une table, un flow, une fonction…) est
 - À droite, le détail : ce qui a été ajouté (+), modifié (~) ou retiré (−) dans l’objet, le SQL ou le code en couleurs.
 - Les messages disent ce qui a changé, un verbe par objet : la page changée seule, « Table prets : temps réel activé », les liens d’un flow en phrases.
 - Une table créée avec ses champs se dit pareil dans le message du commit et dans le fil : « Table prets : créée (5 champs) ». Activer le temps réel d’une table donne « Table materiels : temps réel activé », puis les pages changées dans le même geste. Les types régénérés ne sont cités que s’ils changent seuls.
+- Un message de contrainte posé par `poad.set_message` se dit « Contrainte fin_apres_debut : message modifié » (« Politique … : message modifié » pour une règle RLS). Une règle de champ se dit en phrase : « Champ qte : obligatoire, au moins 1 ».
 - **Ouvrir** mène à l’objet ; **Versions** ouvre sa fiche (voir plus bas).
 
 ## Revenir à un moment

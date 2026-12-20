@@ -61,7 +61,7 @@ To require two-factor authentication on a table, a policy tests `(auth.jwt() ->>
 
 ## Default sign-up settings
 
-A new project is born closed: anonymous sign-in off, the address must be confirmed before the first session. Sign-up stays open: that is the application’s choice (Authentication › Settings).
+A new project is born closed: anonymous sign-in off, the address must be confirmed before the first session. Sign-up stays open: that is the application’s choice (Users › Security).
 
 |  | Local (`poad start`) | Hosted project |
 | --- | --- | --- |
@@ -70,9 +70,9 @@ A new project is born closed: anonymous sign-in off, the address must be confirm
 | Console warning | anonymous sign-in on | anonymous sign-in on, automatic confirmation |
 
 > **Hosted project: authentication emails go out**
-> Without your own SMTP server, sign-up confirmation, invitation, password recovery, magic link and address change go out through poad.io to any address, under a daily quota (see below). For your own domain or more volume, connect your SMTP server (Connections › auth.smtp): it keeps priority.
+> Without your own SMTP server, sign-up confirmation, invitation, password recovery, magic link and address change go out through poad.io to any address, under a daily quota (see below). For your own domain or more volume, connect your SMTP server (Automation › External services, usage `auth.smtp`): it keeps priority.
 
-An existing project keeps its settings: nothing is closed automatically. If it leaves anonymous sign-in on, or (hosted) sign-up without confirmation, Home and the authentication Settings warn about it and offer to close it in one click. The same verdict is given to the MCP (`auth_security_check`) and by `poad info`.
+An existing project keeps its settings: nothing is closed automatically. If it leaves anonymous sign-in on, or (hosted) sign-up without confirmation, Home and the Users › Security screen warn about it and offer to close it in one click. The same verdict is given to the MCP (`auth_security_check`) and by `poad info`.
 
 An invitation takes over an account whose address nobody has proven (sign-up never confirmed, or confirmed automatically): someone may have reserved the address before you, and only the real owner receives the link. An account whose address is proven is never taken over: the invitation answers `email_exists`.
 
@@ -82,7 +82,7 @@ In development, no email is actually sent: they arrive in Mailpit, whose address
 
 ## Keycloak in local development
 
-To try signing in through an OpenID Connect provider without an external account, poad runs a test Keycloak on your machine, with its accounts (`alice`, `bob`, in `poad/keycloak.json`). It is off by default and starts on demand: in the console, Authentication › Providers › **Local Keycloak** › Enable. The next `poad start` starts it (first time: about twenty seconds) and registers the `keycloak` provider; `poad run kc` starts it right away, without restarting the project.
+To try signing in through an OpenID Connect provider without an external account, poad runs a test Keycloak on your machine, with its accounts (`alice`, `bob`, in `poad/keycloak.json`). It is off by default and starts on demand: in the console, Users › Providers › **Local Keycloak** › Enable. The next `poad start` starts it (first time: about twenty seconds) and registers the `keycloak` provider; `poad run kc` starts it right away, without restarting the project.
 
 ```bash
 poad start          # the Keycloak provider is enabled: Keycloak starts
@@ -99,7 +99,7 @@ A project hosted on poad.io sends its authentication emails with nothing to set 
 
 - **Daily quota**: a number of authentication emails over a rolling 24 hours, depending on the project plan (100 on Starter). Beyond it, the API answers 429 `email_quota_exceeded` and the console shows it.
 - **Against abuse**: at most 3 emails per hour to the same address, and 10 per hour from the same connection (except administration, for invitations): 429 `over_email_send_rate_limit`.
-- **Reply-to address**: setting Authentication › Settings › Reply-to address (`mailer_reply_to`).
+- **Reply-to address**: setting Users › Security › Reply-to address (`mailer_reply_to`).
 - **Test addresses** (`example.com`, `.test`, `.invalid`…): kept in the test inbox, never sent.
 - **Other emails** (`poad.mail.send` from a function, a flow step) do not change: test inbox, or your address only.
 
@@ -107,7 +107,7 @@ Each send leaves a line in the logs (`poad logs auth event=auth_mail_sent`), wit
 
 ## In the console
 
-- Authentication › Users
-- Authentication › Providers
+- Users › Accounts
+- Users › Providers
 - Emails › Templates
-- Authentication › Settings
+- Users › Security

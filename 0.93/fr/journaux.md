@@ -27,6 +27,7 @@ poad logs run=dafb44e1                    # une exécution, par le début de son
 poad logs request=99110867                # une requête, d'un service à l'autre
 poad logs auth event=auth_mail_sent      # e-mails de l'auth envoyés (hébergé)
 poad logs app event=app_map_load_error   # couches de carte refusées
+poad logs variable=TVDB_KEY             # une variable : enregistrée, retirée (jamais sa valeur)
 ```
 
 ## Niveaux
@@ -50,4 +51,4 @@ Les lignes sont gardées quelques jours, puis retirées automatiquement.
 
 ## Dans la console
 
-- Projet › Journaux
+- Livraison › Journaux

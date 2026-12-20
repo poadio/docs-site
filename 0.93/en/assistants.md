@@ -98,6 +98,6 @@ Since engine 0.90.5, the assistant can write a short script that chains the tool
 
 ## In the console
 
-- Project › MCP
+- Settings › MCP
 - Database › RLS policies
-- Project › Logs
+- Delivery › Logs

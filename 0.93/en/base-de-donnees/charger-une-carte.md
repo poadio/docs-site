@@ -37,7 +37,7 @@ For a geometry column, the map always sends its zoom (whole level, rounded down)
 
 A map that fits itself to its data reads **once** when it opens: it sends `fit` (its size in pixels, its padding, its maximum zoom) and the server computes the extent of the result and the fit zoom itself (the one of `fitBounds`), simplifies shapes at that level and returns it in `fit.zoom`.
 
-A response stays limited to 2 MB. A refused layer (`geo_too_large`) is read again on the visible extent, unless the view already holds the whole result: that second read carries the `x-poad-geo-fallback: extent` header, and the `geo_refused` line marks it `fallback`. If nothing gets through, the legend marks it in error: a red “!” instead of its symbol, and “Layer too heavy: zoom in or filter” as a tooltip. A single `app_map_load_error` line goes to the log sink (with the `request_id` of the refused read and `fallback` when the fallback was tried) and counts in the display errors of the application Home.
+A response stays limited to 2 MB. A refused layer (`geo_too_large`) is read again on the visible extent, unless the view already holds the whole result: that second read carries the `x-poad-geo-fallback: extent` header, and the `geo_refused` line marks it `fallback`. If nothing gets through, the legend marks it in error: a red “!” instead of its symbol, and “Layer too heavy: zoom in or filter” as a tooltip. A single `app_map_load_error` line goes to the log sink (with the `request_id` of the refused read and `fallback` when the fallback was tried) and counts in the display errors of the application Overview.
 
 ## Drawing on the map
 

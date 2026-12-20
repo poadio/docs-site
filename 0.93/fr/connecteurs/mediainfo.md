@@ -62,5 +62,5 @@ L’étape tourne seule, dans un conteneur neuf. Ce que le conteneur écrit sur 
 
 ## Dans la console
 
-- Projet › Flows
-- Projet › Journaux
+- Automatisation › Flows
+- Livraison › Journaux

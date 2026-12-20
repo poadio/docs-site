@@ -34,7 +34,7 @@ export default async (req: Request) => {
 
 ## AI service: the key stays on the server
 
-With **AI service**, the browser only sends the conversation. The application server reads the component again in the published version and takes the instructions, provider, model, temperature and max length from there, never from the request: a visitor can neither change the instructions nor pick a more expensive model. Empty provider and model: the project ones (Project › AI).
+With **AI service**, the browser only sends the conversation. The application server reads the component again in the published version and takes the instructions, provider, model, temperature and max length from there, never from the request: a visitor can neither change the instructions nor pick a more expensive model. Empty provider and model: the project ones (Settings › AI).
 
 In the instructions, `{{ front.name }}` and `{{ page.title }}` are replaced by the server.
 
@@ -59,7 +59,7 @@ data: {}
 - **Budget**: the monthly ceiling of the AI service applies; once reached, the component says the assistant is unavailable.
 - In the designer and the draft Preview, the draft answers, even with Members access.
 
-> Without a provider key in the project, the component shows “The assistant is unavailable for now”: add the key in Project › Connections, or pick another provider.
+> Without a provider key in the project, the component shows “The assistant is unavailable for now”: add the key in Automation › External services, or pick another provider.
 
 ## History in a store
 

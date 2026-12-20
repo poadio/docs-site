@@ -23,10 +23,12 @@ Créer et Modifier reçoivent toujours un `WITH CHECK` : on ne peut pas écrire 
 = user.email_verified and (user.email_domain = 'masociete.fr' or user.organization_id = organisation_id)
 ```
 
-Une condition peut aussi appeler une fonction SQL du projet qui rend vrai ou faux, par exemple `fn.est_gestionnaire`. Chaque argument se relie tout seul : à la colonne de la ligne qui porte le même nom (`p_objet_id` → `objet_id`), sinon, pour un argument uuid, à l’utilisateur connecté (`auth.uid()`).
+Une condition peut aussi appeler une fonction SQL du projet par son nom : `est_gestionnaire()`, `gere_materiel(materiel_id)`, ou `auth.uid() = user.id`. La complétion propose les fonctions du projet. Sans argument écrit, chaque argument se relie tout seul : à la colonne de la ligne qui porte le même nom (`p_objet_id` → `objet_id`), sinon, pour un argument uuid, à l’utilisateur connecté (`auth.uid()`). L’ancienne écriture `fn.est_gestionnaire` reste acceptée.
 
-Pour une règle qui lit une autre table (« son profil est gestionnaire »), écris d’abord la fonction, en [requête nommée](https://docs.poad.io/0.93/fr/base-de-donnees/requete-nommee/) ou en SQL, puis choisis-la sous **fn** dans le panneau Logique.
+Pour une règle qui lit une autre table (« son profil est gestionnaire »), écris d’abord la fonction, en [requête nommée](https://docs.poad.io/0.93/fr/base-de-donnees/requete-nommee/) ou en SQL, puis appelle-la par son nom dans la condition.
 
+- Une fonction écartée est dite avec sa raison, jamais tue : `authenticated` ne peut pas l’exécuter (`GRANT EXECUTE … TO authenticated`), elle renvoie plusieurs lignes, ou plusieurs versions portent ce nom. Les fonctions internes de poad ne sont jamais proposées.
+- Une égalité entre une colonne et une valeur du même type est écrite telle quelle (`emprunteur_id = (select auth.uid())`) : l’index de la colonne sert. Pense à indexer les colonnes que tes conditions comparent ; le contrôle **Index manquant** le rappelle.
 - Annuler une condition remet toujours la case comme elle était.
 - « Ses lignes » est aussi proposé quand la clé mène à une table de profils dont la clé référence `auth.users`, quel que soit le nom de cette table.
 

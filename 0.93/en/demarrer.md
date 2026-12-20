@@ -53,7 +53,15 @@ poad console
 First time? [My first application](https://docs.poad.io/0.93/en/ma-premiere-application/) takes you in ten minutes from an empty table to a live application.
 
 > **Finding the address and keys again**
-> **Project › Home** in the console shows them, each with a **Copy** button. In a terminal: `poad info`.
+> **Home** in the console shows them, each with a **Copy** button. In a terminal: `poad info`.
+
+### The console menu
+
+On the left, **Home** then seven groups: **Applications**, **Database**, **Users**, **Data**, **Automation**, **Delivery**, **Settings**. Each group folds, and the open screen opens its own. Rarely used screens sit behind **More (n)**, at the end of the group.
+
+- **Filter** finds a screen ignoring accents, and by its former names (“Connections” finds External services). **Enter** opens the first result, **Esc** clears the filter.
+- **All**, **Favorites**, **Recent** tabs. The star of an entry pins it: a screen (Tables, SQL editor) in all your projects, an object (a table, an application) in this project only. **Recent** keeps the last 10 screens of this project.
+- New names: **External services** (formerly Connections), an application’s **Sign-in screen**, an application’s **Overview** (formerly Home), **Users › Accounts** (formerly Authentication › Users), **Users › Security** (formerly Authentication › Settings), **Settings › API access** (formerly API › Settings), **Settings › Storage** and **Data › Files**. Screen addresses do not change.
 
 ## Or on poad.io, nothing to install
 
@@ -64,7 +72,7 @@ On poad.io, **My space › Your projects › New project**: a name, a region, th
 2. **Open the console**  
 **Open console** on the project: the console opens with your account, no key to type.
 3. **Find the address and keys**  
-**Project › Home** gives the API address, the `anon` key, the engine version and the state of each service.
+**Home** in the console gives the API address, the `anon` key, the engine version and the state of each service.
 
 The project has its own git repository. To work on it on your machine, clone it then start it; a poad folder you already have is linked with `poad link`. Details: [Git repository](https://docs.poad.io/0.93/en/depot-git/).
 
@@ -112,17 +120,17 @@ bun start
 | What does not come back | Why, and what to do |
 | --- | --- |
 | Data and accounts | They live in `poad/data/`, specific to each machine. The seed and the reference tables fill the fresh database. |
-| Secrets | Project keys, secrets of connections and of login providers: enter them again. The console flags the missing ones. |
+| Secrets | Project keys, secrets of connections and of login providers, values of secret variables: enter them again. The console flags the missing ones. |
 | Ports | A port in `poad/config.toml` already taken on this machine is replaced by a free port, and the file is updated. |
 
 ## Connecting your application
 
-A single library, `@poadio/client-js`, gives access to all the services. It takes the project address and its `anon` key, which is public: copy them from **Project › Home** in the console (**Copy** button). A project hosted on poad.io answers at `https://<identifier>.poad.dev`.
+A single library, `@poadio/client-js`, gives access to all the services. It takes the project address and its `anon` key, which is public: copy them from **Home** in the console (**Copy** button). A project hosted on poad.io answers at `https://<identifier>.poad.dev`.
 
 ```typescript
 import { createClient } from '@poadio/client-js';
 
-// Address and anon key: Project › Home in the console, Copy button
+// Address and anon key: Home in the console, Copy button
 const poad = createClient('https://<identifier>.poad.dev', ANON_KEY);   // locally: http://localhost:8000
 
 await poad.auth.signInWithPassword({ email, password });
@@ -156,5 +164,5 @@ poad upgrade --rollback   # go back to the previous version
 
 ## In the console
 
-- Project › Home
+- Home
 - Database › Tables

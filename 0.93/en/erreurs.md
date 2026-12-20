@@ -68,6 +68,10 @@ Without writing a migration: **Database › Tables › Constraints** gives, for 
 - check: the condition in plain words, for example “« Retour » doit être supérieur ou égal à « Emprunt »” (“Return” must be greater than or equal to “Loan”);
 - exclusion: the period overlaps another one.
 
+- In a sentence, a column takes its label: the declared label, otherwise the relation’s name for a foreign key (`materiel_id` → “Matériel”, never “Materiel id”), otherwise its name made readable (`debut` → “Début”).
+- The response carries `labels`, the label written for each column cited (`{ "materiel_id": "Matériel" }`). `@poadio/data` passes it on: in an application, the label of the bound form field replaces it (“From”, “To”).
+- A `NOT NULL` constraint has its **Required** tag in the Constraints screen; without a message, the sentence is “… is required.”.
+
 ```sql
 select poad.set_message('constraint', 'prets.retour_apres_emprunt',
   'Le retour ne peut pas précéder l''emprunt.',

@@ -11,7 +11,7 @@ A poad project **is** a git repository. `poad push` and `poad pull` move the **c
 | Code (`poad/`) | git: `poad deploy` (push), `git pull --ff-only` (pull) | always |
 | Reference tables | the reference store | always |
 | Data set | one transaction through the direct database access | `--dataset default` |
-| Secrets | vault to vault, never git | `--with-secrets` |
+| Secrets | vault to vault (connections and secret variables), never git | `--with-secrets` |
 
 ## poad push
 
@@ -50,4 +50,4 @@ poad logs cli event=project_pull
 poad logs git event=git_push
 ```
 
-One line per part and per table (rows, bytes, duration, outcome), here and in the logs of the environment; never a value, never a secret. See also [Git repository](https://docs.poad.io/0.93/en/depot-git/).
+One line per part and per table (rows, bytes, duration, outcome), here and in the logs of the environment; never a value, never a secret. See also [Git repository](https://docs.poad.io/0.93/en/depot-git/). Secret variables follow `--with-secrets` since CLI 2.81.93, to an engine that knows them (0.93.160 or later); the fingerprint compares digests, never a value.

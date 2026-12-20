@@ -163,7 +163,7 @@ Consumers and their rights (scopes, rate, quota, addresses, `meta`, enabled or n
 
 The Usage screen counts calls and errors per consumer and per route. Each call also writes a line to the logs, under the `api` service, with the `consumer` and `route` attributes: the Logs screen filters on them.
 
-## API settings
+## API access
 
 The Settings screen (API section of the menu) configures the published API for the whole project. It writes `poad/api/settings.json`, stored in git next to the definitions; everything in it is optional, and the engine applies it within a few seconds, without a restart. These settings apply to the routes and the documentation, never to the console.
 
@@ -206,9 +206,9 @@ The summaries, descriptions and tags of the routes make the quality of this docu
 
 ## In the console
 
-- API › Routes
-- API › Consumers
-- API › Usage
-- API › Settings
-- Project › Functions
-- Project › Logs
+- Settings › Published API
+- Settings › Consumers
+- Settings › API usage
+- Settings › API access
+- Automation › Functions
+- Delivery › Logs

@@ -47,7 +47,7 @@ Parameters go in `params`. A value can contain an expression, replaced at run ti
 
 ## Credential
 
-This step can use a credential of type `postgres` (PostgreSQL), optional. Create it in the Connections screen (a connection of this type), then give its name to the step: `"credential": "mon-postgres"`.
+This step can use a credential of type `postgres` (PostgreSQL), optional. Create it in the External services screen (a connection of this type), then give its name to the step: `"credential": "mon-postgres"`.
 
 Connection to a PostgreSQL database.
 
@@ -91,6 +91,6 @@ The step runs alone, in a fresh container. What the container writes to its outp
 
 ## In the console
 
-- Project › Flows
-- Project › Connections
-- Project › Logs
+- Automation › Flows
+- Automation › External services
+- Delivery › Logs

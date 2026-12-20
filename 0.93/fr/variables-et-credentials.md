@@ -1,6 +1,6 @@
 # Variables et connexions
 
-> Deux endroits pour ce qui change d’un environnement à l’autre. Les variables portent ce qui peut se lire. Les connexions portent les services extérieurs et leurs secrets.
+> Deux endroits pour ce qui change d’un environnement à l’autre. Les variables portent les réglages, et les clés secrètes au coffre. Les connexions portent les services du catalogue et leurs secrets.
 
 *Même code partout : seule la valeur change, et un secret ne sort jamais de l’engine.*
 
@@ -20,8 +20,25 @@ Une variable a une valeur par défaut, propre au projet, et peut avoir une valeu
 | Du SQL (fonction, politique) | `poad.env('API_URL', 'valeur de repli')` |
 | L’application | `poad.env.get('PUBLIC_TITLE')`, pour les variables `PUBLIC_` seulement |
 
-> **Une variable n’est pas un secret**
-> Sa valeur peut finir dans une exécution de flow ou dans un journal. Un mot de passe, un jeton ou une clé d’API se range dans une connexion.
+> **Une variable Texte n’est pas un secret**
+> Sa valeur peut finir dans une exécution de flow ou dans un journal. Un mot de passe, un jeton ou une clé d’API va dans une connexion si le service a un connecteur au catalogue, sinon dans une variable Secret (ci-dessous).
+
+## Variables secrètes
+
+Où ranger une clé ? Si le service a un connecteur au catalogue (OVH, Todoist…), crée une connexion. Sinon, range chaque clé dans une variable de type **Secret** (**Réglages › Variables**, puis **Texte** ou **Secret** à la création). Jamais de secret dans une variable `PUBLIC_`, lisible par tout visiteur.
+
+- Sa valeur va au coffre de l’engine. Elle n’est jamais relue : ni par la console, ni par l’API, ni par le MCP, ni dans les journaux. L’écran dit seulement **Renseignée** ou **À renseigner** ; **Remplacer** en saisit une nouvelle.
+- Jamais dans git : le fichier des variables ne garde que son nom, sa description et le fait qu’elle est secrète. Pas de valeur par défaut, pas de valeur par application, jamais `PUBLIC_`.
+- Les fonctions (`env.NOM`) et les flows (`{{ vars.NOM }}`) la lisent comme les autres variables, côté serveur ; une API externe la nomme dans sa sécurité. Le SQL du projet et les rôles de l’API ne la lisent pas : `poad.env('NOM')` rend la valeur de repli.
+- La colonne **Utilisée par** dit qui la lit (une API externe…) ; un nom cité mais pas encore déclaré est proposé en tête, **À créer**. Une variable ordinaire peut devenir secrète : sa valeur passe au coffre.
+- `poad push` et `poad pull` avec `--with-secrets` l’emportent, du coffre au coffre (CLI 2.81.93). MCP : `variable_set` avec `secret: true` ; `variable_list` ne rend jamais une valeur secrète.
+
+> **Ce que « jamais relue » veut dire**
+> Aucune route de l’API ni aucun rôle de l’API ne lit le coffre. L’administrateur du projet, lui, a l’éditeur SQL de la console, qui travaille avec tous les droits sur la base : il peut lire le coffre. Donne l’accès à la console à qui tu confierais les clés.
+
+```shell
+poad logs variable=TVDB_KEY      # variable_saved, variable_deleted : le nom, jamais la valeur
+```
 
 ## Variables publiques
 
@@ -37,7 +54,7 @@ const stop = poad.env.subscribe((env) => { /* une valeur a changé */ });
 
 ## Connexions
 
-Une connexion réunit ce qu’il faut pour joindre un service extérieur : une API (Airtable, Notion, OpenAI…), une base, un serveur d’e-mail ou de fichiers. Elle a un type, qui décrit ses champs, ses secrets, son adresse, l’appel de « Tester » et les seuls hôtes qui reçoivent son secret. L’écran Connexions les montre en tuiles, avec leur usage (« utilisée par 3 sources, 2 fonctions, 1 flow ») ; « Nouvelle connexion » ouvre la grille des types, avec une recherche et un filtre par famille (Applications, IA, Bases de données, Infra, Générique).
+Une connexion réunit ce qu’il faut pour joindre un service extérieur : une API (Airtable, Notion, OpenAI…), une base, un serveur d’e-mail ou de fichiers. Elle a un type, qui décrit ses champs, ses secrets, son adresse, l’appel de « Tester » et les seuls hôtes qui reçoivent son secret. L’écran Services externes les montre en tuiles, avec leur usage (« utilisée par 3 sources, 2 fonctions, 1 flow ») ; « Nouvelle connexion » ouvre la grille des types, avec une recherche et un filtre par famille (Applications, IA, Bases de données, Infra, Générique).
 
 - Les valeurs sont au coffre de la base, une par environnement : la production et un environnement cloné ont chacun les leurs. Un secret est chiffré et n’est jamais réaffiché ; en modification, un champ secret laissé vide garde sa valeur.
 - « Tester » éprouve les valeurs avant même d’enregistrer : meta fait un appel par la sortie, et rend un statut et une durée, jamais le corps de la réponse ni un secret.
@@ -53,7 +70,7 @@ Les types viennent de trois endroits, dans cet ordre : ceux du projet (`poad/con
 Un type du projet porte le même identifiant qu’un type du catalogue le remplace. Un type peut en étendre un autre (`extends: generique-bearer`) : le catalogue dérive ainsi ses grands connecteurs des génériques.
 
 > **Credentials devenus connexions**
-> À la mise à jour, chaque credential existant devient une connexion de son ancien type, sans rien changer à ses valeurs ni à ses usages. Les anciens liens vers l’écran Credentials mènent à Connexions.
+> À la mise à jour, chaque credential existant devient une connexion de son ancien type, sans rien changer à ses valeurs ni à ses usages. Les anciens liens vers l’écran Credentials mènent à Services externes.
 
 ## Sources d’API
 
@@ -102,7 +119,7 @@ Ce que la console règle ici est écrit dans le projet, sans aucune valeur secr�
 `values` : les champs non secrets (hôte, port, expéditeur, région, endpoint, bucket…). `secrets` : seulement les noms des secrets, à saisir dans chaque environnement. `uses` : où sert chaque connexion ; `"storage.backend": null` dit le disque de l’engine. Une connexion attendue par le fichier et absente de l’environnement reprend ses valeurs à sa création : il ne reste qu’à taper les secrets.
 
 > **Ce qui n’est jamais appliqué tout seul**
-> Une nouvelle adresse (hôte, port, endpoint…) pour une connexion qui a des secrets : ressaisis-les dans la console, sinon ils partiraient vers une adresse que personne n’a vérifiée. Un autre lieu de stockage : il passe par Stockage › Réglages, qui dit ce qui sera supprimé.
+> Une nouvelle adresse (hôte, port, endpoint…) pour une connexion qui a des secrets : ressaisis-les dans la console, sinon ils partiraient vers une adresse que personne n’a vérifiée. Un autre lieu de stockage : il passe par Réglages › Stockage, qui dit ce qui sera supprimé.
 
 Le fournisseur et les modèles d’IA par défaut choisis dans l’écran IA sont rangés de la même façon dans `poad/ai/settings.json`. Ils passent avant `[ai]` de `poad/config.toml`, qui continue de servir quand le fichier ne fixe rien.
 
@@ -117,5 +134,5 @@ Le fournisseur et les modèles d’IA par défaut choisis dans l’écran IA son
 
 ## Dans la console
 
-- Projet › Variables
-- Projet › Connexions
+- Réglages › Variables
+- Automatisation › Services externes

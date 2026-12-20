@@ -59,7 +59,7 @@ Dans l’éditeur de flows, les connecteurs sont rangés par groupe dans la pale
 | --- | --- |
 | `connector` | Le connecteur et sa version : `<identifiant>@<version>`. |
 | `params` | Ses paramètres. La page de chaque connecteur en donne la liste. |
-| `connection` | Le nom d’une connexion (écran Connexions), pour un connecteur qui appelle par la sortie de l’engine (« Requête HTTP » 1.2.0 et plus). |
+| `connection` | Le nom d’une connexion (écran Services externes), pour un connecteur qui appelle par la sortie de l’engine (« Requête HTTP » 1.2.0 et plus). |
 | `credential` | Le nom d’une connexion du type que le connecteur attend (ancienne clé, toujours acceptée). |
 | `retry` | Nouvelles tentatives après un échec : `count` (0 à 5), `delaySeconds`, `backoff` (`fixed` ou `exponential`). |
 | `timeoutSeconds` | Délai maximal de l’étape. Il remplace celui du connecteur. |
@@ -136,6 +136,6 @@ Le catalogue est fourni avec l’engine. Après une mise à jour (`poad upgrade`
 
 ## Dans la console
 
-- Projet › Flows
-- Projet › Connexions
-- Projet › Journaux
+- Automatisation › Flows
+- Automatisation › Services externes
+- Livraison › Journaux

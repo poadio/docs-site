@@ -163,7 +163,7 @@ Les consommateurs et leurs droits (scopes, débit, quota, adresses, `meta`, acti
 
 L’écran Usage compte les appels et les erreurs par consommateur et par route. Chaque appel écrit aussi une ligne dans les journaux, sous le service `api`, avec les attributs `consumer` et `route` : l’écran Journaux filtre dessus.
 
-## Réglages de l’API
+## Accès à l’API
 
 L’écran Réglages (section API du menu) règle l’API publiée pour tout le projet. Il écrit `poad/api/settings.json`, rangé dans git à côté des définitions ; tout y est facultatif, et l’engine l’applique en quelques secondes, sans redémarrage. Ces réglages valent pour les routes et la documentation, jamais pour la console.
 
@@ -206,9 +206,9 @@ Les résumés, les descriptions et les étiquettes des routes font la qualité d
 
 ## Dans la console
 
-- API › Routes
-- API › Consommateurs
-- API › Usage
-- API › Réglages
-- Projet › Fonctions
-- Projet › Journaux
+- Réglages › API publiée
+- Réglages › Consommateurs
+- Réglages › Usage de l’API
+- Réglages › Accès à l’API
+- Automatisation › Fonctions
+- Livraison › Journaux

@@ -226,7 +226,7 @@ poad deploy --approve 3f2a9c1 --upgrade             # depuis l’attente : mettr
 
 Chaque `poad link` (et `poad cloud create` qui lie le dossier) enregistre le poste sur poad.io : le compte de `poad login`, le nom de la machine, son système, la version du CLI et la date. Un poste n’apparaît qu’une fois : le relier de nouveau le met à jour, `poad unlink` le marque délié. Ni chemin de dossier, ni autre donnée personnelle.
 
-- **Paramètres › Postes liés** (console du projet hébergé) : qui, quel poste, depuis quand, son dernier push. Un poste lié avant ce suivi apparaît **inconnu** à son premier push, puis s’enregistre.
+- **Réglages › Postes liés** (console du projet hébergé) : qui, quel poste, depuis quand, son dernier push. Un poste lié avant ce suivi apparaît **inconnu** à son premier push, puis s’enregistre.
 - **Révoquer** coupe ce poste pour ce projet : ni `git push`, ni `poad push`, et ses sessions git en cours sont fermées. Le compte garde ses autres postes et ses autres projets. **Réautoriser** le rend.
 - Chaque push garde le compte authentifié qui a poussé, distinct des auteurs déclarés des commits : **Modifications** et **Livraison › Git** affichent « Poussé par Anne (portable-anne) · 3 commits de Anne, Paul ». Pour un dépôt relié à une forge, c’est le compte de la forge annoncé par son webhook, marqué comme tel (« octocat sur GitHub »).
 - Les assistants lisent les postes avec `project_list_devices` ; révoquer reste dans la console, comme créer un jeton MCP.

@@ -75,6 +75,7 @@ Un **Enregistrer** qui n’a rien à écrire (aucune modification, ou une fiche 
 - Une erreur qui nomme deux champs s’affiche sous chacun d’eux : une vérification `CHECK (fin > debut)` refusée montre son message sous les deux champs, comme un chevauchement.
 - Une date sans heure saisie pour une colonne date-heure (`timestamptz`) est enregistrée à minuit, heure locale du navigateur, et non plus à minuit UTC (01:00 à Paris). Une date avec son heure la garde ; une colonne `date` reste un jour.
 - Relier un gabarit retire ses exemples (titres, sous-titre, séries, choix, valeurs, noms de personnes) et donne au titre le nom de la page ; un bouton qui ajoute une ligne au store relié prend le libellé « Ajouter ». Un titre écrit en `{{ }}` reste tel quel.
+- Un gabarit relié montre une clé étrangère par le libellé de la ligne liée (`categorie.nom`), jamais par sa clé ; il n’a plus de texte d’exemple, et ne vise jamais `auth.users` ni les colonnes d’auteur (`created_by`, `updated_by`), remplies par la base.
 
 ## Personnaliser
 

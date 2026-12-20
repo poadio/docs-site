@@ -1,6 +1,6 @@
 # Variables and connections
 
-> Two places for what changes from one environment to another. Variables hold what can be read. Connections hold external services and their secrets.
+> Two places for what changes from one environment to another. Variables hold settings, and secret keys in the vault. Connections hold the catalog’s services and their secrets.
 
 *Same code everywhere: only the value changes, and a secret never leaves the engine.*
 
@@ -20,8 +20,25 @@ A variable has a default value, specific to the project, and can have a value sp
 | SQL (function, policy) | `poad.env('API_URL', 'valeur de repli')` |
 | The application | `poad.env.get('PUBLIC_TITLE')`, for `PUBLIC_` variables only |
 
-> **A variable is not a secret**
-> Its value can end up in a flow run or in a log. A password, a token or an API key goes into a connection.
+> **A Text variable is not a secret**
+> Its value can end up in a flow run or in a log. A password, a token or an API key goes into a connection if the service has a connector in the catalog, otherwise into a Secret variable (below).
+
+## Secret variables
+
+Where to put a key? If the service has a connector in the catalog (OVH, Todoist…), create a connection. Otherwise, put each key in a variable of type **Secret** (**Settings › Variables**, then **Text** or **Secret** when creating it). Never a secret in a `PUBLIC_` variable, readable by any visitor.
+
+- Its value goes to the engine’s vault. It is never read back: not by the console, the API, the MCP, nor in the logs. The screen only says **Set** or **To fill in**; **Replace** types a new one.
+- Never in git: the variables file only keeps its name, its description and the fact that it is secret. No default value, no value per application, never `PUBLIC_`.
+- Functions (`env.NAME`) and flows (`{{ vars.NAME }}`) read it like the other variables, on the server; an external API names it in its security. The project’s SQL and the API roles do not read it: `poad.env('NAME')` returns the fallback value.
+- The **Used by** column says who reads it (an external API…); a name referenced but not declared yet is offered at the top, **To create**. A plain variable can become secret: its value moves to the vault.
+- `poad push` and `poad pull` with `--with-secrets` take it along, vault to vault (CLI 2.81.93). MCP: `variable_set` with `secret: true`; `variable_list` never returns a secret value.
+
+> **What “never read back” means**
+> No API route and no API role reads the vault. The project administrator, however, has the console’s SQL editor, which works with full rights on the database: it can read the vault. Give console access to people you would trust with the keys.
+
+```shell
+poad logs variable=TVDB_KEY      # variable_saved, variable_deleted: the name, never the value
+```
 
 ## Public variables
 
@@ -37,7 +54,7 @@ const stop = poad.env.subscribe((env) => { /* a value changed */ });
 
 ## Connections
 
-A connection gathers what is needed to reach an external service: an API (Airtable, Notion, OpenAI…), a database, an email or file server. It has a type, which describes its fields, its secrets, its address, the “Test” call and the only hosts that receive its secret. The Connections screen shows them as tiles, with their usage (“used by 3 sources, 2 functions, 1 flow”); “New connection” opens the grid of types, with a search and a filter by family (Applications, AI, Databases, Infra, Generic).
+A connection gathers what is needed to reach an external service: an API (Airtable, Notion, OpenAI…), a database, an email or file server. It has a type, which describes its fields, its secrets, its address, the “Test” call and the only hosts that receive its secret. The External services screen shows them as tiles, with their usage (“used by 3 sources, 2 functions, 1 flow”); “New connection” opens the grid of types, with a search and a filter by family (Applications, AI, Databases, Infra, Generic).
 
 - The values are in the database vault, one per environment: production and a cloned environment each have their own. A secret is encrypted and never shown again; when editing, a secret field left empty keeps its value.
 - “Test” tries the values even before saving: meta makes a call through the egress, and returns a status and a duration, never the response body or a secret.
@@ -53,7 +70,7 @@ Types come from three places, in this order: the project’s own (`poad/connecti
 A project type with the same identifier as a catalog type replaces it. A type can extend another (`extends: generique-bearer`): this is how the catalog derives its major connectors from the generic ones.
 
 > **Credentials turned into connections**
-> On update, each existing credential becomes a connection of its old type, without changing its values or its usages. Old links to the Credentials screen lead to Connections.
+> On update, each existing credential becomes a connection of its old type, without changing its values or its usages. Old links to the Credentials screen lead to External services.
 
 ## API sources
 
@@ -102,7 +119,7 @@ What the console sets here is written into the project, without any secret value
 `values`: the non-secret fields (host, port, sender, region, endpoint, bucket…). `secrets`: only the names of the secrets, to enter in each environment. `uses`: where each connection serves; `"storage.backend": null` means the engine disk. A connection the file expects and the environment lacks takes its values back when it is created: only the secrets are left to type.
 
 > **What is never applied on its own**
-> A new address (host, port, endpoint…) for a connection that has secrets: enter them again in the console, otherwise they would go to an address nobody checked. Another storage place: it goes through Storage › Settings, which says what will be deleted.
+> A new address (host, port, endpoint…) for a connection that has secrets: enter them again in the console, otherwise they would go to an address nobody checked. Another storage place: it goes through Settings › Storage, which says what will be deleted.
 
 The default AI provider and models chosen in the AI screen are kept the same way in `poad/ai/settings.json`. They come before `[ai]` of `poad/config.toml`, which still applies when the file sets nothing.
 
@@ -117,5 +134,5 @@ The default AI provider and models chosen in the AI screen are kept the same way
 
 ## In the console
 
-- Project › Variables
-- Project › Connections
+- Settings › Variables
+- Automation › External services

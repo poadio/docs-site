@@ -61,7 +61,7 @@ Pour exiger la double authentification sur une table, une politique teste `(auth
 
 ## Réglages d’inscription par défaut
 
-Un projet neuf naît fermé : connexion anonyme coupée, adresse à confirmer avant la première session. L’inscription reste ouverte : c’est un choix de l’application (Authentification › Réglages).
+Un projet neuf naît fermé : connexion anonyme coupée, adresse à confirmer avant la première session. L’inscription reste ouverte : c’est un choix de l’application (Utilisateurs › Sécurité).
 
 |  | En local (`poad start`) | Projet hébergé |
 | --- | --- | --- |
@@ -70,9 +70,9 @@ Un projet neuf naît fermé : connexion anonyme coupée, adresse à confirmer av
 | Avertissement de la console | connexion anonyme ouverte | connexion anonyme ouverte, confirmation d’office |
 
 > **Projet hébergé : les e-mails de l’authentification partent**
-> Sans serveur SMTP à toi, confirmation d’inscription, invitation, mot de passe oublié, lien magique et changement d’adresse partent par poad.io vers toute adresse, sous un quota par jour (voir ci-dessous). Pour ton propre domaine ou plus de volume, branche ton serveur SMTP (Connexions › auth.smtp) : il garde la priorité.
+> Sans serveur SMTP à toi, confirmation d’inscription, invitation, mot de passe oublié, lien magique et changement d’adresse partent par poad.io vers toute adresse, sous un quota par jour (voir ci-dessous). Pour ton propre domaine ou plus de volume, branche ton serveur SMTP (Automatisation › Services externes, usage `auth.smtp`) : il garde la priorité.
 
-Un projet existant garde ses réglages : rien n’est fermé d’office. S’il laisse la connexion anonyme ouverte, ou (hébergé) l’inscription sans confirmation, l’Accueil et les Réglages de l’authentification l’avertissent et proposent de fermer d’un clic. Le même verdict est rendu au MCP (`auth_security_check`) et par `poad info`.
+Un projet existant garde ses réglages : rien n’est fermé d’office. S’il laisse la connexion anonyme ouverte, ou (hébergé) l’inscription sans confirmation, l’Accueil et l’écran Utilisateurs › Sécurité l’avertissent et proposent de fermer d’un clic. Le même verdict est rendu au MCP (`auth_security_check`) et par `poad info`.
 
 Une invitation reprend un compte dont personne n’a prouvé l’adresse (inscription jamais confirmée, ou confirmée d’office) : quelqu’un a pu réserver l’adresse avant toi, seul le vrai titulaire reçoit le lien. Un compte dont l’adresse est prouvée n’est jamais repris : l’invitation répond `email_exists`.
 
@@ -82,7 +82,7 @@ En développement, aucun e-mail ne part vraiment : ils arrivent dans Mailpit, do
 
 ## Keycloak en local
 
-Pour essayer la connexion par un fournisseur OpenID Connect sans compte externe, poad lance un Keycloak de test sur ton poste, avec ses comptes (`alice`, `bob`, dans `poad/keycloak.json`). Il est éteint par défaut et démarre à la demande : dans la console, Authentification › Fournisseurs › **Keycloak local** › Activer. Le prochain `poad start` le démarre (première fois : une vingtaine de secondes) et y déclare le fournisseur `keycloak` ; `poad run kc` le démarre tout de suite, sans relancer le projet.
+Pour essayer la connexion par un fournisseur OpenID Connect sans compte externe, poad lance un Keycloak de test sur ton poste, avec ses comptes (`alice`, `bob`, dans `poad/keycloak.json`). Il est éteint par défaut et démarre à la demande : dans la console, Utilisateurs › Fournisseurs › **Keycloak local** › Activer. Le prochain `poad start` le démarre (première fois : une vingtaine de secondes) et y déclare le fournisseur `keycloak` ; `poad run kc` le démarre tout de suite, sans relancer le projet.
 
 ```bash
 poad start          # le fournisseur Keycloak est activé : Keycloak démarre
@@ -99,7 +99,7 @@ Un projet hébergé sur poad.io envoie les e-mails de son authentification sans 
 
 - **Quota par jour** : un nombre d’e-mails de l’authentification sur 24 heures glissantes, selon l’offre du projet (100 en Départ). Au-delà, l’API répond 429 `email_quota_exceeded` et la console l’affiche.
 - **Contre l’abus** : 3 e-mails par heure au plus vers une même adresse, et 10 par heure depuis une même connexion (sauf l’administration, pour les invitations) : 429 `over_email_send_rate_limit`.
-- **Adresse de réponse** : réglage Authentification › Réglages › Adresse de réponse (`mailer_reply_to`).
+- **Adresse de réponse** : réglage Utilisateurs › Sécurité › Adresse de réponse (`mailer_reply_to`).
 - **Adresses d’essai** (`example.com`, `.test`, `.invalid`…) : gardées dans la boîte de test, jamais envoyées.
 - **Les autres e-mails** (`poad.mail.send` d’une fonction, étape d’un flow) ne changent pas : boîte de test, ou ton adresse seulement.
 
@@ -107,7 +107,7 @@ Chaque envoi laisse une ligne dans les journaux (`poad logs auth event=auth_mail
 
 ## Dans la console
 
-- Authentification › Utilisateurs
-- Authentification › Fournisseurs
+- Utilisateurs › Comptes
+- Utilisateurs › Fournisseurs
 - E-mails › Modèles
-- Authentification › Réglages
+- Utilisateurs › Sécurité

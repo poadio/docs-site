@@ -36,15 +36,15 @@ RLS is enabled and there is no policy yet: nobody reads the table, not even your
 
 ## 3. Create the application
 
-**Clients › Applications**, **Create the first application** (or **New application**). A name, `My tasks`, then **Create**. It starts with an “Under construction” page and only goes live after **Publish**.
+**Applications › Applications**, **Create the first application** (or **New application**). A name, `My tasks`, then **Create**. It starts with an “Under construction” page and only goes live after **Publish**.
 
 ![New application: a name is enough.](https://docs.poad.io/img/docs/ma-premiere-application/en/05-application.webp)
 *New application: a name is enough.*
 
-The **Application home** opens: on the left what your visitors see, on the right your draft. **Designer** button.
+The application **Overview** opens: on the left what your visitors see, on the right your draft. **Designer** button.
 
-![Application home: never published, a draft to publish.](https://docs.poad.io/img/docs/ma-premiere-application/en/00-accueil-application.webp)
-*Application home: never published, a draft to publish.*
+![Application overview: never published, a draft to publish.](https://docs.poad.io/img/docs/ma-premiere-application/en/00-accueil-application.webp)
+*Application overview: never published, a draft to publish.*
 
 ## 4. A store, then a table
 
@@ -71,7 +71,7 @@ export async function button1_click({ stores, ui, user, page }: PoadEvent) {
 ![Double-click on the button: button1_click, ready to write.](https://docs.poad.io/img/docs/ma-premiere-application/en/08-clic.webp)
 *Double-click on the button: button1_click, ready to write.*
 
-The code saves by itself. It runs in the browser; a `console.log` goes to **Project › Logs**. Without code, the **Actions** tab does the same in steps.
+The code saves by itself. It runs in the browser; a `console.log` goes to **Delivery › Logs**. Without code, the **Actions** tab does the same in steps.
 
 ## 6. Preview
 
@@ -82,13 +82,13 @@ The code saves by itself. It runs in the browser; a `console.log` goes to **Proj
 
 ## 7. Publish
 
-**Publish** lists the draft’s changes. A version note if you like, then **Publish version 1**: your visitors see it on their next load.
+**Publish** lists the draft’s changes. A version note if you like, untick **Keep private** to open it to everyone (an application is born Private), then **Publish version 1**: your visitors see it on their next load.
 
 ![Publish 2 changes: the page and the sign-in screen.](https://docs.poad.io/img/docs/ma-premiere-application/en/10-publier.webp)
 *Publish 2 changes: the page and the sign-in screen.*
 
-![Application home: live, version 1, nothing to publish.](https://docs.poad.io/img/docs/ma-premiere-application/en/11-accueil-publiee.webp)
-*Application home: live, version 1, nothing to publish.*
+![Application overview: live, version 1, nothing to publish.](https://docs.poad.io/img/docs/ma-premiere-application/en/11-accueil-publiee.webp)
+*Application overview: live, version 1, nothing to publish.*
 
 **Open the site**: your application, at its address.
 

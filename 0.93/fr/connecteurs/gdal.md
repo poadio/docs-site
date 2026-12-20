@@ -78,7 +78,7 @@ Les paramètres s’écrivent dans `params`. Une valeur peut contenir une expres
 
 ## Credential
 
-Cette étape peut utiliser un credential de type `postgres` (PostgreSQL), facultatif. Crée-le dans l’écran Connexions (une connexion de ce type), puis donne son nom à l’étape : `"credential": "mon-postgres"`.
+Cette étape peut utiliser un credential de type `postgres` (PostgreSQL), facultatif. Crée-le dans l’écran Services externes (une connexion de ce type), puis donne son nom à l’étape : `"credential": "mon-postgres"`.
 
 Connexion à une base PostgreSQL.
 
@@ -131,6 +131,6 @@ L’étape tourne seule, dans un conteneur neuf. Ce que le conteneur écrit sur 
 
 ## Dans la console
 
-- Projet › Flows
-- Projet › Connexions
-- Projet › Journaux
+- Automatisation › Flows
+- Automatisation › Services externes
+- Livraison › Journaux

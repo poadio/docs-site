@@ -68,7 +68,7 @@ Les journaux de l’étape portent `database: project`, `db_role: service_role`,
 
 ## Credential
 
-Cette étape a besoin d’un credential de type `postgres` (PostgreSQL). Crée-le dans l’écran Connexions (une connexion de ce type), puis donne son nom à l’étape : `"credential": "mon-postgres"`.
+Cette étape a besoin d’un credential de type `postgres` (PostgreSQL). Crée-le dans l’écran Services externes (une connexion de ce type), puis donne son nom à l’étape : `"credential": "mon-postgres"`.
 
 Connexion à une base PostgreSQL.
 
@@ -108,6 +108,6 @@ L’étape tourne seule, dans un conteneur neuf. Ce que le conteneur écrit sur 
 
 ## Dans la console
 
-- Projet › Flows
-- Projet › Connexions
-- Projet › Journaux
+- Automatisation › Flows
+- Automatisation › Services externes
+- Livraison › Journaux

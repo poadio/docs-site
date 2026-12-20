@@ -290,5 +290,5 @@ Un dossier qui n’a encore que `function.json` est « sans code », pas en erre
 
 ## Dans la console
 
-- Projet › Fonctions
-- Projet › Journaux
+- Automatisation › Fonctions
+- Livraison › Journaux

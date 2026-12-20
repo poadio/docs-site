@@ -18,7 +18,7 @@ In the Flows screen, “New flow” opens the editor. You drag steps onto the gr
 | --- | --- |
 | Trigger | The starting point. A flow can have several. |
 | Connector | A ready-to-use job, run in its own container: HTTP request, PostgreSQL, media analysis, custom image. |
-| Connection | An action of a service plugged in from the Connections screen: create a Todoist task, a Notion page, list Airtable records, generate text with an AI… |
+| Connection | An action of a service plugged in from the External services screen: create a Todoist task, a Notion page, list Airtable records, generate text with an AI… |
 | Function | Calls a function of the project. |
 | If, Switch | Chooses a branch based on a value. |
 | For each | Repeats steps for every item of a list. |
@@ -211,17 +211,17 @@ Each service has its component in the palette, like n8n nodes: Todoist, Notion, 
 The step’s output is an object (the useful fields and `data`, the whole response) or, for a list, `items` with `count`, `pages` and `truncated`: all pages are read, 10 at most. “Test the action” runs it once, for real, with the values written in the form.
 
 > **Clear errors**
-> A connection whose service refuses authentication asks to be reauthorized (Connections screen). An overloaded service (429) is called again after a bounded wait. A per-user connection acts on behalf of the user of the “Application” trigger; without that user, the step is refused.
+> A connection whose service refuses authentication asks to be reauthorized (External services screen). An overloaded service (429) is called again after a bounded wait. A per-user connection acts on behalf of the user of the “Application” trigger; without that user, the step is refused.
 
 In the logs, `poad logs flows action=create_task` or `connection=mon-todoist` shows each call: connection, type, action, HTTP status, duration and size. Never a parameter, a body or a secret.
 
 ## Passwords and keys
 
-A step that calls an external service names a connection from the Connections screen: `"connection": "mon-airtable"` for the “HTTP request” step. The address becomes a path (`/v0/…`); the engine’s outbound gateway adds the secret and only sends it to the hosts declared by the connection’s type. The value appears neither in the flow file, nor in an expression, nor in the logs.
+A step that calls an external service names a connection from the External services screen: `"connection": "mon-airtable"` for the “HTTP request” step. The address becomes a path (`/v0/…`); the engine’s outbound gateway adds the secret and only sends it to the hosts declared by the connection’s type. The value appears neither in the flow file, nor in an expression, nor in the logs.
 
 A connector that expects a typed credential (a database password, an SFTP server) keeps its `credential:` key, which is still accepted: it names a connection of that type.
 
-What isn’t secret and changes from one environment to another goes in variables: `{{ vars.API_URL }}`.
+What isn’t secret and changes from one environment to another goes in variables: `{{ vars.API_URL }}`. The key of a service without a connector in the catalog goes in a Secret variable, read the same way (`{{ vars.MA_CLE }}`), never shown.
 
 ## Repeating steps: “For each”
 
@@ -306,6 +306,6 @@ poad logs meta grep=assistant since=1h      # assistant ouvert (flows, docked)�
 
 ## In the console
 
-- Project › Flows
-- Project › Connections
-- Project › Logs
+- Automation › Flows
+- Automation › External services
+- Delivery › Logs

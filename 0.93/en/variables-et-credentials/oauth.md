@@ -21,7 +21,7 @@ Tokens are no longer refreshed only when a call goes out: every minute, poad ref
 | `expiring` | The provider does not extend the authorization. | Reauthorize before the date shown. |
 | `dead` | The provider refuses (authorization withdrawn, `invalid_grant`): no call goes out any more, each call returns `egress_oauth_dead`. | Reauthorize the connection. |
 
-In the console, Connections shows at the top a banner for each dead or soon-expiring connection, with a link to it; the connection’s “OAuth 2 authorization” card gives the state, the date of the last refresh and the end of validity. Per user, the console counts the users who must reconnect their account.
+In the console, External services shows at the top a banner for each dead or soon-expiring connection, with a link to it; the connection’s “OAuth 2 authorization” card gives the state, the date of the last refresh and the end of validity. Per user, the console counts the users who must reconnect their account.
 
 For assistants, the MCP tool `connection_list` returns `alerts` (dead or soon-expiring connections) and, per connection, `oauth.health` or `mcp.health`; never a token.
 

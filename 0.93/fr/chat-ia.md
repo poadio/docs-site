@@ -34,7 +34,7 @@ export default async (req: Request) => {
 
 ## Service IA : la clé reste sur le serveur
 
-Avec **Service IA**, le navigateur n’envoie que la conversation. Le serveur de l’application relit le composant dans la version publiée et prend la consigne, le fournisseur, le modèle, la température et la longueur maxi là, jamais dans la requête : un visiteur ne peut ni changer la consigne ni choisir un modèle plus cher. Fournisseur et modèle vides : ceux du projet (Projet › IA).
+Avec **Service IA**, le navigateur n’envoie que la conversation. Le serveur de l’application relit le composant dans la version publiée et prend la consigne, le fournisseur, le modèle, la température et la longueur maxi là, jamais dans la requête : un visiteur ne peut ni changer la consigne ni choisir un modèle plus cher. Fournisseur et modèle vides : ceux du projet (Réglages › IA).
 
 Dans la consigne, `{{ front.name }}` et `{{ page.title }}` sont remplacés par le serveur.
 
@@ -59,7 +59,7 @@ data: {}
 - **Budget** : le plafond du mois du service IA s’applique ; atteint, le composant dit que l’assistant est indisponible.
 - Dans le designer et la Lecture du brouillon, c’est le brouillon qui répond, même avec l’accès Membres.
 
-> Sans clé de fournisseur dans le projet, le composant affiche « L’assistant est indisponible pour le moment » : ajoute la clé dans Projet › Connexions, ou choisis un autre fournisseur.
+> Sans clé de fournisseur dans le projet, le composant affiche « L’assistant est indisponible pour le moment » : ajoute la clé dans Automatisation › Services externes, ou choisis un autre fournisseur.
 
 ## Historique dans un store
 

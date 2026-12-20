@@ -62,8 +62,8 @@ poad logs cli event=front_port_assigned
 
 Rare, but possible: you change the application in the console while a `git pull` changes its folder. The rule:
 
-- **The folder is more recent** than the last save of the draft: the folder wins. The replaced draft is kept; the application Home offers “Restore it”.
-- **Otherwise**, nothing is overwritten, neither in the database nor in the folder. The application Home shows a banner: “Keep the folder” or “Keep the draft”. The MCP sees `file.state: "conflict"`.
+- **The folder is more recent** than the last save of the draft: the folder wins. The replaced draft is kept; the application Overview offers “Restore it”.
+- **Otherwise**, nothing is overwritten, neither in the database nor in the folder. The application Overview shows a banner: “Keep the folder” or “Keep the draft”. The MCP sees `file.state: "conflict"`.
 
 > Nothing is ever overwritten silently: every choice of the engine leaves a log line, and an editor open in the console that saves on a draft that already changed is refused (it reads again, then reapplies).
 

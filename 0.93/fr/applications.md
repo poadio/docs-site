@@ -6,20 +6,22 @@ Une application se dessine dans la console, sans serveur à toi : des pages, des
 
 ## Où la trouver
 
-**Clients › Applications** liste les applications du projet ; **Nouvelle application** en crée une (un nom suffit, l’adresse ne change plus ensuite). Chaque application a son sous-menu :
+Dans le menu, **Applications › Applications** liste les applications du projet ; **Nouvelle application** en crée une (un nom suffit, l’adresse ne change plus ensuite). Chaque application a son sous-menu :
 
 | Écran | Ce qu’il montre |
 | --- | --- |
-| Accueil | Ce que voient tes visiteurs (en ligne, version, adresse) et ton brouillon (changements non publiés) ; visites sur 7 jours, utilisateurs connectés, erreurs d’affichage, temps d’affichage ; la liste des pages et leur état (Nouvelle, En ligne, Hors ligne). |
-| Pages | Toutes les pages, en **Canevas** ou en **Tableau** ; **Nouvelle page**, **Aller à une page** (⌘K), les **Adresses** et l’accès (**Privée**). |
+| Vue d’ensemble | Ce que voient tes visiteurs (en ligne, version, adresse) et ton brouillon (changements non publiés) ; visites sur 7 jours, utilisateurs connectés, erreurs d’affichage, temps d’affichage ; la liste des pages et leur état (Nouvelle, En ligne, Hors ligne). |
+| Pages | Toutes les pages, en **Canevas** ou en **Tableau** ; **Nouvelle page** (vide, gabarit ou **Depuis une table**), **Aller à une page** (⌘K), les **Adresses** et l’**Accès** de chaque page. |
 | Menu | Le menu de l’application, commun à ses pages. |
-| Apparence | Thème, couleurs, écran de connexion. |
+| Apparence | Thème, couleurs. |
+| Écran de connexion | L’écran de connexion de l’application. |
+| Événements | Tous les gestionnaires d’événements, page par page. |
 
 ## Le Designer
 
 Le designer dessine une page. À gauche, **Composants** (la palette, rangée par catégories : Mise en page, Formulaires, Éditeurs, Données, Carte, Planification, Navigation, Affichage, Intégration, Non visuels) et **Calques** (l’arbre de la page). Un clic sur un composant l’ajoute, un glisser le place. Au centre, la page ; à droite, le panneau **Propriétés** du composant choisi.
 
-En haut : **Ordinateur**, **Tablette**, **Téléphone** pour la largeur ; **Voir comme** pour voir la page avec les droits d’un autre utilisateur ; **Historique** pour revenir à une version ; **Politiques** pour les règles de la page ; **Assistant** pour la faire construire par l’IA ; **Aperçu** et **Publier**.
+En haut : **Ordinateur**, **Tablette**, **Téléphone** pour la largeur ; **Voir comme** pour voir la page avec les droits d’un autre utilisateur (un rôle ou un utilisateur précis du projet) ; **Historique** pour revenir à une version ; **Politiques** pour les règles de la page ; **Assistant** pour la faire construire par l’IA ; **Aperçu** et **Publier**.
 
 ## Les réglages d’un composant
 
@@ -47,7 +49,7 @@ Un store est une source de données non visuelle. Il se crée en bas du designer
 | Présence | Qui est là, en [temps réel](https://docs.poad.io/0.93/fr/temps-reel/). |
 | Salon | L’état d’un [salon](https://docs.poad.io/0.93/fr/salons/). |
 
-Pour une table : **Ce que lit le store** (**Liste**, **Enregistrement**, **Détail**), les **Colonnes** lues, un **Filtre**, un **Tri**, **Charger à l’affichage**, **Temps réel**. Le store ne lit que les colonnes cochées et celles qu’un composant utilise.
+Pour une table : **Ce que lit le store** (**Liste**, **Enregistrement**, **Détail**), les **Colonnes** lues, un **Filtre**, un **Tri**, **Charger à l’affichage**, **Temps réel**. Le store ne lit que les colonnes cochées et celles qu’un composant utilise. Un store ne vise jamais `auth.users` : les colonnes d’auteur (`created_by`, `updated_by`) ne se saisissent pas.
 
 Un store sur une table peut inclure ses relations vers une seule ligne : avec `include: ["materiel"]`, les champs `materiel.nom`, `materiel.etat`… se lisent, en lecture seule, dans les liaisons, les filtres, les formules et les colonnes. Un libellé lié se filtre aussi : `materiel_nom: "Vélo"` garde les lignes dont la clé mène à « Vélo ».
 
@@ -61,8 +63,9 @@ Un store sur une table peut inclure ses relations vers une seule ligne : avec `i
 - **Recherche dans les relations incluses** : la recherche d’une liste (tableau, barre de filtres) cherche aussi dans les colonnes de texte des relations incluses. « vélo » trouve la réservation dont `materiel.nom` vaut « Vélo cargo ». Le serveur cherche sur la table liée, sous ses droits (RLS).
 - **Barre de filtres** : les filtres se règlent en cases. La valeur écrite reste `colonne=Libellé|genre|options`, et une colonne peut être `relation.colonne`.
 - **Temps réel d’une vue** : la vue suit les tables qu’elle lit (`realtimeFrom`, rempli à l’enregistrement, 20 tables au plus). Une vue qui ne lit aucune table ne peut pas être en temps réel (`store_realtime_view`).
+- **Temps réel** : éteint par défaut, et changer de source ne l’allume plus. Allumé, la case annonce la migration avant l’enregistrement (« À l’enregistrement : active le temps réel sur prets (migration). ») ; la migration ne concerne que les tables nouvellement demandées par cette application.
 - **Un champ, une entrée** : une règle ajoutée à un champ déjà relié complète son entrée. Deux champs qui lisent la même colonne sont signalés par un avertissement (`field_same_column`).
-- **Déclarer un champ** s’ouvre sur le genre **Colonne** : un défaut ou une règle sur une colonne. **Formule (calculé)** se choisit dans la liste ; une formule vide (« = » seul) n’est jamais enregistrée, et le champ garde sa liaison.
+- **Déclarer un champ** s’ouvre sur le genre **Colonne** : un défaut ou une règle sur une colonne. **Formule (calculé)** se choisit dans la liste ; une formule vide (« = » seul) n’est jamais enregistrée, et le champ garde sa liaison. Aucune erreur ne s’affiche avant que la formule soit commencée ; ensuite, chaque erreur s’affiche sous le champ déclaré, en français, jamais dans un bandeau au-dessus.
 - **Changer de source** : `store_fields_remapped` donne aussi `lookups: [{ field, key, to }]` ; `to` vaut `null` quand la clé est à relier à la main.
 - Une valeur technique sans libellé s’affiche lisible : `en_cours` devient « En cours ».
 
@@ -75,6 +78,23 @@ Les colonnes du **Tableau de tâches** sont les choix du champ Statut, avec leur
 - **Calendrier** : la barre du haut (‹ Aujourd’hui ›) change de période ; elle s’affiche par défaut. Sans date, il s’ouvre sur le mois courant.
 - Les comptages ont des graduations entières.
 - Les gabarits **Kanban** et **Calendrier** (version 2) n’ont plus de date écrite en dur : le calendrier s’ouvre sur le mois courant, et les cartes du kanban montrent l’échéance et la personne de chaque tâche.
+
+## Nouvelle page depuis une table
+
+**Nouvelle page** › **Depuis une table** part du schéma réel d’une table servie par l’API, sans exemple à retirer. Choisis la table, puis la sorte de page ; le nom et l’adresse sont proposés.
+
+| Sorte | Ce que fait la page |
+| --- | --- |
+| **Formulaire** | Une fiche à créer ; après « Enregistré », le formulaire repart vide. |
+| **Liste** | Un tableau avec recherche, tri et pagination. |
+| **Fiche** | Une ligne lue par l’identifiant de l’adresse (`/<table>/:id`), en lecture seule. |
+| **Liste et fiche** | Le tableau à gauche ; la ligne cliquée devient la fiche de droite, modifiable ; **Ajouter**. |
+
+- Chaque champ a un libellé lisible (`materiel_id` → « Matériel »).
+- Une clé étrangère devient une liste qui montre le libellé de la ligne liée ; un `CHECK` devient une liste de choix ; une colonne `NOT NULL` sans défaut devient Obligatoire.
+- Les colonnes remplies par le serveur (clé, `created_at`, auteur) sont cachées en saisie ; une date de création reste lisible dans la Liste et la Fiche.
+- Une table hors de l’API (`auth.users`, tables internes) est refusée (`table_outside_api`).
+- MCP : `front_save` avec `from_table: { table, kind }`, `kind` valant `form`, `list`, `record` ou `list-record`. Chaque page générée laisse une ligne `front_page_generated` (table, sorte, champs).
 
 ## Événements, code et actions
 
@@ -92,15 +112,38 @@ L’ordre des événements, l’annulation d’une opération, les événements 
 
 **Aperçu** fait tourner la page pour de vrai, avec les données et les droits de la session (ou de l’utilisateur choisi dans **Voir comme**). La barre du bas propose **Design** (retour au designer) et **Inspecteur** (l’état des stores, leur graphe, la trace des événements). **Lecture** ouvre l’application en vrai, brouillon compris, dans un nouvel onglet.
 
+## Accès d’une page
+
+Dans l’inspecteur de la page, **Accès** a trois choix : **Tous** (sans connexion), **Membres** (utilisateurs connectés) ou **Condition**. Une condition se règle dans le panneau Logique, en cases ou en formule. Elle lit l’utilisateur (`user`), l’adresse (`route`, `query`) et les stores de l’application.
+
+Exemple : réserver une page aux gestionnaires dont le rôle est rangé dans une table. Ajoute un store de l’application `profil` sur la table `profils`, clé `{{ user.id }}`, puis la condition `profil.current.role` égal à `gestionnaire`. Le store est lu une fois à la connexion ; un store de la page ne sert pas ici.
+
+```json
+{ "name": "profil", "type": "store",
+  "store": { "source": "table", "table": "profils", "key": "{{ user.id }}", "keyColumn": "id" } }
+
+"access": "= profil.current.role = 'gestionnaire'"
+```
+
+- Une page à condition demande d’abord la connexion. Connecté, pour qui la condition est fausse : son entrée du menu disparaît, et son adresse directe affiche « Accès refusé » au lieu de la page. Une ligne `app_page_denied` part au puits (la page, la raison, les stores lus ; jamais l’utilisateur).
+- Le menu suit l’accès des pages, partout : menu du layout, barre du haut, barre de navigation. Dans **Menu**, une entrée peut aussi avoir sa propre condition : l’œil de l’entrée, **Visible si…**. L’étiquette **Condition** marque une page réservée, dans le menu et dans la liste des pages.
+- **Voir comme**, en haut du designer, propose aussi les utilisateurs du projet (recherche par e-mail). L’aperçu montre alors son menu, ses pages et ses données, en lecture seule. Seul l’identifiant est gardé, jamais un jeton.
+- Une condition illisible est signalée à l’enregistrement (`page_access_invalid`, `menu_visible_invalid`) et vaut « faux » à l’affichage.
+
+> **Cacher une page ne protège pas les données**
+> L’API reste ouverte à qui a le droit de lire. Ce sont les droits de la base qui protègent les lignes : règle-les dans [Droits sans SQL](https://docs.poad.io/0.93/fr/base-de-donnees/droits-sans-sql/). L’inspecteur de la page met un lien vers les droits de chaque table qu’elle lit.
+
+Le sous-titre de l’écran de connexion dit pourquoi il s’ouvre : « Cette page est réservée aux utilisateurs du projet. » pour une page réservée, « Connectez-vous pour enregistrer. » pour un enregistrement qui demande une connexion sur une page ouverte, « Connectez-vous à votre compte. » quand on choisit Se connecter. MCP : `front_save` écrit `pages[].access` et `visible` d’une entrée du menu.
+
 ## Publier
 
-Tout ce que tu fais dans le designer reste un brouillon. **Publier** liste les changements (pages nouvelles ou modifiées), accepte une note de version, et en fait une version numérotée : les visiteurs la voient à leur prochain chargement. **Garder privée** publie sans ouvrir l’application à tous. Chaque version publiée reste dans l’**Historique**.
+Tout ce que tu fais dans le designer reste un brouillon. **Publier** liste les changements (pages nouvelles ou modifiées), accepte une note de version, et en fait une version numérotée : les visiteurs la voient à leur prochain chargement. **Garder privée**, cochée tant que l’application n’est pas ouverte, publie sans l’ouvrir à tous. Chaque version publiée reste dans l’**Historique**.
 
-Une application est **Ouverte** par défaut : si personne n’a réglé sa visibilité, elle s’ouvre à tous dès sa première publication. Réglée sur **Privée** avant (dans **Visibilité**, par `settings.access` depuis le MCP ou l’API, ou par `access` dans `front.json`), elle reste privée, première publication comprise : la fenêtre Publier coche déjà **Garder privée**. Ensuite, publier ne change plus l’accès, sauf si tu le demandes (`access: "public"`). Tant qu’elle n’est ni réglée ni publiée, **Visibilité** la montre donc **Ouverte**, comme la liste, l’API (`visibility`) et le MCP. Choisir **Privée** est bien enregistré.
+Une application naît **Privée** : seuls ceux qui ont le lien d’aperçu la voient, même après sa première publication. L’ouvrir à tous est un geste explicite : **Visibilité** › **Ouverte**, ou **Garder privée** décochée dans la fenêtre Publier (`access: "public"` depuis le MCP ou l’API, `access` dans `front.json`). Ensuite, publier ne change plus l’accès, sauf si tu le demandes. Les applications déjà publiées gardent leur accès : rien ne se ferme.
 
 ## État d’une application
 
-Une application a un seul état, le même dans la liste, l’Accueil, Publications et le canevas :
+Une application a un seul état, le même dans la liste, la Vue d’ensemble, Publications et le canevas :
 
 | État | Ce que voient les visiteurs |
 | --- | --- |
@@ -121,4 +164,4 @@ Sur poad.io, une suppression est un commit du dépôt du projet, qu’elle vienn
 
 ## Dans les journaux
 
-Les erreurs d’affichage, les `console.log` du code des événements et les appels des stores arrivent dans **Projet › Journaux**, avec le nom de l’application, de la page et de la fonction : [Journaux](https://docs.poad.io/0.93/fr/journaux/).
+Les erreurs d’affichage, les `console.log` du code des événements et les appels des stores arrivent dans **Livraison › Journaux**, avec le nom de l’application, de la page et de la fonction : [Journaux](https://docs.poad.io/0.93/fr/journaux/).

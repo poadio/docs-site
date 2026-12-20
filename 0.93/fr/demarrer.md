@@ -53,7 +53,15 @@ poad console
 Première fois ? [Ma première application](https://docs.poad.io/0.93/fr/ma-premiere-application/) te mène en dix minutes d’une table vide à une application en ligne.
 
 > **Retrouver l’adresse et les clés**
-> **Projet › Accueil** de la console les montre, chacune avec un bouton **Copier**. En terminal : `poad info`.
+> L’**Accueil** de la console les montre, chacune avec un bouton **Copier**. En terminal : `poad info`.
+
+### Le menu de la console
+
+À gauche, **Accueil** puis sept groupes : **Applications**, **Base de données**, **Utilisateurs**, **Data**, **Automatisation**, **Livraison**, **Réglages**. Chaque groupe se replie, et l’écran ouvert ouvre le sien. Les écrans rares sont derrière **Plus (n)**, en fin de groupe.
+
+- **Filtrer** trouve un écran sans les accents, et par ses anciens noms (« Connexions » trouve Services externes). **Entrée** ouvre le premier résultat, **Échap** vide le filtre.
+- Onglets **Tout**, **Favoris**, **Récents**. L’étoile d’une entrée l’épingle : un écran (Tables, Éditeur SQL) dans tous tes projets, un objet (une table, une application) dans ce projet seulement. **Récents** garde les 10 derniers écrans de ce projet.
+- Nouveaux noms : **Services externes** (avant Connexions), **Écran de connexion** d’une application (avant Connexion), **Vue d’ensemble** d’une application (avant Accueil), **Utilisateurs › Comptes** (avant Authentification › Utilisateurs), **Utilisateurs › Sécurité** (avant Authentification › Réglages), **Réglages › Accès à l’API** (avant API › Réglages), **Réglages › Stockage** et **Data › Fichiers**. Les adresses des écrans ne changent pas.
 
 ## Ou sur poad.io, sans rien installer
 
@@ -64,7 +72,7 @@ Sur poad.io, **Mon espace › « Vos projets » › Nouveau projet** : un nom, u
 2. **Ouvrir la console**  
 **Ouvrir la console** sur le projet : la console s’ouvre avec ton compte, sans clé à saisir.
 3. **Retrouver l’adresse et les clés**  
-**Projet › Accueil** donne l’adresse de l’API, la clé `anon`, la version de l’engine et l’état de chaque service.
+L’**Accueil** de la console donne l’adresse de l’API, la clé `anon`, la version de l’engine et l’état de chaque service.
 
 Le projet a son dépôt git. Pour le reprendre sur ton poste, clone-le puis démarre-le ; un dossier poad déjà à toi se relie par `poad link`. Détail : [Dépôt git](https://docs.poad.io/0.93/fr/depot-git/).
 
@@ -112,17 +120,17 @@ bun start
 | Ce qui ne revient pas | Pourquoi, et quoi faire |
 | --- | --- |
 | Les données et les comptes | Ils vivent dans `poad/data/`, propre à chaque poste. Le seed et les tables de référence remplissent la base neuve. |
-| Les secrets | Clés du projet, secrets des connexions et des fournisseurs de connexion : à ressaisir. La console signale ceux qui manquent. |
+| Les secrets | Clés du projet, secrets des connexions et des fournisseurs de connexion, valeurs des variables secrètes : à ressaisir. La console signale ceux qui manquent. |
 | Les ports | Un port de `poad/config.toml` déjà pris sur ce poste est remplacé par un port libre, et le fichier est mis à jour. |
 
 ## Brancher ton application
 
-Une seule bibliothèque, `@poadio/client-js`, donne accès à tous les services. Elle prend l’adresse du projet et sa clé `anon`, qui est publique : copie-les depuis **Projet › Accueil** de la console (bouton **Copier**). Un projet hébergé sur poad.io répond à `https://<identifiant>.poad.dev`.
+Une seule bibliothèque, `@poadio/client-js`, donne accès à tous les services. Elle prend l’adresse du projet et sa clé `anon`, qui est publique : copie-les depuis l’**Accueil** de la console (bouton **Copier**). Un projet hébergé sur poad.io répond à `https://<identifiant>.poad.dev`.
 
 ```typescript
 import { createClient } from '@poadio/client-js';
 
-// Adresse et clé anon : Projet › Accueil de la console, bouton Copier
+// Adresse et clé anon : Accueil de la console, bouton Copier
 const poad = createClient('https://<identifiant>.poad.dev', ANON_KEY);   // en local : http://localhost:8000
 
 await poad.auth.signInWithPassword({ email, password });
@@ -156,5 +164,5 @@ poad upgrade --rollback   # revenir à la version précédente
 
 ## Dans la console
 
-- Projet › Accueil
+- Accueil
 - Base de données › Tables

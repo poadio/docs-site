@@ -98,6 +98,6 @@ Depuis l’engine 0.90.5, l’assistant peut écrire un court script qui enchaî
 
 ## Dans la console
 
-- Projet › MCP
+- Réglages › MCP
 - Base de données › Politiques RLS
-- Projet › Journaux
+- Livraison › Journaux

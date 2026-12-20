@@ -11,7 +11,7 @@ Un projet poad **est** un dépôt git. `poad push` et `poad pull` font passer le
 | Code (`poad/`) | git : `poad deploy` (push), `git pull --ff-only` (pull) | toujours |
 | Tables de référence | le magasin de références | toujours |
 | Jeu de données | une transaction par l’accès direct à la base | `--dataset default` |
-| Secrets | du coffre au coffre, jamais git | `--with-secrets` |
+| Secrets | du coffre au coffre (connexions et variables secrètes), jamais git | `--with-secrets` |
 
 ## poad push
 
@@ -50,4 +50,4 @@ poad logs cli event=project_pull
 poad logs git event=git_push
 ```
 
-Une ligne par partie et par table (lignes, octets, durée, issue), ici et dans les journaux de l’environnement ; jamais une valeur, jamais un secret. Voir aussi [Dépôt git](https://docs.poad.io/0.93/fr/depot-git/).
+Une ligne par partie et par table (lignes, octets, durée, issue), ici et dans les journaux de l’environnement ; jamais une valeur, jamais un secret. Voir aussi [Dépôt git](https://docs.poad.io/0.93/fr/depot-git/). Les variables secrètes suivent `--with-secrets` depuis le CLI 2.81.93, vers un engine qui les connaît (0.93.160 ou plus) ; l’empreinte compare des condensés, jamais une valeur.

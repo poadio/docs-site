@@ -36,15 +36,15 @@ Le RLS est activé et aucune politique n’existe encore : personne ne lit la ta
 
 ## 3. Créer l’application
 
-**Clients › Applications**, **Créer la première application** (ou **Nouvelle application**). Un nom, `Mes tâches`, puis **Créer**. Elle commence avec une page « En construction » et n’est en ligne qu’après **Publier**.
+**Applications › Applications**, **Créer la première application** (ou **Nouvelle application**). Un nom, `Mes tâches`, puis **Créer**. Elle commence avec une page « En construction » et n’est en ligne qu’après **Publier**.
 
 ![Nouvelle application : un nom suffit.](https://docs.poad.io/img/docs/ma-premiere-application/fr/05-application.webp)
 *Nouvelle application : un nom suffit.*
 
-L’**Accueil de l’application** s’ouvre : à gauche ce que voient tes visiteurs, à droite ton brouillon. Bouton **Designer**.
+La **Vue d’ensemble** de l’application s’ouvre : à gauche ce que voient tes visiteurs, à droite ton brouillon. Bouton **Designer**.
 
-![Accueil de l’application : jamais publiée, un brouillon à publier.](https://docs.poad.io/img/docs/ma-premiere-application/fr/00-accueil-application.webp)
-*Accueil de l’application : jamais publiée, un brouillon à publier.*
+![Vue d’ensemble de l’application : jamais publiée, un brouillon à publier.](https://docs.poad.io/img/docs/ma-premiere-application/fr/00-accueil-application.webp)
+*Vue d’ensemble de l’application : jamais publiée, un brouillon à publier.*
 
 ## 4. Un store, puis un tableau
 
@@ -71,7 +71,7 @@ export async function button1_click({ stores, ui, user, page }: PoadEvent) {
 ![Double-clic sur le bouton : button1_click, prêt à écrire.](https://docs.poad.io/img/docs/ma-premiere-application/fr/08-clic.webp)
 *Double-clic sur le bouton : button1_click, prêt à écrire.*
 
-Le code s’enregistre tout seul. Il tourne dans le navigateur ; un `console.log` part dans **Projet › Journaux**. Sans code, l’onglet **Actions** fait la même chose en étapes.
+Le code s’enregistre tout seul. Il tourne dans le navigateur ; un `console.log` part dans **Livraison › Journaux**. Sans code, l’onglet **Actions** fait la même chose en étapes.
 
 ## 6. Aperçu
 
@@ -82,13 +82,13 @@ Le code s’enregistre tout seul. Il tourne dans le navigateur ; un `console.log
 
 ## 7. Publier
 
-**Publier** liste les changements du brouillon. Une note de version si tu veux, puis **Publier la version 1** : tes visiteurs la voient à leur prochain chargement.
+**Publier** liste les changements du brouillon. Une note de version si tu veux, décoche **Garder privée** pour l’ouvrir à tous (une application naît Privée), puis **Publier la version 1** : tes visiteurs la voient à leur prochain chargement.
 
 ![Publier 2 changements : la page et l’écran de connexion.](https://docs.poad.io/img/docs/ma-premiere-application/fr/10-publier.webp)
 *Publier 2 changements : la page et l’écran de connexion.*
 
-![Accueil de l’application : en ligne, version 1, rien à publier.](https://docs.poad.io/img/docs/ma-premiere-application/fr/11-accueil-publiee.webp)
-*Accueil de l’application : en ligne, version 1, rien à publier.*
+![Vue d’ensemble de l’application : en ligne, version 1, rien à publier.](https://docs.poad.io/img/docs/ma-premiere-application/fr/11-accueil-publiee.webp)
+*Vue d’ensemble de l’application : en ligne, version 1, rien à publier.*
 
 **Ouvrir le site** : ton application, à son adresse.
 

@@ -59,7 +59,7 @@ In the flow editor, connectors are sorted by group in the palette on the left: y
 | --- | --- |
 | `connector` | The connector and its version: `<identifiant>@<version>`. |
 | `params` | Its parameters. Each connector’s page lists them. |
-| `connection` | The name of a connection (Connections screen), for a connector that calls out through the engine’s egress (“HTTP request” 1.2.0 and later). |
+| `connection` | The name of a connection (External services screen), for a connector that calls out through the engine’s egress (“HTTP request” 1.2.0 and later). |
 | `credential` | The name of a connection of the type the connector expects (former key, still accepted). |
 | `retry` | New attempts after a failure: `count` (0 to 5), `delaySeconds`, `backoff` (`fixed` or `exponential`). |
 | `timeoutSeconds` | Maximum duration of the step. It overrides the connector’s own. |
@@ -136,6 +136,6 @@ The catalog ships with the engine. After an upgrade (`poad upgrade`), the connec
 
 ## In the console
 
-- Project › Flows
-- Project › Connections
-- Project › Logs
+- Automation › Flows
+- Automation › External services
+- Delivery › Logs

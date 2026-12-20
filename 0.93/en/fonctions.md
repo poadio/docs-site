@@ -290,5 +290,5 @@ A folder that only has `function.json` yet is “no code”, not in error: it an
 
 ## In the console
 
-- Project › Functions
-- Project › Logs
+- Automation › Functions
+- Delivery › Logs

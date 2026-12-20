@@ -12,6 +12,7 @@ Every action in the console (a page, a table, a flow, a function…) is already 
 - On the right, the detail: what was added (+), changed (~) or removed (−) in the object, SQL or code in colour.
 - Messages say what changed, one verb per object: only the changed page, “Table prets : temps réel activé”, a flow’s links in sentences (messages are in French).
 - A table created with its fields reads the same in the commit message and in the feed: “Table prets : créée (5 champs)”. Turning on realtime for a table gives “Table materiels : temps réel activé”, then the pages changed in the same action. Regenerated types are only named when they change alone.
+- A constraint message set with `poad.set_message` reads “Contrainte fin_apres_debut : message modifié” (“Politique … : message modifié” for an RLS rule). A field rule reads as a sentence: “Champ qte : obligatoire, au moins 1”.
 - **Open** goes to the object; **Versions** opens its sheet (see below).
 
 ## Go back to a moment

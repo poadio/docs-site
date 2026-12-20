@@ -21,7 +21,7 @@ Les jetons ne sont plus seulement rafraîchis quand un appel part : toutes les m
 | `expiring` | Le fournisseur ne prolonge pas l’autorisation. | Réautoriser avant la date indiquée. |
 | `dead` | Le fournisseur refuse (autorisation retirée, `invalid_grant`) : plus aucun appel ne part, chaque appel rend `egress_oauth_dead`. | Réautoriser la connexion. |
 
-Dans la console, Connexions affiche en tête un bandeau pour chaque connexion morte ou bientôt échue, avec un lien vers elle ; la carte « Autorisation OAuth 2 » de la connexion donne l’état, la date du dernier rafraîchissement et la fin de validité. Par utilisateur, la console compte les utilisateurs qui doivent rebrancher leur compte.
+Dans la console, Services externes affiche en tête un bandeau pour chaque connexion morte ou bientôt échue, avec un lien vers elle ; la carte « Autorisation OAuth 2 » de la connexion donne l’état, la date du dernier rafraîchissement et la fin de validité. Par utilisateur, la console compte les utilisateurs qui doivent rebrancher leur compte.
 
 Côté assistants, l’outil MCP `connection_list` rend `alerts` (les connexions mortes ou bientôt échues) et, par connexion, `oauth.health` ou `mcp.health` ; jamais un jeton.
 

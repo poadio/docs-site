@@ -23,10 +23,12 @@ Create and Update always get a `WITH CHECK`: nobody can write a row they would n
 = user.email_verified and (user.email_domain = 'masociete.fr' or user.organization_id = organisation_id)
 ```
 
-A condition can also call a SQL function of the project that returns true or false, for example `fn.est_gestionnaire`. Each argument is linked on its own: to the row’s column with the same name (`p_objet_id` → `objet_id`), otherwise, for a uuid argument, to the signed-in user (`auth.uid()`).
+A condition can also call a SQL function of the project by its name: `est_gestionnaire()`, `gere_materiel(materiel_id)`, or `auth.uid() = user.id`. Completion offers the project’s functions. With no argument written, each argument is linked on its own: to the row’s column with the same name (`p_objet_id` → `objet_id`), otherwise, for a uuid argument, to the signed-in user (`auth.uid()`). The former `fn.est_gestionnaire` form is still accepted.
 
-For a rule that reads another table (“their profile is a manager”), write the function first, as a [named query](https://docs.poad.io/0.93/en/base-de-donnees/requete-nommee/) or in SQL, then pick it under **fn** in the Logic panel.
+For a rule that reads another table (“their profile is a manager”), write the function first, as a [named query](https://docs.poad.io/0.93/en/base-de-donnees/requete-nommee/) or in SQL, then call it by its name in the condition.
 
+- A function left out is shown with its reason, never hidden: `authenticated` cannot execute it (`GRANT EXECUTE … TO authenticated`), it returns several rows, or several versions share its name. poad’s internal functions are never offered.
+- An equality between a column and a value of the same type is written as such (`emprunteur_id = (select auth.uid())`): the column’s index is used. Remember to index the columns your conditions compare; the **Missing index** check reminds you.
 - Cancelling a condition always puts the cell back as it was.
 - “Own rows” is also offered when the key leads to a profiles table whose key references `auth.users`, whatever that table is called.
 
