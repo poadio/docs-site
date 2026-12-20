@@ -80,6 +80,17 @@ A **Save** with nothing to write (no change, or an empty record) stops the actio
 - Binding a template removes its examples (titles, subtitle, series, choices, values, people’s names) and gives the title the page’s name; a button that adds a row to the bound store gets the label “Add”. A title written with `{{ }}` stays as it is. The `front_template_applied` line names the cleared examples (`examples_cleared`, `component.property`) and the example components removed entirely (`examples_removed`), 20 at most each: `poad logs app event=front_template_applied`.
 - A bound template shows a foreign key by the label of the linked row (`categorie.nom`), never by its key; it no longer has example text, and never targets `auth.users` nor the author columns (`created_by`, `updated_by`), filled by the database.
 
+## Users in lists
+
+A column that targets a user (foreign key to `auth.users`, like `emprunteur_id`) shows by its name, in lists, related lists, records and drop-down lists. Never a raw uuid.
+
+- The name comes from the project’s **profiles table**: a table of the public schema whose primary key is itself a foreign key to `auth.users` (`profils.id`).
+- Its name column is the first one found in this order: `display_name`, `full_name`, `nom_complet`, `nom`, `name`, `username`, `pseudo`, `prenom`, `first_name`, then the e-mail last (`email`, `mail`, `courriel`), only if it is a column of that table.
+- The name is read through the API, hence under the rights (RLS) of the profiles table: a user only sees the names they are allowed to read.
+- Without a profiles table, or without a readable name: “User” followed by the first 8 characters of the ID (“User 8b80aa3a”; “Utilisateur 8b80aa3a” in French).
+- `auth.users` is never read.
+- On save, the store a component edits (form, editable table, related list, multiple choice) gets the reference to the profiles table and the formatting `format: { user: true }`, even for a column filled by the database (default `auth.uid()`). This `format` applies to every binding of the store that gives none.
+
 ## Personalize
 
 With the **Personalize** option (`personalize`), every signed-in user rearranges their record in the published application: **Personalize** button, drag or arrows, eye to hide, **Default** to go back to the designer layout. `personalizeRoles` limits the option to roles. Locked fields do not move.

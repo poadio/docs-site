@@ -68,6 +68,7 @@ Un store sur une table peut inclure ses relations vers une seule ligne : avec `i
 - **Déclarer un champ** s’ouvre sur le genre **Colonne** : un défaut ou une règle sur une colonne. **Formule (calculé)** se choisit dans la liste ; une formule vide (« = » seul) n’est jamais enregistrée, et le champ garde sa liaison. Aucune erreur ne s’affiche avant que la formule soit commencée ; ensuite, chaque erreur s’affiche sous le champ déclaré, en français, jamais dans un bandeau au-dessus.
 - **Changer de source** : `store_fields_remapped` donne aussi `lookups: [{ field, key, to }]` ; `to` vaut `null` quand la clé est à relier à la main.
 - Une valeur technique sans libellé s’affiche lisible, accents compris : `en_cours` devient « En cours », `demandee` « Demandée ».
+- **Mise en forme déclarée dans le store** : un `format` d’un champ du store (décimales, devise, pourcentage, date, séparateur de milliers, `user`) vaut pour toute liaison de ce store qui n’en donne pas, la liste liée d’une fiche comme la Liste, comme l’en-tête, la référence et les choix.
 
 ### Tableau de tâches et calendrier
 
@@ -95,6 +96,7 @@ Les colonnes du **Tableau de tâches** sont les choix du champ Statut, avec leur
 - Les colonnes remplies par la base ne sont jamais à saisir : défaut `now()` (ou `current_timestamp`…), auteur `auth.uid()`, identité, colonne générée. Une date proposée (défaut `current_date`) reste un champ, qu’on peut changer. Une date de création reste lisible dans la Liste et la Fiche. La même règle vaut pour un gabarit relié à une table.
 - Une clé étrangère obligatoire, rendue par sa liste, porte l’astérisque comme tout champ Obligatoire.
 - Une table hors de l’API (`auth.users`, tables internes) est refusée (`table_outside_api`).
+- Une colonne qui vise un utilisateur (clé étrangère vers `auth.users`) montre son nom, jamais un uuid brut : voir [Formulaires](https://docs.poad.io/0.93/fr/formulaires/), « Utilisateurs dans les listes ».
 - MCP : `front_save` avec `from_table: { table, kind }`, `kind` valant `form`, `list`, `record` ou `list-record`. Chaque page générée laisse une ligne `front_page_generated` (table, sorte, champs).
 
 ## Événements, code et actions
@@ -115,7 +117,7 @@ L’ordre des événements, l’annulation d’une opération, les événements 
 
 ## Accès d’une page
 
-Dans l’inspecteur de la page, **Accès** a trois choix : **Tous** (sans connexion), **Membres** (utilisateurs connectés) ou **Condition**. Une condition se règle dans le panneau Logique, en cases ou en formule. Elle lit l’utilisateur (`user`), l’adresse (`route`, `query`) et les stores de l’application.
+Dans l’inspecteur de la page, **Accès** a trois choix : **Tous** (sans connexion), **Membres** (utilisateurs connectés) ou **Condition**. Une condition se règle dans le panneau Logique, en cases ou en formule. Elle lit l’utilisateur (`user`), l’adresse (`route`, `query`) et les stores de l’application. Dans une application **Privée**, la bulle de **Tous** le rappelle : la page s’ouvre sans connexion, mais seulement avec le lien d’aperçu, tant que l’application n’est pas **Ouverte** (Visibilité).
 
 Exemple : réserver une page aux gestionnaires dont le rôle est rangé dans une table. Ajoute un store de l’application `profil` sur la table `profils`, clé `{{ user.id }}`, puis la condition `profil.current.role` égal à `gestionnaire`. Le store est lu une fois à la connexion ; un store de la page ne sert pas ici.
 
@@ -127,14 +129,16 @@ Exemple : réserver une page aux gestionnaires dont le rôle est rangé dans une
 ```
 
 - Une page à condition demande d’abord la connexion. Connecté, pour qui la condition est fausse : son entrée du menu disparaît, et son adresse directe affiche « Accès refusé » au lieu de la page. Une ligne `app_page_denied` part au puits (la page, la raison, les stores lus ; l’identifiant de l’utilisateur, `user_id`, comme toute ligne, jamais son e-mail ni une valeur lue par la condition).
-- Le menu suit l’accès des pages, partout : menu du layout, barre du haut, barre de navigation. Dans **Menu**, une entrée peut aussi avoir sa propre condition : l’œil de l’entrée, **Visible si…**. L’étiquette **Condition** marque une page réservée, dans le menu et dans la liste des pages.
+- Le menu suit l’accès des pages, partout : menu du layout, barre du haut, barre de navigation. Dans **Menu**, une entrée peut aussi avoir sa propre condition : l’œil de l’entrée, **Visible si…**. Une page réservée est marquée dans la liste des pages par l’étiquette **Condition**, et dans l’éditeur du menu par une pastille sans texte (icône bouclier) dont la bulle dit « Condition d’accès de la page : l’entrée se cache pour qui ne peut pas l’ouvrir. ». Une ligne du menu trop pleine passe à la ligne, rien ne sort du cadre.
 - **Voir comme**, en haut du designer, propose aussi les utilisateurs du projet (recherche par e-mail). L’aperçu montre alors son menu, ses pages et ses données, en lecture seule. Seul l’identifiant est gardé, jamais un jeton.
 - Une condition illisible est signalée à l’enregistrement (`page_access_invalid`, `menu_visible_invalid`) et vaut « faux » à l’affichage.
-- **Une fonction SQL dans la condition** : `= est_gestionnaire()`, ou `= est_gestionnaire() or profil.current.role = 'admin'`. Le panneau Logique propose les fonctions booléennes du projet à la complétion, pour une page comme pour une entrée du menu.
+- **Une fonction SQL dans la condition** : `= est_gestionnaire()`, ou `= est_gestionnaire() or profil.current.role = 'admin'`. Le panneau Logique propose, contrôle et accepte les mêmes fonctions : les fonctions SQL booléennes du projet qu’`authenticated` peut exécuter (`GRANT EXECUTE`). En vue **Formule**, la complétion et la recherche des fonctions les proposent (groupe **Fonctions SQL**), et la formule est acceptée telle quelle ; un « = » tapé en tête par habitude est ignoré. En vue **Étapes**, le « + » a une section **Fonctions SQL** qui pose l’appel avec une case par argument. Le champ **Formule** d’une entrée du menu (**Visible si…**) complète et souligne avec la même liste.
 - Sa valeur vient du serveur, jamais du navigateur : il appelle la fonction avec la session du visiteur (son rôle et son identifiant) ; dans l’aperçu, pour l’utilisateur choisi sous **Voir comme**. L’appel est en lecture seule, coupé après 3 secondes, toujours annulé.
 - Le résultat est gardé une minute. Tant que l’appel court, ni la page ni l’entrée ne s’affichent ; un échec (fonction écartée, refus, délai) vaut un refus.
-- Seules les fonctions écrites dans les conditions de l’application (pages et menu, 8 au plus par condition) sont appelées, et seulement si un droit pourrait les appeler (mêmes règles que les [Droits sans SQL](https://docs.poad.io/0.93/fr/base-de-donnees/droits-sans-sql/) : exécutable par `authenticated`, une seule version, une seule valeur) et si elles renvoient un booléen. Sinon, l’enregistrement avertit (`page_access_function`, `menu_visible_function`) et la condition vaut « faux ».
+- Seules les fonctions écrites dans les conditions de l’application (pages et menu, 8 au plus par condition) sont appelées, et seulement si un droit pourrait les appeler (mêmes règles que les [Droits sans SQL](https://docs.poad.io/0.93/fr/base-de-donnees/droits-sans-sql/) : exécutable par `authenticated`, une seule version, une seule valeur) et si elles renvoient un booléen. Sinon, l’enregistrement avertit (`page_access_function`, `menu_visible_function`), une ligne `front_access_function` part au puits sous le service app (`poad logs app event=front_access_function`), et la condition vaut « faux ».
 - Journaux : `front_access_call` (service meta), une ligne par appel avec la fonction, le résultat (`true`, `false` ou `error` et son `error_code`) et la durée, jamais la valeur d’un argument. Une page refusée par la fonction laisse `app_page_denied` avec `reason=function` (le serveur a répondu non) ou `reason=function_error` (l’appel a échoué) et `function=…` : `poad logs app event=app_page_denied reason=function_error`.
+- **Visiteur sans session** : face à une fonction qu’`anon` ne peut pas exécuter, la condition vaut « faux » sans appel (la page demande la connexion, l’entrée du menu se cache). Une seule ligne info `front_access_call` avec `reason=not_signed_in` pour la demande, jamais un avertissement à chaque visite.
+- L’aperçu d’un brouillon dont la condition appelle une fonction pas encore publiée laisse une ligne info `front_access_call` (`error_code=not_in_conditions`), pas un avertissement ; chez un visiteur, la même erreur reste un avertissement.
 
 > **Cacher une page ne protège pas les données**
 > L’API reste ouverte à qui a le droit de lire. Ce sont les droits de la base qui protègent les lignes : règle-les dans [Droits sans SQL](https://docs.poad.io/0.93/fr/base-de-donnees/droits-sans-sql/). L’inspecteur de la page met un lien vers les droits de chaque table qu’elle lit.

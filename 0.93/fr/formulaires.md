@@ -80,6 +80,17 @@ Un **Enregistrer** qui n’a rien à écrire (aucune modification, ou une fiche 
 - Relier un gabarit retire ses exemples (titres, sous-titre, séries, choix, valeurs, noms de personnes) et donne au titre le nom de la page ; un bouton qui ajoute une ligne au store relié prend le libellé « Ajouter ». Un titre écrit en `{{ }}` reste tel quel. La ligne `front_template_applied` nomme les exemples effacés (`examples_cleared`, `composant.propriété`) et les composants d’exemple retirés tout entiers (`examples_removed`), 20 au plus chacun : `poad logs app event=front_template_applied`.
 - Un gabarit relié montre une clé étrangère par le libellé de la ligne liée (`categorie.nom`), jamais par sa clé ; il n’a plus de texte d’exemple, et ne vise jamais `auth.users` ni les colonnes d’auteur (`created_by`, `updated_by`), remplies par la base.
 
+## Utilisateurs dans les listes
+
+Une colonne qui vise un utilisateur (clé étrangère vers `auth.users`, comme `emprunteur_id`) se montre par son nom, dans les listes, les listes liées, les fiches et les listes déroulantes. Jamais un uuid brut.
+
+- Le nom vient de la **table de profils** du projet : une table du schéma public dont la clé primaire est elle-même une clé étrangère vers `auth.users` (`profils.id`).
+- Sa colonne de nom est la première trouvée dans cet ordre : `display_name`, `full_name`, `nom_complet`, `nom`, `name`, `username`, `pseudo`, `prenom`, `first_name`, puis l’e-mail en dernier (`email`, `mail`, `courriel`), seulement s’il est une colonne de cette table.
+- Le nom est lu par l’API, donc sous les droits (RLS) de la table de profils : un utilisateur ne voit que les noms qu’il a le droit de lire.
+- Sans table de profils, ou sans nom lisible : « Utilisateur » suivi des 8 premiers caractères de l’identifiant (« Utilisateur 8b80aa3a »).
+- `auth.users` n’est jamais lu.
+- À l’enregistrement, le store qu’un composant modifie (formulaire, tableau modifiable, liste liée, choix multiple) reçoit la référence vers la table de profils et la mise en forme `format: { user: true }`, même pour une colonne remplie par la base (défaut `auth.uid()`). Ce `format` vaut pour toute liaison du store qui n’en donne pas.
+
 ## Personnaliser
 
 Avec l’option **Personnaliser** (`personalize`), chaque utilisateur connecté réorganise sa fiche dans l’application publiée : bouton **Personnaliser**, glisser ou flèches, œil pour masquer, **Par défaut** pour revenir à la disposition du designer. `personalizeRoles` limite l’option à des rôles. Les champs verrouillés ne bougent pas.
