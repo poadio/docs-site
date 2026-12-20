@@ -58,6 +58,8 @@ where: {
 
 Opérateurs : `eq`, `ne`, `gt`, `gte`, `lt`, `lte`, `in`, `notIn`, `like`, `ilike`, `is`, `not`, `between`, `contains`, `containedBy`, `overlap`, et `match` pour la recherche plein texte.
 
+Une clé `relation.colonne` lit une relation vers une seule ligne (une clé étrangère de la table) : `'materiel.nom': { ilike: '%vélo%' }` garde les lignes dont le matériel lié correspond, sous les droits (RLS) de la table liée. Elle marche aussi dans un `or`, pour `find`, `count` et `aggregate` ; le temps réel et les écritures la refusent. Une colonne de la table du même nom l’emporte toujours (colonne JSON).
+
 ## Suivre les relations
 
 Les relations sont déduites des clés étrangères. Si `notes.author_id` pointe vers `profiles`, alors une note a un `author`, et un profil a des `notes`. Dans `select`, écris-les entre parenthèses, sur autant de niveaux que voulu : `select('id, author(name), comments(text, author(name))')` (une relation « un » donne un objet ou `null`, « plusieurs » un tableau ; `author(*)` : toutes ses colonnes ; `author!inner(name)` : seulement les notes qui en ont un ; `redacteur:author(name)` : rendue sous un autre nom). `include`, en maillon ou dans `find`, y ajoute filtre, tri, limite ou comptage :

@@ -58,9 +58,11 @@ A store on a table can include its relations to a single row: with `include: ["m
 ```
 
 - **Search**: `ilike`, `notIlike` and search ignore accents and case: “velo” finds “Vélo”.
+- **Search in included relations**: a list’s search (table, filter bar) also looks in the text columns of included relations. “vélo” finds the booking whose `materiel.nom` is “Vélo cargo”. The server searches the linked table, under its permissions (RLS).
 - **Filter bar**: filters are set in fields. The written value stays `column=Label|kind|options`, and a column can be `relation.column`.
 - **Realtime of a view**: the view follows the tables it reads (`realtimeFrom`, filled in on save, 20 tables at most). A view that reads no table cannot be realtime (`store_realtime_view`).
 - **One field, one entry**: a rule added to a field already bound completes its entry. Two fields that read the same column are flagged with a warning (`field_same_column`).
+- **Declare a field** opens on the **Column** kind: a default or a rule on a column. **Formula (computed)** is picked from the list; an empty formula (just “=”) is never saved, and the field keeps its binding.
 - **Changing the source**: `store_fields_remapped` also gives `lookups: [{ field, key, to }]`; `to` is `null` when the key must be linked by hand.
 - A technical value without a label shows readable: `en_cours` becomes “En cours”.
 
@@ -72,6 +74,7 @@ The columns of the **Task board** are the choices of the Status field, with thei
 - The **Due date** role shows the deadline on the card.
 - **Calendar**: the top bar (‹ Today ›) changes the period; it shows by default. Without a date, it opens on the current month.
 - Counts have whole-number ticks.
+- The **Kanban** and **Calendar** templates (version 2) no longer have a hard-coded date: the calendar opens on the current month, and the kanban cards show each task’s due date and person.
 
 ## Events, code and actions
 
@@ -93,7 +96,7 @@ The order of events, cancelling an operation, page and application events: [Appl
 
 Everything you do in the designer stays a draft. **Publish** lists the changes (new or changed pages), takes a version note, and makes a numbered version of it: visitors see it on their next load. **Keep private** publishes without opening the application to everyone. Each published version stays in **History**.
 
-An application is **Open** by default: if nobody set its visibility, it opens to everyone at its first publication. Set to **Private** beforehand (in **Visibility**, through `settings.access` from the MCP or the API, or through `access` in `front.json`), it stays private, first publication included: the Publish window already ticks **Keep private**. After that, publishing no longer changes access, unless you ask for it (`access: "public"`).
+An application is **Open** by default: if nobody set its visibility, it opens to everyone at its first publication. Set to **Private** beforehand (in **Visibility**, through `settings.access` from the MCP or the API, or through `access` in `front.json`), it stays private, first publication included: the Publish window already ticks **Keep private**. After that, publishing no longer changes access, unless you ask for it (`access: "public"`). As long as it is neither set nor published, **Visibility** therefore shows it **Open**, like the list, the API (`visibility`) and the MCP. Choosing **Private** is really saved.
 
 ## State of an application
 

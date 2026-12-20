@@ -58,9 +58,11 @@ Un store sur une table peut inclure ses relations vers une seule ligne : avec `i
 ```
 
 - **Recherche** : `ilike`, `notIlike` et la recherche ignorent les accents et les majuscules : « velo » trouve « Vélo ».
+- **Recherche dans les relations incluses** : la recherche d’une liste (tableau, barre de filtres) cherche aussi dans les colonnes de texte des relations incluses. « vélo » trouve la réservation dont `materiel.nom` vaut « Vélo cargo ». Le serveur cherche sur la table liée, sous ses droits (RLS).
 - **Barre de filtres** : les filtres se règlent en cases. La valeur écrite reste `colonne=Libellé|genre|options`, et une colonne peut être `relation.colonne`.
 - **Temps réel d’une vue** : la vue suit les tables qu’elle lit (`realtimeFrom`, rempli à l’enregistrement, 20 tables au plus). Une vue qui ne lit aucune table ne peut pas être en temps réel (`store_realtime_view`).
 - **Un champ, une entrée** : une règle ajoutée à un champ déjà relié complète son entrée. Deux champs qui lisent la même colonne sont signalés par un avertissement (`field_same_column`).
+- **Déclarer un champ** s’ouvre sur le genre **Colonne** : un défaut ou une règle sur une colonne. **Formule (calculé)** se choisit dans la liste ; une formule vide (« = » seul) n’est jamais enregistrée, et le champ garde sa liaison.
 - **Changer de source** : `store_fields_remapped` donne aussi `lookups: [{ field, key, to }]` ; `to` vaut `null` quand la clé est à relier à la main.
 - Une valeur technique sans libellé s’affiche lisible : `en_cours` devient « En cours ».
 
@@ -72,6 +74,7 @@ Les colonnes du **Tableau de tâches** sont les choix du champ Statut, avec leur
 - Le rôle **Échéance** montre la date limite sur la carte.
 - **Calendrier** : la barre du haut (‹ Aujourd’hui ›) change de période ; elle s’affiche par défaut. Sans date, il s’ouvre sur le mois courant.
 - Les comptages ont des graduations entières.
+- Les gabarits **Kanban** et **Calendrier** (version 2) n’ont plus de date écrite en dur : le calendrier s’ouvre sur le mois courant, et les cartes du kanban montrent l’échéance et la personne de chaque tâche.
 
 ## Événements, code et actions
 
@@ -93,7 +96,7 @@ L’ordre des événements, l’annulation d’une opération, les événements 
 
 Tout ce que tu fais dans le designer reste un brouillon. **Publier** liste les changements (pages nouvelles ou modifiées), accepte une note de version, et en fait une version numérotée : les visiteurs la voient à leur prochain chargement. **Garder privée** publie sans ouvrir l’application à tous. Chaque version publiée reste dans l’**Historique**.
 
-Une application est **Ouverte** par défaut : si personne n’a réglé sa visibilité, elle s’ouvre à tous dès sa première publication. Réglée sur **Privée** avant (dans **Visibilité**, par `settings.access` depuis le MCP ou l’API, ou par `access` dans `front.json`), elle reste privée, première publication comprise : la fenêtre Publier coche déjà **Garder privée**. Ensuite, publier ne change plus l’accès, sauf si tu le demandes (`access: "public"`).
+Une application est **Ouverte** par défaut : si personne n’a réglé sa visibilité, elle s’ouvre à tous dès sa première publication. Réglée sur **Privée** avant (dans **Visibilité**, par `settings.access` depuis le MCP ou l’API, ou par `access` dans `front.json`), elle reste privée, première publication comprise : la fenêtre Publier coche déjà **Garder privée**. Ensuite, publier ne change plus l’accès, sauf si tu le demandes (`access: "public"`). Tant qu’elle n’est ni réglée ni publiée, **Visibilité** la montre donc **Ouverte**, comme la liste, l’API (`visibility`) et le MCP. Choisir **Privée** est bien enregistré.
 
 ## État d’une application
 

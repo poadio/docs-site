@@ -72,7 +72,9 @@ Un **Enregistrer** qui n’a rien à écrire (aucune modification, ou une fiche 
 - **Obligatoire**, coché sur un champ relié, devient une règle du store : tout est vérifié d’un coup, et chaque erreur s’affiche sous son champ, avec son libellé.
 - En liant une table, les colonnes `NOT NULL` sans valeur par défaut rendent leurs champs Obligatoires, et les choix d’une contrainte `CHECK` remplissent les listes.
 - Un refus s’affiche une seule fois.
-- Relier un gabarit retire ses exemples (titres, séries, choix, valeurs) et donne au titre le nom de la page.
+- Une erreur qui nomme deux champs s’affiche sous chacun d’eux : une vérification `CHECK (fin > debut)` refusée montre son message sous les deux champs, comme un chevauchement.
+- Une date sans heure saisie pour une colonne date-heure (`timestamptz`) est enregistrée à minuit, heure locale du navigateur, et non plus à minuit UTC (01:00 à Paris). Une date avec son heure la garde ; une colonne `date` reste un jour.
+- Relier un gabarit retire ses exemples (titres, sous-titre, séries, choix, valeurs, noms de personnes) et donne au titre le nom de la page ; un bouton qui ajoute une ligne au store relié prend le libellé « Ajouter ». Un titre écrit en `{{ }}` reste tel quel.
 
 ## Personnaliser
 

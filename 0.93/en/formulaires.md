@@ -72,7 +72,9 @@ A **Save** with nothing to write (no change, or an empty record) stops the actio
 - **Required**, ticked on a bound field, becomes a store rule: everything is checked at once, and each error shows under its field, with its label.
 - When you bind a table, `NOT NULL` columns without a default make their fields Required, and the choices of a `CHECK` constraint fill the lists.
 - A refusal shows only once.
-- Binding a template removes its examples (titles, series, choices, values) and gives the title the page’s name.
+- An error that names two fields shows under each of them: a refused `CHECK (fin > debut)` shows its message under both fields, like an overlap.
+- A date without a time entered for a date-time column (`timestamptz`) is saved at midnight, browser local time, and no longer at midnight UTC (01:00 in Paris). A date with its time keeps it; a `date` column stays a day.
+- Binding a template removes its examples (titles, subtitle, series, choices, values, people’s names) and gives the title the page’s name; a button that adds a row to the bound store gets the label “Add”. A title written with `{{ }}` stays as it is.
 
 ## With the **Personalize** option (`personalize`), every signed-in user rearranges their record in the published application: **Personalize** button, drag or arrows, eye to hide, **Default** to go back to the designer layout. `personalizeRoles` limits the option to roles. Locked fields do not move.
 

@@ -58,6 +58,8 @@ where: {
 
 Operators: `eq`, `ne`, `gt`, `gte`, `lt`, `lte`, `in`, `notIn`, `like`, `ilike`, `is`, `not`, `between`, `contains`, `containedBy`, `overlap`, and `match` for full-text search.
 
+A `relation.column` key reads a relation to a single row (a foreign key of the table): `'materiel.nom': { ilike: '%vélo%' }` keeps the rows whose linked equipment matches, under the linked table’s permissions (RLS). It also works inside an `or`, for `find`, `count` and `aggregate`; realtime and writes refuse it. A column of the table with the same name always wins (JSON column).
+
 ## Follow relations
 
 Relations are inferred from foreign keys. If `notes.author_id` points to `profiles`, then a note has an `author`, and a profile has `notes`. In `select`, write them in parentheses, as many levels deep as needed: `select('id, author(name), comments(text, author(name))')` (a “one” relation gives an object or `null`, a “many” relation an array; `author(*)`: all its columns; `author!inner(name)`: only the notes that have one; `writer:author(name)`: returned under another name). `include`, chained or in `find`, adds a filter, order, limit or count:

@@ -45,6 +45,19 @@ Le nom du dossier vient du nom de l’application à sa première écriture et n
 git add poad/fronts && git commit -m "Boutique : page contact"
 ```
 
+## En local : le port de chaque application
+
+En local, chaque application répond sur son propre port, rangé dans `poad/local.toml` (hors git). `poad start` garde aussi une réserve de ports libres, pour les applications que tu crées dans la console.
+
+- Une application créée quand la réserve était vide reçoit son port au démarrage suivant : `poad start` agrandit la réserve d’un port par application qui attend, puis lui en donne un. Elle répond aussitôt.
+- Jamais un port déjà tenu par une autre application, ni un port occupé sur ta machine.
+- Tant qu’une application attend, `poad info` le dit à sa ligne (« no port yet ») : redémarre le projet, `poad stop` puis `poad start`.
+- Chaque étape va au puits de logs : `front_port_assigned`, `front_spare_reserved`, `front_port_pending`, `front_port_claim_failed`. Il faut le CLI 2.81.92 ou plus récent.
+
+```bash
+poad logs cli event=front_port_assigned
+```
+
 ## Quand le dossier et le brouillon ont changé tous les deux
 
 Rare, mais possible : tu modifies l’application dans la console pendant qu’un `git pull` change son dossier. La règle :

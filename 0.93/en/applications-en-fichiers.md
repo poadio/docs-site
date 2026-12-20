@@ -45,6 +45,19 @@ The folder name comes from the application name at its first write and never cha
 git add poad/fronts && git commit -m "Shop: contact page"
 ```
 
+## Locally: each application’s port
+
+Locally, each application answers on its own port, kept in `poad/local.toml` (outside git). `poad start` also keeps a reserve of free ports, for the applications you create in the console.
+
+- An application created while the reserve was empty gets its port at the next start: `poad start` grows the reserve by one port per waiting application, then gives it one. It answers right away.
+- Never a port already held by another application, nor a port in use on your machine.
+- While an application waits, `poad info` says so on its line (“no port yet”): restart the project, `poad stop` then `poad start`.
+- Each step goes to the log sink: `front_port_assigned`, `front_spare_reserved`, `front_port_pending`, `front_port_claim_failed`. This needs CLI 2.81.92 or later.
+
+```bash
+poad logs cli event=front_port_assigned
+```
+
 ## When the folder and the draft both changed
 
 Rare, but possible: you change the application in the console while a `git pull` changes its folder. The rule:
