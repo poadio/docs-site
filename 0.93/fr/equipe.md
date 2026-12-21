@@ -2,7 +2,7 @@
 
 > Travailler à plusieurs : rôles dans l’organisation, rôle par projet, invitations, retrait, transfert, équipes, branches protégées, Intégrateurs et Responsables des mises en ligne.
 
-Une organisation **Équipe** réunit plusieurs personnes. Chacune a un rôle dans l’organisation et, si elle est Membre, un rôle sur chaque projet qu’on lui confie. Elle ne voit rien d’autre : pas même le nom des autres projets.
+Une organisation **Équipe** réunit plusieurs personnes. Les droits ont **deux étages** : chacune a un rôle dans l’organisation et, si elle est Membre, un rôle sur chaque projet qu’on lui ouvre. Elle ne voit rien d’autre : pas même le nom des autres projets.
 
 > L’offre Pro est faite pour une personne. Les invitations n’existent que dans une organisation Équipe. Ton espace personnel ne se partage pas.
 
@@ -10,26 +10,26 @@ Une organisation **Équipe** réunit plusieurs personnes. Chacune a un rôle dan
 
 | Rôle | Ce qu’il permet |
 | --- | --- |
-| Propriétaire | Tout, y compris la facturation et les autres Propriétaires. Il y en a toujours au moins un. |
+| Propriétaire | Tout, y compris la facturation et les autres Propriétaires. Il y en a toujours au moins un. Celui qui reçoit les factures porte la pastille « Titulaire ». |
 | Admin | Tous les projets (Admin de chacun), les membres et les invitations. |
 | Facturation | Les factures et la consommation ; aucun projet. |
-| Membre | Seulement les projets qu’on lui donne, avec un rôle par projet. |
+| Membre | Seulement les projets qui lui sont ouverts, avec un rôle par projet. Sa pastille dit « Membre · N projets ». |
 
 ## Rôles sur un projet
 
 Le moindre privilège : donne le rôle le plus bas qui suffit. La même règle s’applique partout : console, assistant et MCP, dépôt git, CLI (`poad link`, `poad push`), API de poad.io.
 
-| Action | Lecture | Développeur | Mainteneur | Admin |
-| --- | --- | --- | --- | --- |
-| Voir le projet, la console, les données, les journaux | Oui | Oui | Oui | Oui |
-| Écrire dans un environnement de travail (code, base, fichiers) | — | Oui | Oui | Oui |
-| Secrets d’un environnement de travail | — | Oui | Oui | Oui |
-| Écrire en production, pousser sur sa branche | — | — | Oui | Oui |
-| Secrets de production | — | — | Oui | Oui |
-| Créer, mettre en pause, supprimer des environnements | — | — | Oui | Oui |
-| Mettre en production (Mettre à jour, revenir en arrière) | — | — | Oui | Oui |
-| Réglages du projet, pause, version de l’engine | — | — | Oui | Oui |
-| Supprimer ou déplacer le projet, postes liés, GitHub | — | — | — | Oui |
+| Geste | Production | Autres environnements |
+| --- | --- | --- |
+| Voir le projet, ses environnements, déploiements, journaux et membres ; ouvrir la console (en lecture seule si rien d’autre n’est permis) ; `git clone` et `git fetch` | Lecture | Lecture |
+| Travailler sur l’environnement : déployer, `git push`, charger une branche, seeds, applications, fusionner vers lui, console en écriture | Mainteneur | Développeur |
+| Secrets : clés, mot de passe de la base, jeton du stockage, export, jetons de déploiement | Mainteneur | Développeur |
+| Environnements : créer, supprimer, mettre en pause, reprendre, renommer, recloner, mettre à jour l’engine | Mainteneur | Mainteneur |
+| Mise en ligne : approuver, planifier, annuler, revenir en arrière, redéployer (par défaut, voir plus bas) | Mainteneur | Mainteneur |
+| Réglages du projet : nom, options, pause, infrastructure, version | Mainteneur | Mainteneur |
+| Supprimer ou déplacer le projet, relier une forge (GitHub…), révoquer un poste, membres du projet | Admin | Admin |
+
+Chaque case donne le rôle minimum : un rôle plus haut a le même droit. Ce que la matrice ne nomme pas est réservé à l’Admin du projet.
 
 - **Lecture** : la console s’ouvre en lecture seule (pastille « Lecture seule ») ; l’éditeur SQL lit sans rien modifier.
 - **Développeur** : travaille sur les environnements ; la production s’ouvre en lecture seule et sa branche lui est fermée au push.
@@ -42,13 +42,15 @@ Le moindre privilège : donne le rôle le plus bas qui suffit. La même règle s
 2. La personne reçoit un lien valable 7 jours, utilisable une seule fois. Tant qu’elle n’a pas accepté, tu peux Renvoyer ou Annuler.
 3. Sans compte, elle le crée depuis le lien : il est actif tout de suite, sans liste d’attente. Avec un compte, elle se connecte avec l’adresse invitée et accepte.
 
+Choisis les projets d’une personne dès l’invitation (facultatif ; sans projet, elle ne voit rien), « Projets » sur sa ligne les change ensuite ; menu ⋯ d’un projet › Membres montre qui a accès, avec quel rôle et d’où il vient, et un Admin y change un rôle. Le bandeau en haut de poad.io montre une invitation en attente ; fermé, la cloche la garde.
+
 ## Retirer quelqu’un
 
 Membres › Retirer coupe tout de suite : accès aux projets, postes liés au CLI, sessions git, jetons MCP qu’elle a créés, consoles ouvertes. Son historique reste signé de son nom. Retirer un projet d’un Membre (Accès › Aucun accès) coupe de la même façon, pour ce projet seulement.
 
 ## Propriétaires et transfert
 
-Il reste toujours au moins un Propriétaire : le dernier ne peut ni partir ni changer de rôle. Le Propriétaire de facturation reçoit les factures ; il change par Membres › Transférer : la personne choisie accepte ou refuse.
+Il reste toujours au moins un Propriétaire : le dernier ne peut ni partir ni changer de rôle. Le **Titulaire** (pastille « Titulaire ») reçoit les factures ; il change par Membres › Transférer : la personne choisie accepte ou refuse.
 
 ## Équipes
 

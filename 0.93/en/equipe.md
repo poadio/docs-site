@@ -2,7 +2,7 @@
 
 > Working together: organization roles, project roles, invitations, removal, transfer, teams, protected branches, Integrators and Release managers.
 
-A **Team** organization brings several people together. Each one has a role in the organization and, as a Member, a role on each project they are given. They see nothing else, not even the names of other projects.
+A **Team** organization brings several people together. Rights have **two levels**: each person has a role in the organization and, as a Member, a role on each project opened to them. They see nothing else, not even the names of other projects.
 
 > The Pro plan is for one person. Invitations only exist in a Team organization. Your personal space is never shared.
 
@@ -10,26 +10,26 @@ A **Team** organization brings several people together. Each one has a role in t
 
 | Role | What it allows |
 | --- | --- |
-| Owner | Everything, including billing and other Owners. There is always at least one. |
+| Owner | Everything, including billing and other Owners. There is always at least one. The one who receives the invoices wears the “Holder” badge. |
 | Admin | Every project (Admin of each), members and invitations. |
 | Billing | Invoices and usage; no project. |
-| Member | Only the projects they are given, with a role per project. |
+| Member | Only the projects opened to them, with a role per project. Their badge says “Member · N projects”. |
 
 ## Project roles
 
 Least privilege: give the lowest role that is enough. The same rule applies everywhere: console, assistant and MCP, git repository, CLI (`poad link`, `poad push`), poad.io API.
 
-| Action | Read only | Developer | Maintainer | Admin |
-| --- | --- | --- | --- | --- |
-| See the project, console, data, logs | Yes | Yes | Yes | Yes |
-| Write in a work environment (code, database, files) | — | Yes | Yes | Yes |
-| Secrets of a work environment | — | Yes | Yes | Yes |
-| Write in production, push to its branch | — | — | Yes | Yes |
-| Production secrets | — | — | Yes | Yes |
-| Create, pause, delete environments | — | — | Yes | Yes |
-| Release to production (Update, roll back) | — | — | Yes | Yes |
-| Project settings, pause, engine version | — | — | Yes | Yes |
-| Delete or move the project, linked devices, GitHub | — | — | — | Yes |
+| Action | Production | Other environments |
+| --- | --- | --- |
+| See the project, its environments, deploys, logs and members; open the console (read-only if nothing else is allowed); `git clone` and `git fetch` | Read only | Read only |
+| Work on the environment: deploy, `git push`, load a branch, seeds, applications, merge into it, console in write mode | Maintainer | Developer |
+| Secrets: keys, database password, storage token, export, deploy tokens | Maintainer | Developer |
+| Environments: create, delete, pause, resume, rename, re-clone, update the engine | Maintainer | Maintainer |
+| Release: approve, schedule, cancel, roll back, redeploy (by default, see below) | Maintainer | Maintainer |
+| Project settings: name, options, pause, infrastructure, version | Maintainer | Maintainer |
+| Delete or move the project, link a forge (GitHub…), revoke a device, project members | Admin | Admin |
+
+Each cell gives the minimum role: a higher role has the same right. What the matrix does not name is reserved to the project Admin.
 
 - **Read only**: the console opens read-only (“Read-only” badge); the SQL editor reads without changing anything.
 - **Developer**: works on environments; production opens read-only and its branch is closed to their pushes.
@@ -42,13 +42,15 @@ Least privilege: give the lowest role that is enough. The same rule applies ever
 2. The person receives a link valid for 7 days, usable once. Until they accept, you can Resend or Cancel.
 3. Without an account, they create it from the link: it is active right away, no waiting list. With an account, they sign in with the invited address and accept.
 
+Choose a person’s projects right in the invitation (optional; without a project, they see nothing), “Projects” on their row changes them later; the ⋯ menu of a project › Members shows who has access, with which role and where it comes from, and an Admin changes a role there. The banner at the top of poad.io shows a pending invitation; once closed, the bell keeps it.
+
 ## Remove someone
 
 Members › Remove cuts everything at once: project access, CLI linked devices, git sessions, MCP tokens they created, open consoles. Their history stays signed with their name. Removing a project from a Member (Access › No access) cuts the same way, for that project only.
 
 ## Owners and transfer
 
-There is always at least one Owner: the last one can neither leave nor change role. The billing Owner receives the invoices; it changes through Members › Transfer: the chosen person accepts or declines.
+There is always at least one Owner: the last one can neither leave nor change role. The **Holder** (“Holder” badge) receives the invoices; it changes through Members › Transfer: the chosen person accepts or declines.
 
 ## Teams
 

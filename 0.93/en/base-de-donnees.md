@@ -210,7 +210,7 @@ poad db reset                    # starts from scratch: migrations, then poad/se
 
 The SQL editor, the MCP server and the assistant work with the `poad_sql` role. This role owns your tables, views, functions and schemas, but it is not a superuser.
 
-- You create tables, RLS policies, functions and roles there.
+- You create tables, RLS policies and functions there.
 - You read `auth.users`.
 - You manage buckets.
 - You try a query with `set role authenticated`.
@@ -219,12 +219,14 @@ The vault is never read back: secret variables and connection keys serve functio
 
 These go in a migration (`poad/migrations/`):
 
-- an untrusted extension (PostGIS…);
+- an extension of the list (PostGIS, pgvector, pg_cron…);
 - a trigger on `auth.users`;
 - a policy on `storage.objects`;
+- a role;
+- a `pg_cron` job;
 - changing a `SECURITY DEFINER` function that already exists.
 
-The migration is applied by `poad migrate` or on deploy.
+The migration is applied by `poad migrate` or on deploy. The details, and what changes in a trigger: [Who runs your code](https://docs.poad.io/0.93/en/base-de-donnees/qui-execute-ton-code/).
 
 ## Reference tables
 

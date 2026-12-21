@@ -43,7 +43,7 @@ Une variable a une valeur par défaut, propre au projet, et peut avoir une valeu
 - `poad push` et `poad pull` avec `--with-secrets` l’emportent, du coffre au coffre (CLI 2.81.93). MCP : `variable_set` avec `secret: true` ; `variable_list` ne rend jamais une valeur secrète.
 
 > **Ce que « jamais relue » veut dire**
-> Aucune route de l’API ni aucun rôle de l’API ne lit le coffre. L’administrateur du projet, lui, a l’éditeur SQL de la console, qui travaille avec tous les droits sur la base : il peut lire le coffre. Donne l’accès à la console à qui tu confierais les clés.
+> Aucune route de l’API, aucun rôle de l’API ni aucun code du projet ne lit le coffre : ni l’éditeur SQL de la console, ni les migrations, ni les déclencheurs ([Qui exécute ton code](https://docs.poad.io/0.93/fr/base-de-donnees/qui-execute-ton-code/)). Seul poad s’en sert, pour faire marcher tes fonctions, tes flows et tes connexions.
 
 ```shell
 poad logs variable=TVDB_KEY      # variable_saved, variable_deleted : le nom, jamais la valeur
@@ -55,6 +55,29 @@ En ligne de commande, le mot de passe SMTP est demandé masqué par `poad setup`
 poad setup mail=smtp smtp.host=smtp.example.com          # mot de passe demandé, masqué
 cat smtp-pass.txt | poad setup mail=smtp smtp.host=smtp.example.com --smtp-pass-stdin
 poad ai login anthropic                                    # la clé va dans une connexion
+```
+
+## Secrets et branches
+
+Ce qu’une nouvelle branche emporte du coffre dépend de l’endroit où elle naît.
+
+|  | En local | Sur poad.io |
+| --- | --- | --- |
+| Variables secrètes et connexions | Recopiées depuis la branche de départ. | Vides : les noms restent, chaque valeur est « à renseigner pour cette branche ». |
+| Configuration IA et MCP | Recopiés : l’assistant branché continue de marcher. | Jetons MCP révoqués ; secrets des fournisseurs OAuth vides. |
+| Clés de signature de l’authentification | Neuves : une session se refait, les clés d’API ne changent pas. | Neuves. |
+| Partir autrement | `--without-secrets` (`poad branch create`, `load`, `reset`), ou `[branches] copy_secrets = false` dans `poad/config.toml`. | « Recopier les secrets », réservé au Mainteneur (`copy_secrets` dans le MCP). |
+
+**Pourquoi deux règles.** En local, c’est la même personne, sur la même machine, avec les mêmes fichiers : la branche ne montre tes secrets à personne de nouveau, et les vider casserait tes flows, l’IA et l’assistant sans rien protéger. Sur poad.io, un environnement est ouvert à plusieurs personnes aux [rôles](https://docs.poad.io/0.93/fr/equipe/) différents (un Développeur n’a pas à lire les clés de paiement de la production) : rien ne part par défaut, et seul un Mainteneur choisit de recopier les secrets.
+
+- La règle vaut pour une nouvelle branche comme pour un nouvel environnement, y compris quand il part d’une copie d’un autre environnement : le coffre copié est vidé avant le premier déploiement, sauf si un Mainteneur a choisi de recopier.
+- Tu vois ce qui s’est passé : `poad branch load` et `poad start` le disent, la carte de l’environnement l’écrit (« Secrets recopiés depuis main (12) », « Secrets à renseigner »), l’outil MCP `env_list` le rend.
+- Chaque copie ou remise à zéro du coffre a sa ligne dans `poad logs`, avec le nombre seul, jamais une valeur.
+
+```bash
+poad branch create recette                    # secrets, IA et MCP recopiés
+poad branch create essai --without-secrets    # coffre vide, valeurs à renseigner
+poad logs event=branch_secrets_copied         # ou branch_secrets_reset
 ```
 
 ## Variables publiques

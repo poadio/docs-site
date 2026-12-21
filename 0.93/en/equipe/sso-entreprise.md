@@ -120,11 +120,12 @@ In every case, the redirect URI to declare is the callback URL shown on the SSO 
 
 ### Keycloak
 
-1. In the realm: Clients › Create client, type **OpenID Connect**, **Client authentication** on (confidential client), Standard flow checked.
-2. Valid redirect URIs: paste the callback URL.
+1. In the realm: Clients › Create client, type **OpenID Connect**. **Client authentication** on (confidential client); in Authentication flow, **Standard flow** only.
+2. Valid redirect URIs: paste the callback URL shown by poad.io. Web origins: `https://poad.io`.
 3. Credentials tab: copy the Client secret.
-4. Make sure your users have **Email verified** turned on, otherwise their sign-in is refused.
-5. In poad.io: issuer `https://<host>/realms/<realm>`.
+4. In poad.io: issuer `https://<host>/realms/<realm>`, or `https://<host>/auth/realms/<realm>` on older hosts.
+5. The user who tries has **Email verified** on and an address on a verified domain of the organization; otherwise their sign-in is refused.
+6. **Test**, then **Enable**. On the first try, uncheck **Require SSO**: passwords keep working until everything is checked.
 
 ### Keycloak (SAML)
 

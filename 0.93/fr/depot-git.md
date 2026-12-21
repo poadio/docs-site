@@ -99,6 +99,23 @@ poad restore --before-migrate     # la base d’avant le dernier poad migrate
 poad logs backup                  # les sauvegardes et les restaurations
 ```
 
+### Après une restauration
+
+Restaurer la base défait les migrations appliquées depuis la sauvegarde, mais leurs fichiers restent dans le code. poad ne les rejoue plus : `poad migrate` et le déploiement les refusent (`migration_restored_pending`) tant qu’elles y sont. Juste après la restauration, la console, `poad restore` et l’outil MCP `git_restore_undo` te proposent de les retirer dans un commit à part. « Défaire la fusion » annule le commit qui les a apportées : tout ce qu’il a apporté part, pas seulement les migrations. « Supprimer les fichiers » ne retire que les migrations. Pour les rejouer quand même : `poad migrate --replay-restored` en local, `poad deploy --replay-restored` sur poad.io. Chaque étape est dans `poad logs`.
+
+- Les types de `poad/types`, régénérés sur la base restaurée, sont commités à part (« Types régénérés après restauration… ») ; `--no-types-commit` les laisse non commités.
+- En local, `poad upgrade` sauvegarde la base avant chaque montée d’engine, dès qu’il y a quelque chose à perdre (comptes, variables, connexions, fichiers, tables, lignes…). `poad restore --before-upgrade` la remet. Trois sauvegardes de chaque sorte sont gardées.
+
+```bash
+poad restore --before-migrate                   # propose de retirer les migrations défaites
+poad restore --before-migrate --undo remove     # Supprimer les fichiers, dans un commit à part
+poad restore --before-migrate --undo revert     # Défaire la fusion : annule le commit qui les a apportées
+poad restore --before-migrate --no-types-commit # sans commiter les types régénérés
+poad migrate --replay-restored                  # les rejouer quand même, en local
+poad deploy --replay-restored                   # les rejouer quand même, sur poad.io
+poad restore --before-upgrade                   # la base d’avant la dernière montée d’engine
+```
+
 ## Mise à jour des environnements
 
 `main` est le tronc : les branches y sont fusionnées. Chaque environnement suit une branche (la production suit toujours `main` et ne change jamais de branche) et a un réglage **Mise à jour**, dans **Livraison › Environnements** :
@@ -128,8 +145,12 @@ Quand deux branches changent la même colonne (défaut, type, obligatoire, suppr
 
 ```bash
 poad merge --keep <id>=mine     # ta version ; theirs = la cible, both = les deux ; un --keep par conflit
+poad merge feature/albums --local               # fusion dans le dépôt de ton dossier, sur ton poste
+poad merge feature/albums --local --outside     # les fichiers changés hors de la console partent d’abord dans « Avant la fusion »
 ```
 
+- Deux `--keep` contraires pour le même conflit sont refusés avant tout appel (`merge_choice_conflict`) : rien ne change, garde-en un.
+- `poad merge --local` fusionne dans le dépôt de ton dossier, avec l’engine local, comme **Git › Fusionner** dans la console locale ; c’est le défaut quand le dossier n’est relié à aucun projet de poad.io. Tes fichiers ne sont pas touchés et rien n’est poussé. Avec `--outside`, les fichiers modifiés hors de la console partent d’abord dans un commit « Avant la fusion ».
 - Une fusion vers une branche protégée exige le rôle [Intégrateur](https://docs.poad.io/0.93/fr/equipe/), y compris depuis l’API ou le MCP.
 - Le MCP agit avec les droits de la personne qui a créé son jeton.
 - Les seaux et `poad/types` sont commités avec le geste qui les change, et un `git checkout` n’est plus bloqué par un fichier réécrit par l’engine.

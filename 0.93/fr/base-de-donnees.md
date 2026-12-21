@@ -210,7 +210,7 @@ poad db reset                    # repart de zéro : migrations, puis poad/seed.
 
 L’éditeur SQL, le serveur MCP et l’assistant travaillent avec le rôle `poad_sql`. Ce rôle est propriétaire de tes tables, vues, fonctions et schémas, mais il n’est pas superutilisateur.
 
-- Tu y crées tables, politiques RLS, fonctions et rôles.
+- Tu y crées tables, politiques RLS et fonctions.
 - Tu lis `auth.users`.
 - Tu gères les seaux.
 - Tu essaies une requête en `set role authenticated`.
@@ -219,12 +219,14 @@ Le coffre ne se relit jamais : les variables secrètes et les clés des connexio
 
 Ces gestes-là s’écrivent dans une migration (`poad/migrations/`) :
 
-- une extension non trusted (PostGIS…) ;
+- une extension de la liste (PostGIS, pgvector, pg_cron…) ;
 - un trigger sur `auth.users` ;
 - une politique sur `storage.objects` ;
+- un rôle ;
+- une tâche `pg_cron` ;
 - la modification d’une fonction `SECURITY DEFINER` déjà existante.
 
-La migration est appliquée par `poad migrate` ou au déploiement.
+La migration est appliquée par `poad migrate` ou au déploiement. Le détail, et ce qui change dans un déclencheur : [Qui exécute ton code](https://docs.poad.io/0.93/fr/base-de-donnees/qui-execute-ton-code/).
 
 ## Tables de référence
 

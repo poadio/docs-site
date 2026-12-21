@@ -43,7 +43,7 @@ A variable has a default value, specific to the project, and can have a value sp
 - `poad push` and `poad pull` with `--with-secrets` take it along, vault to vault (CLI 2.81.93). MCP: `variable_set` with `secret: true`; `variable_list` never returns a secret value.
 
 > **What “never read back” means**
-> No API route and no API role reads the vault. The project administrator, however, has the console’s SQL editor, which works with full rights on the database: it can read the vault. Give console access to people you would trust with the keys.
+> No API route, no API role and no project code reads the vault: not the console’s SQL editor, not migrations, not triggers ([Who runs your code](https://docs.poad.io/0.93/en/base-de-donnees/qui-execute-ton-code/)). Only poad uses it, to run your functions, flows and connections.
 
 ```shell
 poad logs variable=TVDB_KEY      # variable_saved, variable_deleted: the name, never the value
@@ -55,6 +55,29 @@ On the command line, the SMTP password is asked hidden by `poad setup`, or read 
 poad setup mail=smtp smtp.host=smtp.example.com          # password asked, hidden
 cat smtp-pass.txt | poad setup mail=smtp smtp.host=smtp.example.com --smtp-pass-stdin
 poad ai login anthropic                                    # the key goes into a connection
+```
+
+## Secrets and branches
+
+What a new branch takes from the vault depends on where it is born.
+
+|  | Locally | On poad.io |
+| --- | --- | --- |
+| Secret variables and connections | Copied from the starting branch. | Empty: the names stay, each value is “to fill in for this branch”. |
+| AI settings and MCP | Copied: the connected assistant keeps working. | MCP tokens revoked; OAuth provider secrets empty. |
+| Authentication signing keys | New: sign in again, API keys do not change. | New. |
+| Start otherwise | `--without-secrets` (`poad branch create`, `load`, `reset`), or `[branches] copy_secrets = false` in `poad/config.toml`. | “Copy the secrets”, for Maintainers only (`copy_secrets` in the MCP). |
+
+**Why two rules.** Locally, it is the same person, on the same machine, with the same files: the branch shows your secrets to no one new, and emptying them would break your flows, AI and assistant while protecting nothing. On poad.io, an environment is open to several people with different [roles](https://docs.poad.io/0.93/en/equipe/) (a Developer has no business reading the production payment keys): nothing is copied by default, and only a Maintainer chooses to copy the secrets.
+
+- The rule holds for a new branch as for a new environment, including one started from a copy of another environment: the copied vault is emptied before the first deploy, unless a Maintainer chose to copy.
+- You see what happened: `poad branch load` and `poad start` say it, the environment card writes it (“Secrets copied from main (12)”, “Secrets to fill in”), the MCP tool `env_list` returns it.
+- Each copy or reset of the vault has its line in `poad logs`, with the count only, never a value.
+
+```bash
+poad branch create recette                    # secrets, AI and MCP copied
+poad branch create essai --without-secrets    # empty vault, values to fill in
+poad logs event=branch_secrets_copied         # or branch_secrets_reset
 ```
 
 ## Public variables

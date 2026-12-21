@@ -120,11 +120,12 @@ Dans chaque cas, l’adresse de redirection à déclarer est l’adresse de reto
 
 ### Keycloak
 
-1. Dans le realm : Clients › Create client, type **OpenID Connect**, **Client authentication** activé (client confidentiel), Standard flow coché.
-2. Valid redirect URIs : colle l’adresse de retour.
+1. Dans le realm : Clients › Create client, type **OpenID Connect**. **Client authentication** activé (client confidentiel) ; dans Authentication flow, **Standard flow** seul.
+2. Valid redirect URIs : colle l’adresse de retour affichée par poad.io. Web origins : `https://poad.io`.
 3. Onglet Credentials : copie le Client secret.
-4. Vérifie que tes utilisateurs ont **Email verified** activé, sinon leur connexion est refusée.
-5. Dans poad.io : émetteur `https://<hôte>/realms/<realm>`.
+4. Dans poad.io : émetteur `https://<hôte>/realms/<realm>`, ou `https://<hôte>/auth/realms/<realm>` sur les anciens hébergeurs.
+5. L’utilisateur qui essaie a **Email verified** activé et une adresse sur un domaine vérifié de l’organisation ; sinon sa connexion est refusée.
+6. **Tester**, puis **Activer**. Au premier essai, décoche **Exiger le SSO** : les mots de passe restent possibles tant que tout n’est pas vérifié.
 
 ### Keycloak (SAML)
 

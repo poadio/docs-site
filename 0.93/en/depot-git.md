@@ -99,6 +99,23 @@ poad restore --before-migrate     # the database from before the last poad migra
 poad logs backup                  # backups and restores
 ```
 
+### After a restore
+
+Restoring the database undoes the migrations applied since the backup, but their files stay in the code. poad no longer replays them: `poad migrate` and the deploy refuse them (`migration_restored_pending`) as long as they are there. Right after the restore, the console, `poad restore` and the MCP tool `git_restore_undo` offer to remove them in a separate commit. “Undo the merge” reverts the commit that brought them: everything it brought goes, not just the migrations. “Delete the files” removes only the migrations. To replay them anyway: `poad migrate --replay-restored` locally, `poad deploy --replay-restored` on poad.io. Every step is in `poad logs`.
+
+- The types in `poad/types`, regenerated from the restored database, are committed apart (“Types régénérés après restauration…”); `--no-types-commit` leaves them uncommitted.
+- Locally, `poad upgrade` backs up the database before each engine upgrade, as soon as there is anything to lose (accounts, variables, connections, files, tables, rows…). `poad restore --before-upgrade` puts it back. Three backups of each kind are kept.
+
+```bash
+poad restore --before-migrate                   # offers to remove the undone migrations
+poad restore --before-migrate --undo remove     # Delete the files, in a separate commit
+poad restore --before-migrate --undo revert     # Undo the merge: reverts the commit that brought them
+poad restore --before-migrate --no-types-commit # without committing the regenerated types
+poad migrate --replay-restored                  # replay them anyway, locally
+poad deploy --replay-restored                   # replay them anyway, on poad.io
+poad restore --before-upgrade                   # the database from before the last engine upgrade
+```
+
 ## Environment updates
 
 `main` is the trunk: branches are merged into it. Each environment follows a branch (production always follows `main` and never changes branch) and has an **Updates** setting, in **Delivery › Environments**:
@@ -128,8 +145,12 @@ When two branches change the same column (default, type, required, drop, rename,
 
 ```bash
 poad merge --keep <id>=mine     # your version; theirs = the target, both = both; one --keep per conflict
+poad merge feature/albums --local               # merge in your folder’s repository, on your machine
+poad merge feature/albums --local --outside     # files changed outside the console first go to “Avant la fusion”
 ```
 
+- Two opposite `--keep` for the same conflict are refused before any call (`merge_choice_conflict`): nothing changes, keep one.
+- `poad merge --local` merges in your folder’s repository, with the local engine, like **Git › Merge** in the local console; it is the default when the folder is not linked to a poad.io project. Your files are not touched and nothing is pushed. With `--outside`, files changed outside the console first go to an “Avant la fusion” commit.
 - A merge into a protected branch requires the [Integrator](https://docs.poad.io/0.93/en/equipe/) role, including from the API or the MCP.
 - The MCP acts with the rights of the person who created its token.
 - Buckets and `poad/types` are committed with the change that alters them, and a `git checkout` is no longer blocked by a file rewritten by the engine.
