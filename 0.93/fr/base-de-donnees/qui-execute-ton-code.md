@@ -24,6 +24,7 @@ Une lecture du coffre est refusée (`secret_read_refused`, 403), même détourn�
 - Les rôles du projet : ils se déclarent dans une migration, plus dans l’éditeur SQL.
 - Les tâches `pg_cron`.
 - `CREATE INDEX CONCURRENTLY`, `VACUUM`, `ALTER TYPE … ADD VALUE` : un seul par fichier, appliqué à part.
+- Ce qu’une migration crée dans `public` reçoit les droits par défaut du projet (anon, authenticated, service_role), comme une table créée dans l’éditeur SQL ; un `GRANT` ou un `REVOKE` écrit dans la migration les remplace. Une migration peut aussi mettre une table au temps réel.
 
 ```sql
 create extension if not exists postgis;   -- va dans le schéma extensions

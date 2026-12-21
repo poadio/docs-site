@@ -65,7 +65,7 @@ export default api({
 
 ## La clé du service
 
-Si le service a un connecteur au catalogue (OVH, Todoist…), crée une connexion dans **Automatisation › Services externes**, puis choisis la sécurité **Connexion** : l’API prend l’authentification de cette connexion, si elle donne sa clé à l’hôte de l’adresse de base. Sinon, range chaque clé dans une variable **Secret** de **Réglages › Variables** (voir [Variables et connexions](https://docs.poad.io/0.93/fr/variables-et-credentials/)), et la sécurité de l’API nomme cette variable.
+Si le service a un connecteur au catalogue (OVH, Todoist…), crée une connexion dans **Projet › Services externes**, puis choisis la sécurité **Connexion** : l’API prend l’authentification de cette connexion, si elle donne sa clé à l’hôte de l’adresse de base. Sinon, range chaque clé dans une variable **Secret** de **Projet › Variables** (voir [Variables et connexions](https://docs.poad.io/0.93/fr/variables-et-credentials/)), et la sécurité de l’API nomme cette variable.
 
 - `{{ vars.NOM }}` s’écrit dans l’adresse de base, les valeurs par défaut des arguments, les en-têtes et le corps du login. Le serveur le remplace à l’appel ; la valeur ne va jamais au navigateur ni dans un journal. Une valeur donnée par l’appelant n’est jamais lue comme une référence.
 - L’écran a un éditeur d’en-têtes : une ligne par en-tête, son nom et sa valeur. La valeur peut être `{{ vars.X }}` ; un secret écrit en clair y est refusé.

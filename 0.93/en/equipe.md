@@ -74,6 +74,7 @@ git push poad HEAD:feature/albums   # accepted, then console › Git › Merge �
 - Console › Git › Repository › **Protected branches**: add an exact name (`main`) or a prefix (`release/*`), remove one, go back to the default. Project Admin only.
 - The console of a protected production refuses gestures that would change a declaration (tables, roles, functions, apps…): make them on an environment, then propose. Data, files and users can still be edited.
 - A merge done by poad.io (an Integrator's Send button, `poad merge`, MCP) goes through: it deploys like a push. From the API or the MCP too, completing a merge into a protected branch requires the Integrator role; the MCP acts with the rights of the person who created its token.
+- On a protected production, the SQL editor only reads and says so: switch to a branch, then merge. An Admin can remove the protection (Git › Repository › **Protect production**) after a confirmation; a red notice then reminds everyone on Home and in the SQL editor.
 
 ## Integrators and Release managers
 

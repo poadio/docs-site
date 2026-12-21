@@ -25,7 +25,7 @@ Une variable a une valeur par défaut, propre au projet, et peut avoir une valeu
 
 ## Variables secrètes
 
-**Un seul endroit pour les secrets.** Un service qui a un connecteur (SMTP, stockage S3, fournisseurs d’IA, OVH, Todoist…) passe par une connexion (**Automatisation › Services externes**). Tout autre secret est une variable de type **Secret** de **Réglages › Variables** (**Texte** ou **Secret** à la création), référencée `{{ vars.NOM }}`. Jamais de secret dans une variable `PUBLIC_`, lisible par tout visiteur. Le bandeau de **Réglages › Variables** le rappelle : « Service au catalogue : une Connexion (Automatisation › Services externes). Sinon : une variable Secrète ici. »
+**Un seul endroit pour les secrets.** Un service qui a un connecteur (SMTP, stockage S3, fournisseurs d’IA, OVH, Todoist…) passe par une connexion (**Projet › Services externes**). Tout autre secret est une variable de type **Secret** de **Projet › Variables** (**Texte** ou **Secret** à la création), référencée `{{ vars.NOM }}`. Jamais de secret dans une variable `PUBLIC_`, lisible par tout visiteur. Le bandeau de **Projet › Variables** le rappelle : « Service au catalogue : une Connexion (Projet › Services externes). Sinon : une variable Secrète ici. »
 
 - Le secret des hooks et la clé du CAPTCHA (**Utilisateurs › Sécurité**).
 - Les secrets des fournisseurs de connexion (**Utilisateurs › Fournisseurs**).
@@ -174,5 +174,5 @@ Le fournisseur et les modèles d’IA par défaut choisis dans l’écran IA son
 
 ## Dans la console
 
-- Réglages › Variables
-- Automatisation › Services externes
+- Projet › Variables
+- Projet › Services externes

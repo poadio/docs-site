@@ -309,5 +309,5 @@ poad logs meta grep=assistant since=1h      # assistant ouvert (flows, docked)�
 ## Dans la console
 
 - Automatisation › Flows
-- Automatisation › Services externes
+- Projet › Services externes
 - Livraison › Journaux

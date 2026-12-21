@@ -24,6 +24,7 @@ Reading the vault is refused (`secret_read_refused`, 403), even in disguise (`ex
 - The project’s roles: they are declared in a migration, no longer in the SQL editor.
 - `pg_cron` jobs.
 - `CREATE INDEX CONCURRENTLY`, `VACUUM`, `ALTER TYPE … ADD VALUE`: one per file, applied apart.
+- What a migration creates in `public` gets the project’s default privileges (anon, authenticated, service_role), like a table created in the SQL editor; a `GRANT` or `REVOKE` written in the migration replaces them. A migration can also add a table to realtime.
 
 ```sql
 create extension if not exists postgis;   -- goes to the extensions schema

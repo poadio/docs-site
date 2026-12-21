@@ -256,7 +256,7 @@ board_write { "table": "board_items", "board": "atelier",
 
 ## In the console
 
-The **Automation › Channels** screen shows what is live on the project: active channels (public or private, connections, people present, messages per second), the people present on a channel, and a tester to **listen** to a channel and **send** a message to it. Handy to check a policy before writing the front end. Realtime is broadcast and presence: clients send each other messages and see who is here, with no server. For a game server that holds the state, applies the rules and decides, see [Rooms](https://docs.poad.io/0.93/en/salons/).
+The **Realtime › Channels** screen shows what is live on the project: active channels (public or private, connections, people present, messages per second), the people present on a channel, and a tester to **listen** to a channel and **send** a message to it. Handy to check a policy before writing the front end. Realtime is broadcast and presence: clients send each other messages and see who is here, with no server. For a game server that holds the state, applies the rules and decides, see [Rooms](https://docs.poad.io/0.93/en/salons/).
 
 | MCP tool | What it does |
 | --- | --- |

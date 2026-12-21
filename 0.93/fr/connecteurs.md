@@ -137,5 +137,5 @@ Le catalogue est fourni avec l’engine. Après une mise à jour (`poad upgrade`
 ## Dans la console
 
 - Automatisation › Flows
-- Automatisation › Services externes
+- Projet › Services externes
 - Livraison › Journaux

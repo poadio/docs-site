@@ -256,7 +256,7 @@ board_write { "table": "board_items", "board": "atelier",
 
 ## Dans la console
 
-L’écran **Automatisation › Canaux** montre ce qui vit sur le projet : les canaux actifs (public ou privé, connexions, présents, messages par seconde), les présents d’un canal, et un testeur pour **écouter** un canal et y **envoyer** un message. Pratique pour vérifier une politique avant d’écrire le front. Temps réel, c’est la diffusion et la présence : les clients s’envoient des messages et voient qui est là, sans serveur. Pour un serveur de partie qui tient l’état, applique les règles et décide, vois [Salons](https://docs.poad.io/0.93/fr/salons/).
+L’écran **Temps réel › Canaux** montre ce qui vit sur le projet : les canaux actifs (public ou privé, connexions, présents, messages par seconde), les présents d’un canal, et un testeur pour **écouter** un canal et y **envoyer** un message. Pratique pour vérifier une politique avant d’écrire le front. Temps réel, c’est la diffusion et la présence : les clients s’envoient des messages et voient qui est là, sans serveur. Pour un serveur de partie qui tient l’état, applique les règles et décide, vois [Salons](https://docs.poad.io/0.93/fr/salons/).
 
 | Outil MCP | Ce qu’il fait |
 | --- | --- |

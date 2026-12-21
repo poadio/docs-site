@@ -132,5 +132,5 @@ L’étape tourne seule, dans un conteneur neuf. Ce que le conteneur écrit sur 
 ## Dans la console
 
 - Automatisation › Flows
-- Automatisation › Services externes
+- Projet › Services externes
 - Livraison › Journaux

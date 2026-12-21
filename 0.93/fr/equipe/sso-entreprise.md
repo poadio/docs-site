@@ -146,3 +146,4 @@ Dans chaque cas, l’adresse de redirection à déclarer est l’adresse de reto
 | SAML : assertion pas encore valable / expirée | Horloges décalées : augmente la tolérance d’horloge. |
 | SAML : audience ou destinataire inattendus | L’Entity ID ou l’ACS déclarés chez l’IdP ne sont pas ceux affichés par poad.io. |
 | SAML : assertion chiffrée | Désactive le chiffrement des assertions chez l’IdP (la signature suffit sur HTTPS). |
+| Un autre compte que celui saisi | Tu étais déjà connecté chez ton fournisseur avec un autre compte : il l’a renvoyé sans rien demander (refus sso_account_mismatch). poad.io envoie pourtant l’adresse saisie (login_hint). Déconnecte-toi de ton fournisseur ou utilise une fenêtre privée. |

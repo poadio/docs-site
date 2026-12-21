@@ -132,5 +132,5 @@ The step runs on its own, in a fresh container. What the container writes to its
 ## In the console
 
 - Automation › Flows
-- Automation › External services
+- Project › External services
 - Delivery › Logs

@@ -74,6 +74,7 @@ git push poad HEAD:feature/albums   # passe, puis console › Git › Fusionner 
 - Console › Git › Dépôt › **Branches protégées** : ajouter un nom exact (`main`) ou un préfixe (`release/*`), retirer, revenir au défaut. Admin du projet seulement.
 - La console de la production protégée refuse les gestes qui changeraient une déclaration (tables, rôles, fonctions, applications…) : fais-les sur un environnement, puis propose. Les données, fichiers et utilisateurs restent modifiables.
 - La fusion faite par poad.io (bouton Envoyer d’un Intégrateur, `poad merge`, MCP) passe : elle déploie comme un push. Depuis l’API ou le MCP aussi, valider une fusion vers une branche protégée exige le rôle Intégrateur ; le MCP agit avec les droits de la personne qui a créé son jeton.
+- En production protégée, l’éditeur SQL ne fait que lire et le dit : passe sur une branche, puis fusionne. Un Admin peut retirer la protection (Git › Dépôt › **Protéger la production**), après confirmation ; un encart rouge le rappelle alors sur l’Accueil et dans l’éditeur SQL.
 
 ## Intégrateurs et Responsables des mises en ligne
 

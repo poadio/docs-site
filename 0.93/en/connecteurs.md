@@ -137,5 +137,5 @@ The catalog ships with the engine. After an upgrade (`poad upgrade`), the connec
 ## In the console
 
 - Automation › Flows
-- Automation › External services
+- Project › External services
 - Delivery › Logs

@@ -146,3 +146,4 @@ In every case, the redirect URI to declare is the callback URL shown on the SSO 
 | SAML: assertion not yet valid / expired | Clocks drift: raise the clock tolerance. |
 | SAML: unexpected audience or recipient | The Entity ID or ACS declared at the IdP are not the ones poad.io shows. |
 | SAML: encrypted assertion | Turn off assertion encryption at the IdP (the signature is enough over HTTPS). |
+| Another account than the one entered | You were already signed in at your provider with another account, which it returned without asking (refusal sso_account_mismatch). poad.io does send the address you entered (login_hint). Sign out of your provider or use a private window. |

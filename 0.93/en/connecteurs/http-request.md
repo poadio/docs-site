@@ -92,5 +92,5 @@ The step runs alone, in a fresh container. What the container writes to its outp
 ## In the console
 
 - Automation › Flows
-- Automation › External services
+- Project › External services
 - Delivery › Logs

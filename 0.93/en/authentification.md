@@ -86,7 +86,7 @@ A new project is born closed: anonymous sign-in off, the address must be confirm
 | Console warning | anonymous sign-in on | anonymous sign-in on, automatic confirmation |
 
 > **Hosted project: authentication emails go out**
-> Without your own SMTP server, sign-up confirmation, invitation, password recovery, magic link and address change go out through poad.io to any address, under a daily quota (see below). For your own domain or more volume, connect your SMTP server (Automation › External services, usage `auth.smtp`): it keeps priority.
+> Without your own SMTP server, sign-up confirmation, invitation, password recovery, magic link and address change go out through poad.io to any address, under a daily quota (see below). For your own domain or more volume, connect your SMTP server (Project › External services, usage `auth.smtp`): it keeps priority.
 
 An existing project keeps its settings: nothing is closed automatically. If it leaves anonymous sign-in on, or (hosted) sign-up without confirmation, Home and the Users › Security screen warn about it and offer to close it in one click. The same verdict is given to the MCP (`auth_security_check`) and by `poad info`.
 
@@ -123,7 +123,7 @@ Each send leaves a line in the logs (`poad logs auth event=auth_mail_sent`), wit
 
 ## Authentication secrets
 
-The hooks secret, the CAPTCHA key (**Users › Security**) and the secrets of sign-in providers (**Users › Providers**) are secret variables of **Settings › Variables**, referenced as `{{ vars.NAME }}`. A value written in clear is refused: **Store** creates the variable and puts the reference in its place. On a version upgrade, poad moves the former secrets on its own into `AUTH_HOOK_SECRET`, `AUTH_CAPTCHA_SECRET` and `AUTH_<PROVIDER>_<KEY>`.
+The hooks secret, the CAPTCHA key (**Users › Security**) and the secrets of sign-in providers (**Users › Providers**) are secret variables of **Project › Variables**, referenced as `{{ vars.NAME }}`. A value written in clear is refused: **Store** creates the variable and puts the reference in its place. On a version upgrade, poad moves the former secrets on its own into `AUTH_HOOK_SECRET`, `AUTH_CAPTCHA_SECRET` and `AUTH_<PROVIDER>_<KEY>`.
 
 The SMTP password goes through a connection. On the command line, `poad setup` asks for it hidden, or reads it from standard input with `--smtp-pass-stdin`; never as an argument. See [Variables and connections](https://docs.poad.io/0.93/en/variables-et-credentials/).
 

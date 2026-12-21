@@ -11,7 +11,7 @@
 
 ## Créer un jeton
 
-Dans **API › MCP**, « Nouveau jeton ». Un jeton par assistant ou par personne : il se révoque seul, sans toucher aux autres. Il n’est affiché qu’une fois ; le projet n’en garde que l’empreinte.
+Dans **Projet › MCP**, « Nouveau jeton ». Un jeton par assistant ou par personne : il se révoque seul, sans toucher aux autres. Il n’est affiché qu’une fois ; le projet n’en garde que l’empreinte.
 
 | Rôle | Ce que le jeton voit |
 | --- | --- |
@@ -110,6 +110,6 @@ Depuis l’engine 0.90.5, l’assistant peut écrire un court script qui enchaî
 
 ## Dans la console
 
-- API › MCP
+- Projet › MCP
 - Base de données › Politiques RLS
 - Livraison › Journaux

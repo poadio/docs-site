@@ -86,7 +86,7 @@ Un projet neuf naît fermé : connexion anonyme coupée, adresse à confirmer av
 | Avertissement de la console | connexion anonyme ouverte | connexion anonyme ouverte, confirmation d’office |
 
 > **Projet hébergé : les e-mails de l’authentification partent**
-> Sans serveur SMTP à toi, confirmation d’inscription, invitation, mot de passe oublié, lien magique et changement d’adresse partent par poad.io vers toute adresse, sous un quota par jour (voir ci-dessous). Pour ton propre domaine ou plus de volume, branche ton serveur SMTP (Automatisation › Services externes, usage `auth.smtp`) : il garde la priorité.
+> Sans serveur SMTP à toi, confirmation d’inscription, invitation, mot de passe oublié, lien magique et changement d’adresse partent par poad.io vers toute adresse, sous un quota par jour (voir ci-dessous). Pour ton propre domaine ou plus de volume, branche ton serveur SMTP (Projet › Services externes, usage `auth.smtp`) : il garde la priorité.
 
 Un projet existant garde ses réglages : rien n’est fermé d’office. S’il laisse la connexion anonyme ouverte, ou (hébergé) l’inscription sans confirmation, l’Accueil et l’écran Utilisateurs › Sécurité l’avertissent et proposent de fermer d’un clic. Le même verdict est rendu au MCP (`auth_security_check`) et par `poad info`.
 
@@ -123,7 +123,7 @@ Chaque envoi laisse une ligne dans les journaux (`poad logs auth event=auth_mail
 
 ## Les secrets de l’authentification
 
-Le secret des hooks, la clé du CAPTCHA (**Utilisateurs › Sécurité**) et les secrets des fournisseurs de connexion (**Utilisateurs › Fournisseurs**) sont des variables secrètes de **Réglages › Variables**, référencées `{{ vars.NOM }}`. Une valeur écrite en clair est refusée : **Ranger** crée la variable et met la référence à sa place. Lors d’une montée de version, poad range de lui-même les anciens secrets dans `AUTH_HOOK_SECRET`, `AUTH_CAPTCHA_SECRET` et `AUTH_<FOURNISSEUR>_<CLÉ>`.
+Le secret des hooks, la clé du CAPTCHA (**Utilisateurs › Sécurité**) et les secrets des fournisseurs de connexion (**Utilisateurs › Fournisseurs**) sont des variables secrètes de **Projet › Variables**, référencées `{{ vars.NOM }}`. Une valeur écrite en clair est refusée : **Ranger** crée la variable et met la référence à sa place. Lors d’une montée de version, poad range de lui-même les anciens secrets dans `AUTH_HOOK_SECRET`, `AUTH_CAPTCHA_SECRET` et `AUTH_<FOURNISSEUR>_<CLÉ>`.
 
 Le mot de passe SMTP passe par une connexion. En ligne de commande, `poad setup` le demande masqué, ou le lit sur l’entrée standard avec `--smtp-pass-stdin` ; jamais en argument. Voir [Variables et connexions](https://docs.poad.io/0.93/fr/variables-et-credentials/).
 

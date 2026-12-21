@@ -25,7 +25,7 @@ A variable has a default value, specific to the project, and can have a value sp
 
 ## Secret variables
 
-**One place for secrets.** A service that has a connector (SMTP, S3 storage, AI providers, OVH, Todoist…) goes through a connection (**Automation › External services**). Any other secret is a variable of type **Secret** in **Settings › Variables** (**Text** or **Secret** when creating it), referenced as `{{ vars.NAME }}`. Never a secret in a `PUBLIC_` variable, readable by any visitor. The banner of **Settings › Variables** says so: “A service in the catalog: a Connection (Automation › External services). Otherwise: a Secret variable here.”
+**One place for secrets.** A service that has a connector (SMTP, S3 storage, AI providers, OVH, Todoist…) goes through a connection (**Project › External services**). Any other secret is a variable of type **Secret** in **Project › Variables** (**Text** or **Secret** when creating it), referenced as `{{ vars.NAME }}`. Never a secret in a `PUBLIC_` variable, readable by any visitor. The banner of **Project › Variables** says so: “A service in the catalog: a Connection (Project › External services). Otherwise: a Secret variable here.”
 
 - The hooks secret and the CAPTCHA key (**Users › Security**).
 - The secrets of sign-in providers (**Users › Providers**).
@@ -174,5 +174,5 @@ The default AI provider and models chosen in the AI screen are kept the same way
 
 ## In the console
 
-- Settings › Variables
-- Automation › External services
+- Project › Variables
+- Project › External services

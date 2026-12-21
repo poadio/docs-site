@@ -65,7 +65,7 @@ export default api({
 
 ## The service key
 
-If the service has a connector in the catalog (OVH, Todoist…), create a connection in **Automation › External services**, then pick the **Connection** security: the API takes that connection’s authentication, if it gives its key to the host of the base address. Otherwise, put each key in a **Secret** variable of **Settings › Variables** (see [Variables and connections](https://docs.poad.io/0.93/en/variables-et-credentials/)), and the API security names that variable.
+If the service has a connector in the catalog (OVH, Todoist…), create a connection in **Project › External services**, then pick the **Connection** security: the API takes that connection’s authentication, if it gives its key to the host of the base address. Otherwise, put each key in a **Secret** variable of **Project › Variables** (see [Variables and connections](https://docs.poad.io/0.93/en/variables-et-credentials/)), and the API security names that variable.
 
 - `{{ vars.NAME }}` can be written in the base address, the default values of arguments, the headers and the login body. The server replaces it at call time; the value never goes to the browser or into a log. A value given by the caller is never read as a reference.
 - The screen has a headers editor: one row per header, its name and its value. The value can be `{{ vars.X }}`; a secret written in clear there is refused.
