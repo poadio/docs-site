@@ -39,7 +39,7 @@ Une sorte de Time Machine : **Revenir à…**, au-dessus du fil, remet le projet
 
 ## Les migrations ne se défont pas
 
-Une migration a déjà touché la base : on ne la retire pas. **Écrire la migration inverse** ouvre l’éditeur SQL avec l’inverse prérempli quand il est sûr (table créée → supprimée, colonne ajoutée → retirée, index, vue, politique, déclencheur, RLS). Une insertion ou une suppression de données ne se défait pas d’elle-même : l’écran l’explique au lieu d’inventer.
+Une migration a déjà touché la base : on ne la retire pas. **Écrire la migration inverse** ouvre l’éditeur SQL avec l’inverse prérempli quand il est sûr (table créée → supprimée, colonne ajoutée → retirée, index, vue, politique, déclencheur, RLS). Une insertion ou une suppression de données ne se défait pas d’elle-même : l’écran l’explique au lieu d’inventer. Seule exception : **Restaurer** un déploiement de la production remet toute la base d’avant lui, données comprises (voir [Dépôt git](https://docs.poad.io/0.93/fr/depot-git/)).
 
 ## Cette branche
 

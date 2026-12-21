@@ -206,6 +206,26 @@ poad migrate                     # applique ce qui manque
 poad db reset                    # repart de zéro : migrations, puis poad/seed.sql
 ```
 
+## L’éditeur SQL et le rôle poad_sql
+
+L’éditeur SQL, le serveur MCP et l’assistant travaillent avec le rôle `poad_sql`. Ce rôle est propriétaire de tes tables, vues, fonctions et schémas, mais il n’est pas superutilisateur.
+
+- Tu y crées tables, politiques RLS, fonctions et rôles.
+- Tu lis `auth.users`.
+- Tu gères les seaux.
+- Tu essaies une requête en `set role authenticated`.
+
+Le coffre ne se relit jamais : les variables secrètes et les clés des connexions servent aux fonctions, aux flows et aux API externes, et une lecture est refusée (`secret_read_refused`).
+
+Ces gestes-là s’écrivent dans une migration (`poad/migrations/`) :
+
+- une extension non trusted (PostGIS…) ;
+- un trigger sur `auth.users` ;
+- une politique sur `storage.objects` ;
+- la modification d’une fonction `SECURITY DEFINER` déjà existante.
+
+La migration est appliquée par `poad migrate` ou au déploiement.
+
 ## Tables de référence
 
 Régions, départements, pays, statuts : certaines tables ont un contenu qui fait partie de l’application, au même titre que leur structure. Dans l’écran Tables, l’interrupteur « Référence » range ce contenu dans le projet, un fichier par table.

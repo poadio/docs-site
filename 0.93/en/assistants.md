@@ -56,6 +56,8 @@ The token’s page shows its “Rights history”: each change, its author, its 
 poad logs meta since=1d grep="jeton MCP"     # today’s rights changes
 ```
 
+The token also acts with the project rights of the person who created it: a merge into a protected branch requires that person to be an Integrator. Its SQL goes through the `poad_sql` role, like the SQL editor: owner of your objects, not a superuser, and the vault is never read back ([Database](https://docs.poad.io/0.93/en/base-de-donnees/)).
+
 ## Connecting an assistant
 
 At creation, the screen gives the configuration ready to paste, with the project address and the token. For Claude Code:

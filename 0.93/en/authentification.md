@@ -38,6 +38,22 @@ poad.auth.user;                 // the current user, or null
 - A network outage doesn’t sign you out: the client retries.
 - `signOut()` closes only the current session. `signOut({ scope: 'global' })` closes all of them.
 
+## Sessions and branches
+
+A token is only valid for the branch that issued it: anywhere else, it gets a 401 error `token_other_branch`. After a branch change, the poad client renews the session once, on its own, then replays the request.
+
+If the session does not exist in this branch, it is closed: `poad.auth.onChange((event, session, info) => …)` receives `SIGNED_OUT` with `info.reason === 'other_branch'`. Then show “Sign in again”.
+
+```typescript
+poad.auth.onChange((event, session, info) => {
+  if (event === 'SIGNED_OUT' && info?.reason === 'other_branch') {
+    alert('Sign in again');   // the session does not exist in this branch
+  }
+});
+```
+
+The anon and service keys do not change.
+
 ## Roles
 
 A token carries a technical role, `authenticated` for a signed-in user, and possibly your application’s roles, copied from your identity provider into `app_metadata.roles`.

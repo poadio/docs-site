@@ -82,7 +82,7 @@ A **Save** with nothing to write (no change, or an empty record) stops the actio
 
 ## Users in lists
 
-A column that targets a user (foreign key to `auth.users`, like `emprunteur_id`) shows by its name, in lists, related lists, records and drop-down lists. Never a raw uuid.
+A column that targets a user (foreign key to `auth.users`, like `emprunteur_id`) shows by its name, in lists, related lists, records and drop-down lists. Never a raw uuid. This holds in every component, and also on pages already generated.
 
 - The name comes from the project’s **profiles table**: a table of the public schema whose primary key is itself a foreign key to `auth.users` (`profils.id`).
 - Its name column is the first one found in this order: `display_name`, `full_name`, `nom_complet`, `nom`, `name`, `username`, `pseudo`, `prenom`, `first_name`, then the e-mail last (`email`, `mail`, `courriel`), only if it is a column of that table.

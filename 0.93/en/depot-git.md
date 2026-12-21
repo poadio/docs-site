@@ -52,7 +52,7 @@ git push -o allow-destructive poad main   # production: accept migrations that l
 - Pending migrations run in **a single transaction**, then the code is switched on. At the slightest error everything is rolled back: the push is refused and the environment stays on its previous commit.
 - If the new code does not start, the environment takes back the code of its previous commit; migrations already applied stay.
 - What cannot run in a transaction (`CREATE INDEX CONCURRENTLY`…) runs apart, after the transaction, and is reported.
-- An applied migration whose file changed is never replayed: the deploy is refused. Put the change in a new migration; if the change is wanted, `poad migration accept <version> --env <environment>` records the new file in the journal, without running anything.
+- An applied migration whose file changed is never replayed: the deploy is refused (`migration_changed`).
 - An older migration that arrives late (through a merge) is applied, with a warning.
 - Production: the [production checks](https://docs.poad.io/0.93/en/depot-git/#production-checks), and a backup of the database before the migrations.
 - In production, the repository lives in the engine that restarts: the push is accepted once the migrations are done and the code stored (“✓ migrations appliquées, code rangé”), then the code goes live a few seconds later. If it does not start, the previous code comes back on its own; `poad deploy` and `poad status` give the final result.
@@ -75,10 +75,29 @@ When the **production checks** have something to say, each point is listed in th
 
 - `poad status` shows three states side by side: your workstation (uncommitted changes, ahead or behind), the branch on poad.io, and the environment (the commit that runs there, the last deploy).
 - In **Delivery › Git**, each commit carries its status (deployed, failed, refused) and its environment; the assistant reads it too.
-- **Back to the previous deploy** puts back the code of the commit deployed before. Code only: a migration is never undone, it is fixed by a new one.
+- **Back to the previous deploy** puts back the code of the commit deployed before. Code only: the database stays as it is. To put the database back too, use **Restore** (below).
 - Pushing the same commit again deploys nothing (git has nothing to send). To redeploy the current commit of an environment, migrations included and still all or nothing: `poad deploy --again` (`--env dev` for an environment), or **Redeploy** on the commit in **Delivery › Git**.
 
 > `poad deploy` no longer sends an archive: it goes through git. With an engine older than 0.93.9, update the project engine (console › Settings), then the CLI (`npm i -g poad`) and `poad link`.
+
+### Restoring the backup taken before a deploy
+
+Before applying the migrations of a production deploy, poad backs up its database, and keeps the last three backups. In **Delivery › Git**, **Restore** on a deploy puts the database back as it was just before it, then the code of the previous deploy.
+
+- First of all, the current state is backed up: you can go back.
+- Everything written since is lost (rows, accounts, settings stored in the database), and the migrations of this deploy and the following ones are undone.
+- Storage files are not in the backup.
+- For production, type the project name to confirm: the MCP assistant cannot do it for you.
+
+Locally, `poad migrate` backs up the database before applying migrations (`--no-backup` to skip it), and `poad restore --before-migrate` puts it back.
+
+```bash
+poad restore --before-deploy latest --confirm biblio   # or the deploy id; biblio = the project name
+poad migrate                      # locally: backs up the database, then applies
+poad migrate --no-backup          # without a backup
+poad restore --before-migrate     # the database from before the last poad migrate
+poad logs backup                  # backups and restores
+```
 
 ## Environment updates
 
@@ -96,6 +115,24 @@ git push poad main          # production on demand: the commit is stored, “2 p
 poad deploy --again         # update the environment to the latest commit of its branch, without a push
 poad deploy --again --at 2026-12-15T22:00:00+01:00   # schedule the update
 ```
+
+## Merging: schema conflicts
+
+When two branches change the same column (default, type, required, drop, rename, or adding the same name), the merge (**Git › Merge**) stops on a conflict, shown like a page conflict. You choose:
+
+| Choice | What happens |
+| --- | --- |
+| Your version | Your migration runs after, your value wins. |
+| Target version | Your migration is set aside, and poad tells you what else it did. |
+| Both | Your migration goes in, then the target’s statement is replayed. |
+
+```bash
+poad merge --keep <id>=mine     # your version; theirs = the target, both = both; one --keep per conflict
+```
+
+- A merge into a protected branch requires the [Integrator](https://docs.poad.io/0.93/en/equipe/) role, including from the API or the MCP.
+- The MCP acts with the rights of the person who created its token.
+- Buckets and `poad/types` are committed with the change that alters them, and a `git checkout` is no longer blocked by a file rewritten by the engine.
 
 ## Pausing environments
 
@@ -263,7 +300,24 @@ A waiting push (approval, schedule) leaves with the gestures saved while it wait
 
 Locally (`poad start`), nothing is committed for you: the `poad/` folder is yours, in your own git repository; the console writes the files and you commit when you want. Hosted branch environments (other than production) do not commit their changes yet: that comes with the relay through poad.io.
 
-## Migration journal
+## Migrations: one rule
+
+One single rule, on your machine as on poad.io.
+
+- All pending migrations run in **a single transaction**: all or nothing.
+- Statements that cannot run in a transaction (`CREATE INDEX CONCURRENTLY`…) run afterwards, on their own, and are named.
+- A migration never manages its transaction: `BEGIN`, `COMMIT`, `ROLLBACK`, `END`, `START TRANSACTION` or `SAVEPOINT` at statement level are refused before anything is applied (`migration_transaction_control`, with the file and the line). Inside a `$$` body or a string, it is allowed.
+- A file changed after it was applied is refused (`migration_changed`): write a new migration, or fix the journal on purpose with `poad migration accept <version>` (`--local` on your machine).
+- A migration older than the last applied one goes through, with a warning (`migrations_late`).
+- After a failure, poad reads the journal again and says exactly what is applied.
+- A migration renumbered during a merge keeps its origin on its first line (`-- poad:renumbered-from <version>`): already applied under its old number, it is not replayed, and the journal takes the new one.
+
+```sql
+-- poad:renumbered-from 20261218_ajout_isbn
+alter table livres add column isbn text;
+```
+
+### Migration journal
 
 Each environment keeps the journal of applied migrations, with the fingerprint of each file. **Database › Migrations** and the assistant (MCP) tell whether an applied migration was modified since, or whether an older migration arrived late (through a merge). On deploy, an applied then modified migration is refused; a late migration is applied with a warning.
 

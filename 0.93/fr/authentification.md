@@ -38,6 +38,22 @@ poad.auth.user;                 // l'utilisateur courant, ou null
 - Une coupure réseau ne déconnecte pas : le client réessaie.
 - `signOut()` ferme la session courante seulement. `signOut({ scope: 'global' })` les ferme toutes.
 
+## Sessions et branches
+
+Un jeton ne vaut que pour la branche qui l’a émis : ailleurs, il reçoit une erreur 401 `token_other_branch`. Après un changement de branche, le client poad renouvelle la session une fois, tout seul, puis rejoue la requête.
+
+Si la session n’existe pas dans cette branche, elle est fermée : `poad.auth.onChange((event, session, info) => …)` reçoit `SIGNED_OUT` avec `info.reason === 'other_branch'`. Affiche alors « Reconnecte-toi ».
+
+```typescript
+poad.auth.onChange((event, session, info) => {
+  if (event === 'SIGNED_OUT' && info?.reason === 'other_branch') {
+    alert('Reconnecte-toi');   // la session n’existe pas dans cette branche
+  }
+});
+```
+
+Les clés anon et service ne changent pas.
+
 ## Rôles
 
 Un jeton porte un rôle technique, `authenticated` pour un utilisateur connecté, et éventuellement des rôles de ton application, recopiés depuis ton fournisseur d’identité dans `app_metadata.roles`.

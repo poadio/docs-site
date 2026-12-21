@@ -39,7 +39,7 @@ A kind of Time Machine: **Go back to…**, above the feed, puts the project back
 
 ## Migrations are never undone
 
-A migration has already touched the database: it is not removed. **Write the inverse migration** opens the SQL editor prefilled with the inverse when it is safe (table created → dropped, column added → removed, index, view, policy, trigger, RLS). Inserted or deleted data does not come back by itself: the screen explains it instead of guessing.
+A migration has already touched the database: it is not removed. **Write the inverse migration** opens the SQL editor prefilled with the inverse when it is safe (table created → dropped, column added → removed, index, view, policy, trigger, RLS). Inserted or deleted data does not come back by itself: the screen explains it instead of guessing. The only exception: **Restore** on a production deploy puts back the whole database from before it, data included (see [Git repository](https://docs.poad.io/0.93/en/depot-git/)).
 
 ## This branch
 

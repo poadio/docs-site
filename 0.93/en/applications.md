@@ -131,7 +131,7 @@ Example: keep a page for managers whose role is stored in a table. Add an applic
 - A page with a condition first asks for sign-in. Signed in, for whom the condition is false: its menu entry disappears, and its direct address shows “Access denied” instead of the page. An `app_page_denied` line goes to the log sink (the page, the reason, the stores read; the user’s ID, `user_id`, like every line, never their e-mail nor a value read by the condition).
 - The menu follows the access of the pages, everywhere: the layout menu, the top bar, the navigation bar. In **Menu**, an entry can also have its own condition: the entry’s eye, **Visible if…**. A restricted page is marked in the list of pages by the **Condition** tag, and in the menu editor by a badge without text (shield icon) whose tooltip says “Page access condition: the entry hides itself for whoever cannot open it.”. A menu row that is too full wraps to the next line; nothing leaves the frame.
 - **View as**, at the top of the designer, also offers the project’s users (search by e-mail). The preview then shows their menu, their pages and their data, read only. Only the ID is kept, never a token.
-- An unreadable condition is reported on save (`page_access_invalid`, `menu_visible_invalid`) and counts as “false” when shown.
+- An unreadable condition is reported on save (`page_access_invalid`, `menu_visible_invalid`) and counts as “false” when shown. It is never published: see “Never published invalid” below.
 - **A SQL function in the condition**: `= est_gestionnaire()`, or `= est_gestionnaire() or profil.current.role = 'admin'`. The Logic panel offers, checks and accepts the same functions: the project’s boolean SQL functions that `authenticated` can execute (`GRANT EXECUTE`). In the **Formula** view, completion and the function search offer them (**SQL functions** group), and the formula is accepted as is; an “=” typed at the start out of habit is ignored. In the **Steps** view, the “+” has a **SQL functions** section that places the call with one box per argument. The **Formula** field of a menu entry (**Visible if…**) completes and underlines with the same list.
 - Its value comes from the server, never from the browser: it calls the function with the visitor’s session (their role and ID); in the preview, for the user chosen under **View as**. The call is read only, cut after 3 seconds, always rolled back.
 - The result is kept for one minute. While the call runs, neither the page nor the entry shows; a failure (excluded function, refusal, timeout) counts as a denial.
@@ -144,6 +144,18 @@ Example: keep a page for managers whose role is stored in a table. Add an applic
 > The API stays open to whoever is allowed to read. The database rights protect the rows: set them in [Rights without SQL](https://docs.poad.io/0.93/en/base-de-donnees/droits-sans-sql/). The page inspector links to the rights of each table it reads.
 
 The subtitle of the sign-in screen says why it opens: “This page is reserved for the project users.” for a restricted page, “Sign in to save.” for a save that needs sign-in on an open page, “Sign in to your account.” when Sign in is chosen. MCP: `front_save` writes `pages[].access` and an entry’s `visible`.
+
+### “SQL function” step
+
+In the **Steps** view of the Logic panel, a SQL function of the project becomes a “SQL function · name()” card. Each argument of the function has its box, and a function without arguments shows “No argument.”. The card gives the value (true or false) for the user chosen in **View as**. This value is computed by the server under that user’s session, read-only. The cross removes the step.
+
+### Never published invalid
+
+A page or menu access condition that cannot be read, or that calls an unusable function (without `GRANT EXECUTE … TO authenticated`), is never saved from the menu editor. If the draft contains one, publishing is refused (`front_field_errors`) with the path of the field to fix.
+
+### Readable users everywhere
+
+Any column linked to `auth.users` shows the user’s name, in every component and on pages already generated (see [Forms](https://docs.poad.io/0.93/en/formulaires/)).
 
 ## Publish
 

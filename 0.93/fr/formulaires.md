@@ -82,7 +82,7 @@ Un **Enregistrer** qui n’a rien à écrire (aucune modification, ou une fiche 
 
 ## Utilisateurs dans les listes
 
-Une colonne qui vise un utilisateur (clé étrangère vers `auth.users`, comme `emprunteur_id`) se montre par son nom, dans les listes, les listes liées, les fiches et les listes déroulantes. Jamais un uuid brut.
+Une colonne qui vise un utilisateur (clé étrangère vers `auth.users`, comme `emprunteur_id`) se montre par son nom, dans les listes, les listes liées, les fiches et les listes déroulantes. Jamais un uuid brut. C’est vrai dans tous les composants, et aussi sur les pages déjà générées.
 
 - Le nom vient de la **table de profils** du projet : une table du schéma public dont la clé primaire est elle-même une clé étrangère vers `auth.users` (`profils.id`).
 - Sa colonne de nom est la première trouvée dans cet ordre : `display_name`, `full_name`, `nom_complet`, `nom`, `name`, `username`, `pseudo`, `prenom`, `first_name`, puis l’e-mail en dernier (`email`, `mail`, `courriel`), seulement s’il est une colonne de cette table.

@@ -206,6 +206,26 @@ poad migrate                     # applies what is missing
 poad db reset                    # starts from scratch: migrations, then poad/seed.sql
 ```
 
+## The SQL editor and the poad_sql role
+
+The SQL editor, the MCP server and the assistant work with the `poad_sql` role. This role owns your tables, views, functions and schemas, but it is not a superuser.
+
+- You create tables, RLS policies, functions and roles there.
+- You read `auth.users`.
+- You manage buckets.
+- You try a query with `set role authenticated`.
+
+The vault is never read back: secret variables and connection keys serve functions, flows and external APIs, and a read is refused (`secret_read_refused`).
+
+These go in a migration (`poad/migrations/`):
+
+- an untrusted extension (PostGIS…);
+- a trigger on `auth.users`;
+- a policy on `storage.objects`;
+- changing a `SECURITY DEFINER` function that already exists.
+
+The migration is applied by `poad migrate` or on deploy.
+
 ## Reference tables
 
 Regions, departments, countries, statuses: some tables have content that is part of the application, just like their structure. In the Tables screen, the “Reference” toggle stores that content in the project, one file per table.

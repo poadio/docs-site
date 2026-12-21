@@ -56,6 +56,8 @@ La fiche du jeton montre son « Historique des droits » : chaque modification, 
 poad logs meta since=1d grep="jeton MCP"     # les modifications de droits du jour
 ```
 
+Le jeton agit aussi avec les droits, dans le projet, de la personne qui l’a créé : une fusion vers une branche protégée demande qu’elle soit Intégrateur. Son SQL passe par le rôle `poad_sql`, comme l’éditeur SQL : propriétaire de tes objets, pas superutilisateur, et le coffre ne se relit jamais ([Base de données](https://docs.poad.io/0.93/fr/base-de-donnees/)).
+
 ## Brancher un assistant
 
 À la création, l’écran donne la configuration prête à coller, avec l’adresse du projet et le jeton. Pour Claude Code :

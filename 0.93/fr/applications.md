@@ -131,7 +131,7 @@ Exemple : réserver une page aux gestionnaires dont le rôle est rangé dans une
 - Une page à condition demande d’abord la connexion. Connecté, pour qui la condition est fausse : son entrée du menu disparaît, et son adresse directe affiche « Accès refusé » au lieu de la page. Une ligne `app_page_denied` part au puits (la page, la raison, les stores lus ; l’identifiant de l’utilisateur, `user_id`, comme toute ligne, jamais son e-mail ni une valeur lue par la condition).
 - Le menu suit l’accès des pages, partout : menu du layout, barre du haut, barre de navigation. Dans **Menu**, une entrée peut aussi avoir sa propre condition : l’œil de l’entrée, **Visible si…**. Une page réservée est marquée dans la liste des pages par l’étiquette **Condition**, et dans l’éditeur du menu par une pastille sans texte (icône bouclier) dont la bulle dit « Condition d’accès de la page : l’entrée se cache pour qui ne peut pas l’ouvrir. ». Une ligne du menu trop pleine passe à la ligne, rien ne sort du cadre.
 - **Voir comme**, en haut du designer, propose aussi les utilisateurs du projet (recherche par e-mail). L’aperçu montre alors son menu, ses pages et ses données, en lecture seule. Seul l’identifiant est gardé, jamais un jeton.
-- Une condition illisible est signalée à l’enregistrement (`page_access_invalid`, `menu_visible_invalid`) et vaut « faux » à l’affichage.
+- Une condition illisible est signalée à l’enregistrement (`page_access_invalid`, `menu_visible_invalid`) et vaut « faux » à l’affichage. Elle n’est jamais publiée : voir « Jamais publiée invalide » plus bas.
 - **Une fonction SQL dans la condition** : `= est_gestionnaire()`, ou `= est_gestionnaire() or profil.current.role = 'admin'`. Le panneau Logique propose, contrôle et accepte les mêmes fonctions : les fonctions SQL booléennes du projet qu’`authenticated` peut exécuter (`GRANT EXECUTE`). En vue **Formule**, la complétion et la recherche des fonctions les proposent (groupe **Fonctions SQL**), et la formule est acceptée telle quelle ; un « = » tapé en tête par habitude est ignoré. En vue **Étapes**, le « + » a une section **Fonctions SQL** qui pose l’appel avec une case par argument. Le champ **Formule** d’une entrée du menu (**Visible si…**) complète et souligne avec la même liste.
 - Sa valeur vient du serveur, jamais du navigateur : il appelle la fonction avec la session du visiteur (son rôle et son identifiant) ; dans l’aperçu, pour l’utilisateur choisi sous **Voir comme**. L’appel est en lecture seule, coupé après 3 secondes, toujours annulé.
 - Le résultat est gardé une minute. Tant que l’appel court, ni la page ni l’entrée ne s’affichent ; un échec (fonction écartée, refus, délai) vaut un refus.
@@ -144,6 +144,18 @@ Exemple : réserver une page aux gestionnaires dont le rôle est rangé dans une
 > L’API reste ouverte à qui a le droit de lire. Ce sont les droits de la base qui protègent les lignes : règle-les dans [Droits sans SQL](https://docs.poad.io/0.93/fr/base-de-donnees/droits-sans-sql/). L’inspecteur de la page met un lien vers les droits de chaque table qu’elle lit.
 
 Le sous-titre de l’écran de connexion dit pourquoi il s’ouvre : « Cette page est réservée aux utilisateurs du projet. » pour une page réservée, « Connectez-vous pour enregistrer. » pour un enregistrement qui demande une connexion sur une page ouverte, « Connectez-vous à votre compte. » quand on choisit Se connecter. MCP : `front_save` écrit `pages[].access` et `visible` d’une entrée du menu.
+
+### Étape « Fonction SQL »
+
+Dans la vue **Étapes** du panneau Logique, une fonction SQL du projet devient une carte « Fonction SQL · nom() ». Chaque argument de la fonction a sa case, et une fonction sans argument affiche « Sans argument. ». La carte donne la valeur (vrai ou faux) pour l’utilisateur choisi dans **Voir comme**. Cette valeur est calculée par le serveur sous sa session, en lecture seule. La croix retire l’étape.
+
+### Jamais publiée invalide
+
+Une condition d’accès de page ou de menu qui ne se lit pas, ou qui appelle une fonction inutilisable (sans `GRANT EXECUTE … TO authenticated`), n’est jamais enregistrée depuis l’éditeur de menu. Si le brouillon en contient une, la publication est refusée (`front_field_errors`) avec le chemin du champ à corriger.
+
+### Utilisateurs lisibles partout
+
+Toute colonne liée à `auth.users` s’affiche avec le nom de l’utilisateur, dans tous les composants et sur les pages déjà générées (voir [Formulaires](https://docs.poad.io/0.93/fr/formulaires/)).
 
 ## Publier
 
