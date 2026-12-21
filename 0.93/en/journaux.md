@@ -33,6 +33,16 @@ poad logs grep=timeout                   # in the message, the event and the val
 
 Each line written during a request carries its `request_id`: `poad logs request=…` follows it from one service to another. `grep=` (and `/logs/v1/entries?grep=`) searches the message, the event and the value of each attribute.
 
+## Finding refusals
+
+Every refused vault read has its line, the same everywhere: `event=secret_read_refused`, with `surface` (sql_editor, data_editor, migration, import, flow, test, api) and `object`, never the SQL nor a value. All merge refusals, the repository’s and those `poad merge` decides itself (`decided_by: cli`), carry `event=git_merge_refused`; `via` says who merged (cli, console, mcp, assistant). Flow step messages are in English.
+
+```
+poad logs event=secret_read_refused since=1d   # every vault refusal
+poad logs event=git_merge_refused             # merge refusals locally
+poad logs event=git_merge_refused --env main  # on poad.io
+```
+
 ## Levels
 
 | Level | What it signals |
