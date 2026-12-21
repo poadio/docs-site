@@ -190,6 +190,8 @@ The Usage screen counts calls and errors per consumer and per route. Each call a
 > **CORS: only for a browser**
 > A server-to-server call doesn’t need CORS. Only add an origin if a partner’s web page calls the API from its visitors’ browsers; the key it uses is then visible to everyone: give it few rights.
 
+A call whose token comes from another branch gets `401 { error: { code: "token_other_branch" } }` (see [Sessions and branches](https://docs.poad.io/0.93/en/authentification/)).
+
 ## The public documentation
 
 Each version publishes its documentation, without a key: it only shows what the definition declares. It’s the address to give a consumer along with its key. The Settings screen can restrict it to key holders.

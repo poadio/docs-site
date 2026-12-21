@@ -25,9 +25,18 @@ A variable has a default value, specific to the project, and can have a value sp
 
 ## Secret variables
 
-Where to put a key? If the service has a connector in the catalog (OVH, Todoist…), create a connection. Otherwise, put each key in a variable of type **Secret** (**Settings › Variables**, then **Text** or **Secret** when creating it). Never a secret in a `PUBLIC_` variable, readable by any visitor. The banner of **Settings › Variables** says so: “A service in the catalog: a Connection (Automation › External services). Otherwise: a Secret variable here.”
+**One place for secrets.** A service that has a connector (SMTP, S3 storage, AI providers, OVH, Todoist…) goes through a connection (**Automation › External services**). Any other secret is a variable of type **Secret** in **Settings › Variables** (**Text** or **Secret** when creating it), referenced as `{{ vars.NAME }}`. Never a secret in a `PUBLIC_` variable, readable by any visitor. The banner of **Settings › Variables** says so: “A service in the catalog: a Connection (Automation › External services). Otherwise: a Secret variable here.”
+
+- The hooks secret and the CAPTCHA key (**Users › Security**).
+- The secrets of sign-in providers (**Users › Providers**).
+- The tokens of flows.
+- The headers of [external APIs](https://docs.poad.io/0.93/en/api-externes/).
 
 - Its value goes to the engine’s vault. It is never read back: not by the console, the API, the MCP, nor in the logs. The screen only says **Set** or **To fill in**; **Replace** types a new one.
+- It never shows up in the flow history (`•••`), in `poad logs`, nor in a versioned file. The status of a flow run returned to an application also shows `•••` in place of a secret value.
+- Writing a secret in clear is refused: the console offers **Store**, which creates the variable and puts the reference `{{ vars.NAME }}` in its place.
+- On a version upgrade, poad moves the former authentication secrets into variables on its own: `AUTH_HOOK_SECRET`, `AUTH_CAPTCHA_SECRET`, `AUTH_<PROVIDER>_<KEY>`.
+- A flow started right after a variable is created finds it.
 - Never in git: the variables file only keeps its name, its description and the fact that it is secret. No default value, no value per application, never `PUBLIC_`.
 - Functions (`env.NAME`) and flows (`{{ vars.NAME }}`) read it like the other variables, on the server; an external API names it in its security. The project’s SQL and the API roles do not read it: `poad.env('NAME')` returns the fallback value.
 - The **Used by** column says who reads it (an external API…); a name referenced but not declared yet is offered at the top, **To create**. A plain variable can become secret: its value moves to the vault.
@@ -38,6 +47,14 @@ Where to put a key? If the service has a connector in the catalog (OVH, Todoist�
 
 ```shell
 poad logs variable=TVDB_KEY      # variable_saved, variable_deleted: the name, never the value
+```
+
+On the command line, the SMTP password is asked hidden by `poad setup`, or read from standard input with `--smtp-pass-stdin`; never as an argument (`smtp.pass=…` is refused). An AI key goes into a connection of the project with `poad ai login <provider>`.
+
+```bash
+poad setup mail=smtp smtp.host=smtp.example.com          # password asked, hidden
+cat smtp-pass.txt | poad setup mail=smtp smtp.host=smtp.example.com --smtp-pass-stdin
+poad ai login anthropic                                    # the key goes into a connection
 ```
 
 ## Public variables

@@ -28,7 +28,10 @@ poad logs request=99110867                # une requête, d'un service à l'autr
 poad logs auth event=auth_mail_sent      # e-mails de l'auth envoyés (hébergé)
 poad logs app event=app_map_load_error   # couches de carte refusées
 poad logs variable=TVDB_KEY             # une variable : enregistrée, retirée (jamais sa valeur)
+poad logs grep=timeout                   # dans le message, l'événement et la valeur de chaque attribut
 ```
+
+Chaque ligne écrite pendant une requête porte son `request_id` : `poad logs request=…` la suit d’un service à l’autre. `grep=` (et `/logs/v1/entries?grep=`) cherche dans le message, l’événement et la valeur de chaque attribut.
 
 ## Niveaux
 
@@ -46,6 +49,8 @@ Rien à installer. Dans une fonction, `console.log` suffit. Dans une étape de f
 
 > **Jamais de secret dans une ligne**
 > Un journal se lit, se cherche et se partage. N’y écris ni mot de passe, ni jeton, ni clé.
+
+Un attribut de ligne nommé `code` (un code d’erreur) reste visible. Un `?code=` de rappel OAuth reste un secret dans les paramètres, les en-têtes et les corps (sources, flows, API externes). Les codes secrets se nomment explicitement (`auth_code`, `verification_code`, `otp`, `passcode`) et restent masqués partout.
 
 Les lignes sont gardées quelques jours, puis retirées automatiquement.
 

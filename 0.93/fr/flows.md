@@ -161,7 +161,7 @@ const { data: etat } = await poad.flows.wait(data.run_id);
 etat.status;                                   // completed, failed, cancelled
 ```
 
-Un utilisateur ne relit que l’état de ses propres exécutions, jamais leurs entrées ni leurs sorties.
+Un utilisateur ne relit que l’état de ses propres exécutions, jamais leurs entrées ni leurs sorties. Dans ce statut, une valeur secrète est remplacée par `•••`. Un appel dont le jeton vient d’une autre branche reçoit `401 { error: { code: "token_other_branch" } }` (voir [Sessions et branches](https://docs.poad.io/0.93/fr/authentification/)).
 
 > **Pour une règle plus fine, passe par une fonction**
 > Une fonction du projet vérifie ce qu’elle veut (le propriétaire d’une ligne, un quota), puis lance le flow avec `poadAdmin(env).flows.run(nom, entrée, { caller: caller(request) })`.
@@ -222,6 +222,8 @@ Une étape qui appelle un service extérieur désigne une connexion de l’écra
 Un connecteur qui attend un identifiant typé (un mot de passe de base, un serveur SFTP) garde sa clé `credential:`, toujours acceptée : elle désigne une connexion de ce type par son nom.
 
 Ce qui n’est pas secret et change d’un environnement à l’autre va dans les variables : `{{ vars.API_URL }}`. La clé d’un service sans connecteur au catalogue va dans une variable Secret, lue de la même façon (`{{ vars.MA_CLE }}`), jamais affichée.
+
+Un jeton de flow est une variable secrète comme une autre. Sa valeur n’apparaît jamais dans l’historique des exécutions : elle y est remplacée par `•••`, comme dans `poad logs`. Écrire un secret en clair dans une étape est refusé ; **Ranger** crée la variable et met `{{ vars.NOM }}` à sa place. Un flow lancé juste après la création d’une variable la trouve.
 
 ## Répéter des étapes : « Pour chaque »
 

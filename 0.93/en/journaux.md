@@ -28,7 +28,10 @@ poad logs request=99110867                # one request, across services
 poad logs auth event=auth_mail_sent      # auth e-mails sent (hosted)
 poad logs app event=app_map_load_error   # refused map layers
 poad logs variable=TVDB_KEY             # one variable: saved, removed (never its value)
+poad logs grep=timeout                   # in the message, the event and the value of each attribute
 ```
+
+Each line written during a request carries its `request_id`: `poad logs request=…` follows it from one service to another. `grep=` (and `/logs/v1/entries?grep=`) searches the message, the event and the value of each attribute.
 
 ## Levels
 
@@ -46,6 +49,8 @@ Nothing to install. In a function, `console.log` is enough. In a flow step, what
 
 > **Never a secret in a line**
 > A log is read, searched and shared. Never write a password, a token or a key in it.
+
+A line attribute named `code` (an error code) stays visible. An OAuth callback `?code=` stays a secret in parameters, headers and bodies (sources, flows, external APIs). Secret codes are named explicitly (`auth_code`, `verification_code`, `otp`, `passcode`) and stay masked everywhere.
 
 Lines are kept for a few days, then removed automatically.
 

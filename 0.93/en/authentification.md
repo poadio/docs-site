@@ -121,6 +121,12 @@ A project hosted on poad.io sends its authentication emails with nothing to set 
 
 Each send leaves a line in the logs (`poad logs auth event=auth_mail_sent`), without the address in clear nor the link; a send refused by the quota leaves `auth_mail_quota_reached`. The MCP gives the same state in `auth_get_settings` and `auth_security_check`.
 
+## Authentication secrets
+
+The hooks secret, the CAPTCHA key (**Users › Security**) and the secrets of sign-in providers (**Users › Providers**) are secret variables of **Settings › Variables**, referenced as `{{ vars.NAME }}`. A value written in clear is refused: **Store** creates the variable and puts the reference in its place. On a version upgrade, poad moves the former secrets on its own into `AUTH_HOOK_SECRET`, `AUTH_CAPTCHA_SECRET` and `AUTH_<PROVIDER>_<KEY>`.
+
+The SMTP password goes through a connection. On the command line, `poad setup` asks for it hidden, or reads it from standard input with `--smtp-pass-stdin`; never as an argument. See [Variables and connections](https://docs.poad.io/0.93/en/variables-et-credentials/).
+
 ## In the console
 
 - Users › Accounts

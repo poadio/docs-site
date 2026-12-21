@@ -121,6 +121,12 @@ Un projet hébergé sur poad.io envoie les e-mails de son authentification sans 
 
 Chaque envoi laisse une ligne dans les journaux (`poad logs auth event=auth_mail_sent`), sans l’adresse en clair ni le lien ; un envoi refusé par le quota laisse `auth_mail_quota_reached`. Le MCP donne le même état dans `auth_get_settings` et `auth_security_check`.
 
+## Les secrets de l’authentification
+
+Le secret des hooks, la clé du CAPTCHA (**Utilisateurs › Sécurité**) et les secrets des fournisseurs de connexion (**Utilisateurs › Fournisseurs**) sont des variables secrètes de **Réglages › Variables**, référencées `{{ vars.NOM }}`. Une valeur écrite en clair est refusée : **Ranger** crée la variable et met la référence à sa place. Lors d’une montée de version, poad range de lui-même les anciens secrets dans `AUTH_HOOK_SECRET`, `AUTH_CAPTCHA_SECRET` et `AUTH_<FOURNISSEUR>_<CLÉ>`.
+
+Le mot de passe SMTP passe par une connexion. En ligne de commande, `poad setup` le demande masqué, ou le lit sur l’entrée standard avec `--smtp-pass-stdin` ; jamais en argument. Voir [Variables et connexions](https://docs.poad.io/0.93/fr/variables-et-credentials/).
+
 ## Dans la console
 
 - Utilisateurs › Comptes

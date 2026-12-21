@@ -161,7 +161,7 @@ const { data: etat } = await poad.flows.wait(data.run_id);
 etat.status;                                   // completed, failed, cancelled
 ```
 
-A user can only read back the state of their own runs, never their inputs or outputs.
+A user can only read back the state of their own runs, never their inputs or outputs. In that status, a secret value is replaced by `•••`. A call whose token comes from another branch gets `401 { error: { code: "token_other_branch" } }` (see [Sessions and branches](https://docs.poad.io/0.93/en/authentification/)).
 
 > **For a finer rule, go through a function**
 > A function of the project checks whatever it wants (the owner of a row, a quota), then starts the flow with `poadAdmin(env).flows.run(nom, entrée, { caller: caller(request) })`.
@@ -222,6 +222,8 @@ A step that calls an external service names a connection from the External servi
 A connector that expects a typed credential (a database password, an SFTP server) keeps its `credential:` key, which is still accepted: it names a connection of that type.
 
 What isn’t secret and changes from one environment to another goes in variables: `{{ vars.API_URL }}`. The key of a service without a connector in the catalog goes in a Secret variable, read the same way (`{{ vars.MA_CLE }}`), never shown.
+
+A flow token is a secret variable like any other. Its value never shows up in the run history: it is replaced by `•••`, as in `poad logs`. Writing a secret in clear in a step is refused; **Store** creates the variable and puts `{{ vars.NAME }}` in its place. A flow started right after a variable is created finds it.
 
 ## Repeating steps: “For each”
 

@@ -25,9 +25,18 @@ Une variable a une valeur par défaut, propre au projet, et peut avoir une valeu
 
 ## Variables secrètes
 
-Où ranger une clé ? Si le service a un connecteur au catalogue (OVH, Todoist…), crée une connexion. Sinon, range chaque clé dans une variable de type **Secret** (**Réglages › Variables**, puis **Texte** ou **Secret** à la création). Jamais de secret dans une variable `PUBLIC_`, lisible par tout visiteur. Le bandeau de **Réglages › Variables** le rappelle : « Service au catalogue : une Connexion (Automatisation › Services externes). Sinon : une variable Secrète ici. »
+**Un seul endroit pour les secrets.** Un service qui a un connecteur (SMTP, stockage S3, fournisseurs d’IA, OVH, Todoist…) passe par une connexion (**Automatisation › Services externes**). Tout autre secret est une variable de type **Secret** de **Réglages › Variables** (**Texte** ou **Secret** à la création), référencée `{{ vars.NOM }}`. Jamais de secret dans une variable `PUBLIC_`, lisible par tout visiteur. Le bandeau de **Réglages › Variables** le rappelle : « Service au catalogue : une Connexion (Automatisation › Services externes). Sinon : une variable Secrète ici. »
+
+- Le secret des hooks et la clé du CAPTCHA (**Utilisateurs › Sécurité**).
+- Les secrets des fournisseurs de connexion (**Utilisateurs › Fournisseurs**).
+- Les jetons des flows.
+- Les en-têtes des [API externes](https://docs.poad.io/0.93/fr/api-externes/).
 
 - Sa valeur va au coffre de l’engine. Elle n’est jamais relue : ni par la console, ni par l’API, ni par le MCP, ni dans les journaux. L’écran dit seulement **Renseignée** ou **À renseigner** ; **Remplacer** en saisit une nouvelle.
+- Elle n’apparaît ni dans l’historique des flows (`•••`), ni dans `poad logs`, ni dans un fichier versionné. Le statut d’une exécution de flow renvoyé à une application montre lui aussi `•••` à la place d’une valeur secrète.
+- Écrire un secret en clair est refusé : la console propose **Ranger**, qui crée la variable et met la référence `{{ vars.NOM }}` à sa place.
+- Lors d’une montée de version, poad range de lui-même les anciens secrets de l’authentification dans des variables : `AUTH_HOOK_SECRET`, `AUTH_CAPTCHA_SECRET`, `AUTH_<FOURNISSEUR>_<CLÉ>`.
+- Un flow lancé juste après la création d’une variable la trouve.
 - Jamais dans git : le fichier des variables ne garde que son nom, sa description et le fait qu’elle est secrète. Pas de valeur par défaut, pas de valeur par application, jamais `PUBLIC_`.
 - Les fonctions (`env.NOM`) et les flows (`{{ vars.NOM }}`) la lisent comme les autres variables, côté serveur ; une API externe la nomme dans sa sécurité. Le SQL du projet et les rôles de l’API ne la lisent pas : `poad.env('NOM')` rend la valeur de repli.
 - La colonne **Utilisée par** dit qui la lit (une API externe…) ; un nom cité mais pas encore déclaré est proposé en tête, **À créer**. Une variable ordinaire peut devenir secrète : sa valeur passe au coffre.
@@ -38,6 +47,14 @@ Où ranger une clé ? Si le service a un connecteur au catalogue (OVH, Todoist�
 
 ```shell
 poad logs variable=TVDB_KEY      # variable_saved, variable_deleted : le nom, jamais la valeur
+```
+
+En ligne de commande, le mot de passe SMTP est demandé masqué par `poad setup`, ou lu sur l’entrée standard avec `--smtp-pass-stdin` ; jamais en argument (`smtp.pass=…` est refusé). Une clé d’IA va dans une connexion du projet par `poad ai login <fournisseur>`.
+
+```bash
+poad setup mail=smtp smtp.host=smtp.example.com          # mot de passe demandé, masqué
+cat smtp-pass.txt | poad setup mail=smtp smtp.host=smtp.example.com --smtp-pass-stdin
+poad ai login anthropic                                    # la clé va dans une connexion
 ```
 
 ## Variables publiques

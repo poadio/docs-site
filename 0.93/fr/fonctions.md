@@ -197,6 +197,8 @@ export default {
 const { data, error } = await poad.call('trains.prochainsDeparts', { uic: '87686006' });
 ```
 
+Un appel dont le jeton vient d’une autre branche reçoit `401 { error: { code: "token_other_branch" } }` (voir [Sessions et branches](https://docs.poad.io/0.93/fr/authentification/)).
+
 ```shell
 poad callable ls
 poad callable call trains.prochainsDeparts '{"uic":"87686006"}' --as alice@exemple.fr

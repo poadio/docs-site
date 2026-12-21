@@ -335,6 +335,9 @@ salon.leave();
 | `room_not_started` | `auto_start = false` and the game has not been started |
 | `room_cpu_exceeded` | the room kept the processor too long: it was stopped (see the CPU guard) |
 | `rooms_limit` | too many open rooms on this project |
+| `token_other_branch` | the token comes from another branch and renewing the session failed: `room.ready` is rejected |
+
+A player whose token comes from another branch gets `401 { error: { code: "token_other_branch" } }`. `poad.rooms.join` then renews the session once, and reconnects on its own. If the renewal fails, `room.ready` is rejected with that code.
 
 ## In a page: the Room store
 

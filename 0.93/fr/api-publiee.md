@@ -190,6 +190,8 @@ L’écran Usage compte les appels et les erreurs par consommateur et par route.
 > **CORS : seulement pour un navigateur**
 > Un appel de serveur à serveur n’a pas besoin de CORS. N’ajoute une origine que si la page web d’un partenaire appelle l’API depuis le navigateur de ses visiteurs ; la clé qu’elle utilise est alors visible de tous : donne-lui peu de droits.
 
+Un appel dont le jeton vient d’une autre branche reçoit `401 { error: { code: "token_other_branch" } }` (voir [Sessions et branches](https://docs.poad.io/0.93/fr/authentification/)).
+
 ## La documentation publique
 
 Chaque version publie sa documentation, sans clé : elle ne montre que ce que la définition déclare. C’est l’adresse à donner à un consommateur avec sa clé. L’écran Réglages peut la réserver aux porteurs d’une clé.

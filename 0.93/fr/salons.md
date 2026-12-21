@@ -335,6 +335,9 @@ La **présence** a la même forme que celle du [temps réel](https://docs.poad.i
 | `room_not_started` | `auto_start = false` et la partie n’a pas été démarrée |
 | `room_cpu_exceeded` | le salon a gardé le processeur trop longtemps : il a été arrêté (voir la garde CPU) |
 | `rooms_limit` | trop de salons ouverts sur ce projet |
+| `token_other_branch` | le jeton vient d’une autre branche et le renouvellement de la session a échoué : `room.ready` est rejetée |
+
+Un joueur dont le jeton vient d’une autre branche reçoit `401 { error: { code: "token_other_branch" } }`. `poad.rooms.join` renouvelle alors la session une fois, puis se reconnecte tout seul. Si le renouvellement échoue, `room.ready` est rejetée avec ce code.
 
 ## Dans une page : le store Salon
 

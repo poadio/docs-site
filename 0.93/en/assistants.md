@@ -82,6 +82,16 @@ For Cursor, in `.cursor/mcp.json`:
 > **A token, never a project key**
 > The server refuses the anon and service_role keys: only an MCP token opens it. A revoked or expired token is refused at once.
 
+## Signed calls
+
+The MCP server signs each of its calls to the admin API with a secret of its own engine, drawn at each start and never shown. A call that claims to come from the MCP without a valid signature, or signed more than 60 seconds ago, is refused with 401 `mcp_signature_invalid` and traced in the logs. The service_role key can therefore no longer act on behalf of the person who created an MCP token. Nothing to change on the agent side.
+
+```bash
+poad logs meta event=mcp_signature_invalid     # the refused calls
+```
+
+Tool results mask secret values, but never identifiers (`…_id`, `prefix`, `last4`) nor error codes.
+
 ## Following what the assistant does
 
 Each call writes a line to the logs, under the `mcp` service: the tool, the token name, its role, the duration and the result. Never the token, nor the argument values.

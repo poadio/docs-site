@@ -82,6 +82,16 @@ Pour Cursor, dans `.cursor/mcp.json` :
 > **Un jeton, jamais une clé du projet**
 > Le serveur refuse les clés anon et service_role : seul un jeton MCP l’ouvre. Un jeton révoqué ou expiré est refusé aussitôt.
 
+## Appels signés
+
+Le serveur MCP signe chacun de ses appels à l’API d’administration avec un secret propre à l’engine, tiré à chaque démarrage et jamais affiché. Un appel qui se présente comme venant du MCP sans signature valide, ou signé depuis plus de 60 secondes, est refusé en 401 `mcp_signature_invalid` et tracé dans les journaux. La clé service_role ne permet donc plus d’agir au nom de la personne qui a créé un jeton MCP. Rien à changer côté agent.
+
+```bash
+poad logs meta event=mcp_signature_invalid     # les appels refusés
+```
+
+Les résultats des outils masquent les valeurs secrètes, mais jamais les identifiants (`…_id`, `prefix`, `last4`) ni les codes d’erreur.
+
 ## Suivre ce que fait l’assistant
 
 Chaque appel écrit une ligne dans les journaux, sous le service `mcp` : l’outil, le nom du jeton, son rôle, la durée et le résultat. Jamais le jeton, ni la valeur des arguments.
