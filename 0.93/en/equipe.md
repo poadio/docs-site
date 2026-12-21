@@ -42,7 +42,7 @@ Each cell gives the minimum role: a higher role has the same right. What the mat
 2. The person receives a link valid for 7 days, usable once. Until they accept, you can Resend or Cancel.
 3. Without an account, they create it from the link: it is active right away, no waiting list. With an account, they sign in with the invited address and accept.
 
-Choose a person’s projects right in the invitation (optional; without a project, they see nothing), “Projects” on their row changes them later; the ⋯ menu of a project › Members shows who has access, with which role and where it comes from, and an Admin changes a role there. The banner at the top of poad.io shows a pending invitation; once closed, the bell keeps it.
+Choose a person’s projects right in the invitation (optional; without a project, they see nothing), “Projects” on their row changes them later; the ⋯ menu of a project › Members shows who has access, with which role and where it comes from, and an Admin changes a role there. The project console has the same view (Members, in Settings); from the AI: project_members_list, project_member_role_set (confirmation required). The banner at the top of poad.io shows a pending invitation; once closed, the bell keeps it.
 
 ## Remove someone
 

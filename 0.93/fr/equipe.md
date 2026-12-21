@@ -42,7 +42,7 @@ Chaque case donne le rôle minimum : un rôle plus haut a le même droit. Ce que
 2. La personne reçoit un lien valable 7 jours, utilisable une seule fois. Tant qu’elle n’a pas accepté, tu peux Renvoyer ou Annuler.
 3. Sans compte, elle le crée depuis le lien : il est actif tout de suite, sans liste d’attente. Avec un compte, elle se connecte avec l’adresse invitée et accepte.
 
-Choisis les projets d’une personne dès l’invitation (facultatif ; sans projet, elle ne voit rien), « Projets » sur sa ligne les change ensuite ; menu ⋯ d’un projet › Membres montre qui a accès, avec quel rôle et d’où il vient, et un Admin y change un rôle. Le bandeau en haut de poad.io montre une invitation en attente ; fermé, la cloche la garde.
+Choisis les projets d’une personne dès l’invitation (facultatif ; sans projet, elle ne voit rien), « Projets » sur sa ligne les change ensuite ; menu ⋯ d’un projet › Membres montre qui a accès, avec quel rôle et d’où il vient, et un Admin y change un rôle. La console du projet a la même vue (Membres, dans les Réglages) ; depuis l’IA : project_members_list, project_member_role_set (confirmation exigée). Le bandeau en haut de poad.io montre une invitation en attente ; fermé, la cloche la garde.
 
 ## Retirer quelqu’un
 
