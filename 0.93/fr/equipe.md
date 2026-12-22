@@ -27,7 +27,7 @@ Le moindre privilège : donne le rôle le plus bas qui suffit. La même règle s
 | Environnements : créer, supprimer, mettre en pause, reprendre, renommer, recloner, mettre à jour l’engine | Mainteneur | Mainteneur |
 | Mise en ligne : approuver, planifier, annuler, revenir en arrière, redéployer (par défaut, voir plus bas) | Mainteneur | Mainteneur |
 | Réglages du projet : nom, options, pause, infrastructure, version | Mainteneur | Mainteneur |
-| Supprimer ou déplacer le projet, relier une forge (GitHub…), révoquer un poste, membres du projet | Admin | Admin |
+| Supprimer ou déplacer le projet, relier une forge (GitHub, GitLab), révoquer un poste, membres du projet | Admin | Admin |
 
 Chaque case donne le rôle minimum : un rôle plus haut a le même droit. Ce que la matrice ne nomme pas est réservé à l’Admin du projet.
 

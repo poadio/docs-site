@@ -280,6 +280,36 @@ poad deploy --approve 3f2a9c1 --upgrade             # depuis l’attente : mettr
 - **Branches** : limiter le push à certaines branches (`dev`, `feature/*`).
 - Mets le jeton dans un secret de la CI, jamais dans un fichier du dépôt.
 
+## Relier GitHub ou GitLab
+
+Dans **Livraison › Git**, la carte **Code du projet** relie le projet hébergé à un dépôt GitHub ou GitLab. La forge fait foi : tu pousses sur elle, chaque push y déploie, et le dépôt de poad.io devient un miroir en lecture seule. poad.io affiche l’état du déploiement sur le commit. **Détacher** ramène l’historique dans le dépôt de poad.io ; le dépôt de la forge reste tel quel. Relier et détacher : Admin du projet, depuis la console de la production.
+
+- **Connecter GitHub** : installe l’application poad sur ton compte ou ton organisation, puis choisis un dépôt. **Ajouter un dépôt** ouvre GitHub pour en donner d’autres ; la liste se met à jour à ton retour.
+- **Connecter GitLab** (gitlab.com, ouvert à tous) : tu autorises poad sur GitLab, puis tu choisis un dépôt où tu es Mainteneur. **Nouveau dépôt** en crée un, privé, dans un de tes espaces (ton compte ou un groupe).
+- Tout l’historique du projet part vers le dépôt choisi, qui doit être vide ou avoir le même historique. poad.io pose lui-même le webhook sur le dépôt : un push, une branche créée ou supprimée sont suivis.
+
+### GitLab auto-hébergé (Équipe)
+
+Une organisation **Équipe** peut relier ses projets à son propre GitLab, en plus de gitlab.com. Ailleurs, c’est refusé. Le Propriétaire ou un Admin de l’organisation le déclare une fois, sur poad.io : page de l’organisation, bouton **GitLab**.
+
+1. Sur ton GitLab : **Admin › Applications** (ou les applications du groupe), une application **Confidentielle**, adresse de redirection `https://api.poad.io/forge/v1/gitlab/callback`, portée `api` seulement.
+2. Sur poad.io : l’adresse de l’instance (`https://gitlab.example.com`), l’Application ID et le secret. Le secret est gardé chiffré et n’est jamais réaffiché ; laisse le champ vide pour garder l’actuel.
+3. **Tester** : poad.io vérifie que l’adresse répond comme un GitLab et que l’identifiant et le secret sont acceptés.
+4. Webhooks : rien à créer, poad.io les pose sur chaque dépôt relié, vers `https://api.poad.io/forge/v1/gitlab/webhook`. Ton GitLab doit pouvoir joindre cette adresse (autorise-la si les requêtes sortantes sont filtrées).
+
+Dans la console, **Connecter GitLab** propose alors gitlab.com ou ton instance.
+
+### Reconnecter
+
+Si l’accès à GitLab est retiré (autorisation révoquée, personne partie, application supprimée), la liaison passe en **Erreur** avec la raison. **Reconnecter** te fait autoriser poad de nouveau et la liaison reprend ; sinon, **Détacher**. Le jeton de la liaison est renouvelé tout seul, tant que l’accès tient.
+
+### Limites
+
+- poad.io doit joindre ton GitLab en HTTPS, à une adresse publique. Une adresse privée, la boucle locale ou un service interne est refusée (« adresse refusée »), à la déclaration comme à chaque appel.
+- Une instance par organisation. Changer son adresse ou la retirer demande d’abord de détacher les projets qui y sont reliés.
+- Déplacer un projet relié à l’instance vers une autre organisation : détache-le d’abord. Une liaison à gitlab.com suit le projet.
+- Une organisation qui quitte l’offre Équipe garde ses liaisons existantes, synchronisées ; en relier une nouvelle, ou reconnecter, est refusé.
+
 ## Postes liés et « poussé par »
 
 Chaque `poad link` (et `poad cloud create` qui lie le dossier) enregistre le poste sur poad.io : le compte de `poad login`, le nom de la machine, son système, la version du CLI et la date. Un poste n’apparaît qu’une fois : le relier de nouveau le met à jour, `poad unlink` le marque délié. Ni chemin de dossier, ni autre donnée personnelle.
