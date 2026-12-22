@@ -290,7 +290,7 @@ grant select on public.clients_lecture to authenticated;
 > **Le mot de passe dans la base**
 > PostgreSQL garde le mot de passe du user mapping dans son catalogue : une sauvegarde complète de la base (pg_dump) l’emporte. Donne à cet utilisateur distant le seul droit de lecture des tables liées.
 
-Dans les journaux, chaque création, test, refus et retrait porte l’attribut `source_name` : `poad logs meta source=clients`. Le bouton « Tester la connexion » de l’écran Sources refait la vérification de l’adresse et lit une ligne ; `poad source test clients` fait de même.
+Dans les journaux, chaque création, test, refus et retrait porte l’attribut `source_name` : `poad logs meta source=clients`. Le bouton « Tester la connexion » de l’écran Sources refait la vérification de l’adresse et lit une ligne ; `poad source test clients` fait de même. MySQL, Oracle, SQL Server, un fichier SQLite du Stockage et l’écriture autorisée : voir [Bases externes](https://docs.poad.io/0.93/fr/base-de-donnees/bases-externes/).
 
 ## Tables distantes (fichier)
 

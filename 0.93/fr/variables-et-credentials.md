@@ -121,7 +121,7 @@ Une connexion dont le type sait lire en table (Airtable, Notion, NocoDB, Calendl
 | Direct | Table étrangère : rien n’est copié, hors quota. Chaque requête lit l’API par la sortie de l’engine ; les filtres simples que le type sait traduire sont transmis à l’API. |
 | Synchronisé | Copie relue périodiquement par un flow (toutes les heures par défaut) ; elle compte dans le quota du projet et demande une clé. |
 
-Une connexion Postgres mène à l’assistant de table liée, prérempli. La table liée MySQL arrive avec poad 0.70.
+Une connexion Postgres mène à l’assistant de table liée, prérempli. MySQL, Oracle, SQL Server et SQLite ont aussi leurs tables liées : voir Bases externes.
 
 ## Qui peut les modifier
 

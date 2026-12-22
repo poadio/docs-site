@@ -121,7 +121,7 @@ A connection whose type can read as a table (Airtable, Notion, NocoDB, Calendly,
 | Direct | Foreign table: nothing is copied, outside the quota. Each query reads the API through the engine egress; simple filters that the type can translate are passed on to the API. |
 | Synchronized | Copy refreshed periodically by a flow (every hour by default); it counts toward the project quota and requires a key. |
 
-A Postgres connection leads to the linked table wizard, prefilled. The MySQL linked table arrives with poad 0.70.
+A Postgres connection leads to the linked table wizard, prefilled. MySQL, Oracle, SQL Server and SQLite have linked tables too: see External databases.
 
 ## Who can change them
 

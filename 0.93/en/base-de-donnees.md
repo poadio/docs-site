@@ -290,7 +290,7 @@ grant select on public.clients_lecture to authenticated;
 > **The password in the database**
 > PostgreSQL keeps the user mapping’s password in its catalog: a full database backup (pg_dump) includes it. Give this remote user only the right to read the linked tables.
 
-In the logs, every creation, test, refusal and removal carries the `source_name` attribute: `poad logs meta source=clients`. The “Test the connection” button in the Sources screen re-runs the address check and reads one row; `poad source test clients` does the same.
+In the logs, every creation, test, refusal and removal carries the `source_name` attribute: `poad logs meta source=clients`. The “Test the connection” button in the Sources screen re-runs the address check and reads one row; `poad source test clients` does the same. MySQL, Oracle, SQL Server, a SQLite file from the Storage and allowed writes: see [External databases](https://docs.poad.io/0.93/en/base-de-donnees/bases-externes/).
 
 ## Remote tables (file)
 
