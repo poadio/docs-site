@@ -27,7 +27,7 @@ Least privilege: give the lowest role that is enough. The same rule applies ever
 | Environments: create, delete, pause, resume, rename, re-clone, update the engine | Maintainer | Maintainer |
 | Release: approve, schedule, cancel, roll back, redeploy (by default, see below) | Maintainer | Maintainer |
 | Project settings: name, options, pause, infrastructure, version | Maintainer | Maintainer |
-| Delete or move the project, link a forge (GitHub, GitLab), revoke a device, project members | Admin | Admin |
+| Delete or move the project, link a forge (GitHub, GitLab, Bitbucket), revoke a device, project members | Admin | Admin |
 
 Each cell gives the minimum role: a higher role has the same right. What the matrix does not name is reserved to the project Admin.
 

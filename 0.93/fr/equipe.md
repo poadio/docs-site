@@ -27,7 +27,7 @@ Le moindre privilège : donne le rôle le plus bas qui suffit. La même règle s
 | Environnements : créer, supprimer, mettre en pause, reprendre, renommer, recloner, mettre à jour l’engine | Mainteneur | Mainteneur |
 | Mise en ligne : approuver, planifier, annuler, revenir en arrière, redéployer (par défaut, voir plus bas) | Mainteneur | Mainteneur |
 | Réglages du projet : nom, options, pause, infrastructure, version | Mainteneur | Mainteneur |
-| Supprimer ou déplacer le projet, relier une forge (GitHub, GitLab), révoquer un poste, membres du projet | Admin | Admin |
+| Supprimer ou déplacer le projet, relier une forge (GitHub, GitLab, Bitbucket), révoquer un poste, membres du projet | Admin | Admin |
 
 Chaque case donne le rôle minimum : un rôle plus haut a le même droit. Ce que la matrice ne nomme pas est réservé à l’Admin du projet.
 
@@ -94,7 +94,7 @@ Deux droits par projet, donnés à des personnes ou à des équipes. Par défaut
 Une casquette s’ajoute au rôle d’une personne sur un projet ; elle ne donne **aucun droit technique**. Un Admin du projet les attribue dans Git › Dépôt › Casquettes (organisations Équipe).
 
 - **Product Owner** : priorise et accepte. Son **OK** peut être exigé avant une mise en ligne : réglage « OK exigé » pour tout le projet, avec une exception par environnement (Exigé, Pas exigé, Comme le projet).
-- Exigé et pas encore donné : le GO (Déployer, Planifier) est refusé (`po_ok_required`). Le Product Owner clique **Accepter** sur le déploiement en attente (Git › Déploiements) ; ensuite le Responsable des mises en ligne donne le GO.
+- Exigé et pas encore donné : le GO (Déployer, Programmer) est refusé (`po_ok_required`). Le Product Owner clique **Accepter** sur le déploiement en attente (Git › Déploiements) ; ensuite le Responsable des mises en ligne donne le GO.
 - **Scrum Master** : anime les sprints, aucun droit technique.
 
 > poad n’a pas encore de module de tâches ni de sprints : les casquettes s’affichent et l’OK du Product Owner peut être exigé, rien de plus pour l’instant.

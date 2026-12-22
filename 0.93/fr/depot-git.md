@@ -122,7 +122,7 @@ poad restore --before-upgrade                   # la base d’avant la dernière
 
 - **Automatique** : il se met à jour dès que sa branche avance (push ou fusion), si les contrôles de mise en production passent. C’est le réglage par défaut des environnements de travail (Recette, Démo…).
 - **À la demande** : un push ou une fusion range le code, mais l’environnement garde sa version. Sa carte affiche « N changements en attente » (par exemple « main a avancé de 2 fusions : carte-gares, fix-legende »). C’est le réglage par défaut de la production.
-- **Mettre à jour** ouvre un dialogue : ce qui change, objet par objet, les contrôles de mise en production (un point « Bloque » empêche le geste) et l’approbation de l’environnement, puis **Mettre à jour** ou **Planifier** (date et heure). L’approbation et la planification décrites plus bas s’appliquent à ce geste.
+- **Mettre à jour** ouvre un dialogue : ce qui change, objet par objet, les contrôles de mise en production (un point « Bloque » empêche le geste) et l’approbation de l’environnement, puis **Mettre à jour** ou **Programmer** (date et heure). L’approbation et la planification décrites plus bas s’appliquent à ce geste.
 - **Versions servies** : chaque version qu’a servie l’environnement, avec **Revenir à cette version**. Seul le code revient : aucune migration n’est défaite.
 - Dans **Git › Fusionner**, sous la cible, une ligne par environnement : « Recette (automatique) se met à jour », « Production (à la demande) ne change pas : N changements l’attendront ».
 - Les assistants (MCP) règlent le mode avec `env_update_mode`, lisent ce qui attend avec `env_updates` et mettent à jour avec `env_update` (`at` pour planifier, `sha` pour revenir à une version).
@@ -177,7 +177,7 @@ poad env pause             # la Production (confirmation demandée)
 Un push sur une branche reliée met à jour les environnements qui la suivent en automatique ; une mise à jour à la demande passe par les mêmes règles. Avec le réglage **Approbation** d’un environnement (engine 0.93.21+), le push **garde le commit sans le déployer** : il passe **En attente**, et une personne habilitée le déploie ou le planifie, par exemple pour une fenêtre de mise en production. Tant que l’organisation et les rôles n’existent pas, c’est le propriétaire du projet qui approuve.
 
 - Réglage : **Livraison › Git**, interrupteur **Approbation** de l’environnement, ou `poad env approval prod on` (`off` pour revenir au déploiement à chaque push ; sans argument, le réglage de chaque environnement).
-- Sur le commit, dans **Livraison › Git** et dans le graphe : pastille **En attente** ou **Planifié** (la date dans la bulle), et trois actions : **Déployer** (maintenant, tout ou rien comme un push), **Planifier** (date et heure), **Annuler** (le commit reste dans le dépôt, l’environnement garde ce qu’il sert).
+- Sur le commit, dans **Livraison › Git** et dans le graphe : pastille **En attente** ou **Planifié** (la date dans la bulle), et trois actions : **Déployer** (maintenant, tout ou rien comme un push), **Programmer** (date et heure), **Annuler** (le commit reste dans le dépôt, l’environnement garde ce qu’il sert).
 - La planification est tenue par poad.io : elle part à l’heure dite même si personne n’est connecté, et survit à un redémarrage. Un seul déploiement à la fois par environnement ; une nouvelle planification d’un environnement remplace la précédente.
 - Un nouveau push mis en attente remplace l’attente non planifiée précédente du même environnement (elle est annulée, raison `superseded`).
 - Toujours : sauvegarde avant les migrations de la production, statut sur le commit, retour au déploiement précédent.
@@ -200,8 +200,8 @@ Avant de mettre un projet en production, poad vérifie qu’il n’utilise plus 
 ### Où ils s’affichent
 
 - **Git › Fusionner** vers la production : sous « Avant d’envoyer », la liste des points bloquants et à voir.
-- **Déploiement en attente** (Git › Historique, carte « En attente ») : les points juste au-dessus de **Déployer** et **Planifier**. Un point « Bloque » grise ces boutons et dit pourquoi, avec le lien pour régler.
-- **Environnements › Mettre à jour** la production : les mêmes points ; « Bloque » empêche **Mettre à jour** et **Planifier**.
+- **Déploiement en attente** (Git › Historique, carte « En attente ») : les points juste au-dessus de **Déployer** et **Programmer**. Un point « Bloque » grise ces boutons et dit pourquoi, avec le lien pour régler.
+- **Environnements › Mettre à jour** la production : les mêmes points ; « Bloque » empêche **Mettre à jour** et **Programmer**.
 - **Partout ailleurs** (MCP `git_deploy_approve` et `git_env_update`, `poad deploy --approve`, avec ou sans `--at`) : approuver, planifier ou mettre à jour la production est refusé tant qu’un point bloque, avec les mêmes points.
 - Terminal : `poad deploy` et `poad push` vers la production les lisent sur le commit avant tout envoi ; un point « Bloque » refuse, rien n’est poussé (`--dry-run` les montre seulement ; `--json` : `release_checks`).
 - Assistants : l’outil MCP `release_checks` (`enforced`, `enforcement`, `strict` sur chaque point).
@@ -261,7 +261,7 @@ Les anciens liens vers l’écran « Avant la mise en production » mènent ici,
 La ligne `engine = "x.y.z"` en tête de `poad/config.toml` voyage avec le code. C’est la seule ligne de ce fichier que poad.io lit au déploiement : le reste de `config.toml` n’est pas déployé tel quel.
 
 - **poad.io → local, automatique.** Une mise à jour d’engine faite sur poad.io (console, Paramètres) écrit un commit `engine x.y.z` sur la branche de l’environnement, à ton nom. Après `git pull poad main`, `poad start` le suit : sauvegarde d’abord, et une question pour une nouvelle version mineure.
-- **Local → poad.io, jamais en douce.** Un push dont l’engine est plus récent que celui de l’environnement est gardé mais **pas déployé** : **En attente : engine**. Le terminal le dit (`poad.io est en 0.93.18, ce commit demande 0.93.21 : pas déployé.`) avec les commandes. Actions : **Mettre à jour** (sauvegarde, mise à jour de l’engine, puis le déploiement ; rien n’est déployé si la mise à jour échoue), **Planifier**, **Annuler**.
+- **Local → poad.io, jamais en douce.** Un push dont l’engine est plus récent que celui de l’environnement est gardé mais **pas déployé** : **En attente : engine**. Le terminal le dit (`poad.io est en 0.93.18, ce commit demande 0.93.21 : pas déployé.`) avec les commandes. Actions : **Mettre à jour** (sauvegarde, mise à jour de l’engine, puis le déploiement ; rien n’est déployé si la mise à jour échoue), **Programmer**, **Annuler**.
 - `poad deploy` le voit **avant** de pousser et demande : « Mettre à jour puis déployer · Planifier · Annuler » (`--upgrade-engine` ou `--at <date>` sans question).
 - Un push qui **descend** la ligne `engine` sous celle de l’environnement est refusé, avec quoi faire : récupérer le commit `engine x.y.z` de poad.io (`git pull poad main`). Une ligne simplement en retard que le push ne change pas (projet d’avant ce commit) est déployée avec un avertissement (`engine_line_behind`) : `git pull poad`, ou `engine = "x.y.z"`, pour les aligner. Aucun de ces contrôles tant que l’engine de l’environnement est antérieur à 0.93.21.
 
@@ -280,12 +280,13 @@ poad deploy --approve 3f2a9c1 --upgrade             # depuis l’attente : mettr
 - **Branches** : limiter le push à certaines branches (`dev`, `feature/*`).
 - Mets le jeton dans un secret de la CI, jamais dans un fichier du dépôt.
 
-## Relier GitHub ou GitLab
+## Relier GitHub, GitLab ou Bitbucket
 
-Dans **Livraison › Git**, la carte **Code du projet** relie le projet hébergé à un dépôt GitHub ou GitLab. La forge fait foi : tu pousses sur elle, chaque push y déploie, et le dépôt de poad.io devient un miroir en lecture seule. poad.io affiche l’état du déploiement sur le commit. **Détacher** ramène l’historique dans le dépôt de poad.io ; le dépôt de la forge reste tel quel. Relier et détacher : Admin du projet, depuis la console de la production.
+Dans **Livraison › Git**, la carte **Code du projet** relie le projet hébergé à un dépôt GitHub, GitLab ou Bitbucket. La forge fait foi : tu pousses sur elle, chaque push y déploie, et le dépôt de poad.io devient un miroir en lecture seule. poad.io affiche l’état du déploiement sur le commit. **Détacher** ramène l’historique dans le dépôt de poad.io ; le dépôt de la forge reste tel quel. Relier et détacher : Admin du projet, depuis la console de la production.
 
 - **Connecter GitHub** : installe l’application poad sur ton compte ou ton organisation, puis choisis un dépôt. **Ajouter un dépôt** ouvre GitHub pour en donner d’autres ; la liste se met à jour à ton retour.
 - **Connecter GitLab** (gitlab.com, ouvert à tous) : tu autorises poad sur GitLab, puis tu choisis un dépôt où tu es Mainteneur. **Nouveau dépôt** en crée un, privé, dans un de tes espaces (ton compte ou un groupe).
+- **Connecter Bitbucket** (bitbucket.org, ouvert à tous) : tu autorises poad sur Bitbucket, puis tu choisis un dépôt dont tu es administrateur (il le faut pour le webhook). **Nouveau dépôt** en crée un, privé, dans un de tes workspaces ; Bitbucket le range dans le projet par défaut du workspace. Bitbucket Data Center (auto-hébergé) n’est pas proposé.
 - Tout l’historique du projet part vers le dépôt choisi, qui doit être vide ou avoir le même historique. poad.io pose lui-même le webhook sur le dépôt : un push, une branche créée ou supprimée sont suivis.
 
 ### GitLab auto-hébergé (Équipe)
@@ -301,7 +302,7 @@ Dans la console, **Connecter GitLab** propose alors gitlab.com ou ton instance.
 
 ### Reconnecter
 
-Si l’accès à GitLab est retiré (autorisation révoquée, personne partie, application supprimée), la liaison passe en **Erreur** avec la raison. **Reconnecter** te fait autoriser poad de nouveau et la liaison reprend ; sinon, **Détacher**. Le jeton de la liaison est renouvelé tout seul, tant que l’accès tient.
+Si l’accès à GitLab ou à Bitbucket est retiré (autorisation révoquée, personne partie, application supprimée), la liaison passe en **Erreur** avec la raison. **Reconnecter** te fait autoriser poad de nouveau et la liaison reprend ; sinon, **Détacher**. Le jeton de la liaison est renouvelé tout seul, tant que l’accès tient.
 
 ### Limites
 
@@ -309,6 +310,7 @@ Si l’accès à GitLab est retiré (autorisation révoquée, personne partie, a
 - Une instance par organisation. Changer son adresse ou la retirer demande d’abord de détacher les projets qui y sont reliés.
 - Déplacer un projet relié à l’instance vers une autre organisation : détache-le d’abord. Une liaison à gitlab.com suit le projet.
 - Une organisation qui quitte l’offre Équipe garde ses liaisons existantes, synchronisées ; en relier une nouvelle, ou reconnecter, est refusé.
+- Bitbucket : détacher retire le webhook ; Bitbucket ne permet pas à poad de révoquer son accès, retire-le toi-même si tu veux (réglages Bitbucket › App authorizations).
 
 ## Postes liés et « poussé par »
 

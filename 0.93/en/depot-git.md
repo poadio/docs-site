@@ -280,12 +280,13 @@ poad deploy --approve 3f2a9c1 --upgrade             # from the wait: update, the
 - **Branches**: limit pushes to some branches (`dev`, `feature/*`).
 - Put the token in a CI secret, never in a file of the repository.
 
-## Link GitHub or GitLab
+## Link GitHub, GitLab or Bitbucket
 
-In **Delivery › Git**, the **Project code** card links the hosted project to a GitHub or GitLab repository. The forge is the source of truth: you push to it, every push there deploys, and the poad.io repository becomes a read-only mirror. poad.io shows the deployment status on the commit. **Disconnect** brings the history back into the poad.io repository; the forge repository stays as it is. Linking and detaching: project Admin, from the production console.
+In **Delivery › Git**, the **Project code** card links the hosted project to a GitHub, GitLab or Bitbucket repository. The forge is the source of truth: you push to it, every push there deploys, and the poad.io repository becomes a read-only mirror. poad.io shows the deployment status on the commit. **Disconnect** brings the history back into the poad.io repository; the forge repository stays as it is. Linking and detaching: project Admin, from the production console.
 
 - **Connect GitHub**: install the poad app on your account or organization, then pick a repository. **Add a repository** opens GitHub to grant more; the list updates when you come back.
 - **Connect GitLab** (gitlab.com, open to everyone): you authorize poad on GitLab, then pick a repository where you are Maintainer. **New repository** creates one, private, in one of your namespaces (your account or a group).
+- **Connect Bitbucket** (bitbucket.org, open to everyone): you authorize poad on Bitbucket, then pick a repository you are admin of (needed for the webhook). **New repository** creates one, private, in one of your workspaces; Bitbucket puts it in the workspace default project. Bitbucket Data Center (self-hosted) is not offered.
 - The whole project history goes to the chosen repository, which must be empty or have the same history. poad.io sets the webhook on the repository itself: a push, a branch created or deleted are followed.
 
 ### Self-hosted GitLab (Team)
@@ -301,7 +302,7 @@ In the console, **Connect GitLab** then offers gitlab.com or your instance.
 
 ### Reconnect
 
-If access to GitLab is withdrawn (authorization revoked, person gone, application deleted), the link turns to **Error** with the reason. **Reconnect** has you authorize poad again and the link resumes; otherwise, **Disconnect**. The link token renews by itself as long as access holds.
+If access to GitLab or Bitbucket is withdrawn (authorization revoked, person gone, application deleted), the link turns to **Error** with the reason. **Reconnect** has you authorize poad again and the link resumes; otherwise, **Disconnect**. The link token renews by itself as long as access holds.
 
 ### Limits
 
@@ -309,6 +310,7 @@ If access to GitLab is withdrawn (authorization revoked, person gone, applicatio
 - One instance per organization. Changing its address or removing it first requires disconnecting the projects linked to it.
 - Moving a project linked to the instance to another organization: disconnect it first. A gitlab.com link follows the project.
 - An organization leaving the Team plan keeps its existing links, still synced; linking a new one, or reconnecting, is refused.
+- Bitbucket: detaching removes the webhook; Bitbucket does not let poad revoke its access, remove it yourself if you wish (Bitbucket settings › App authorizations).
 
 ## Linked machines and “pushed by”
 

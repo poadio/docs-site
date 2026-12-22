@@ -70,6 +70,7 @@ Current version: 0.93. Languages: English (/0.93/en/), French (/0.93/fr/).
 - [Team](https://docs.poad.io/0.93/en/equipe.md): Working together: organization roles, project roles, invitations, removal, transfer, teams, protected branches, Integrators and Release managers.
   - [Enterprise SSO](https://docs.poad.io/0.93/en/equipe/sso-entreprise.md): Sign in to poad.io with the company account: verified domain, OpenID Connect or SAML 2.0 provider, required SSO.
 - [poad push and poad pull](https://docs.poad.io/0.93/en/push-pull.md): Code through git, data never: references always, the data set on demand.
+- [Planning](https://docs.poad.io/0.93/en/planifier.md): Agile project management in the poad.io console: items, epics, sprints, stand-up and tracking, with a status that follows git.
 
 ## Démarrer (français)
 
@@ -137,3 +138,4 @@ Current version: 0.93. Languages: English (/0.93/en/), French (/0.93/fr/).
 - [Équipe](https://docs.poad.io/0.93/fr/equipe.md): Travailler à plusieurs : rôles dans l’organisation, rôle par projet, invitations, retrait, transfert, équipes, branches protégées, Intégrateurs et Responsables des mises en ligne.
   - [SSO d’entreprise](https://docs.poad.io/0.93/fr/equipe/sso-entreprise.md): Se connecter à poad.io avec le compte de l’entreprise : domaine vérifié, fournisseur OpenID Connect ou SAML 2.0, SSO exigé.
 - [poad push et poad pull](https://docs.poad.io/0.93/fr/push-pull.md): Le code par git, les données jamais : références toujours, jeu de données à la demande.
+- [Planifier](https://docs.poad.io/0.93/fr/planifier.md): La gestion de projet agile dans la console de poad.io : éléments, epics, sprints, mêlée et suivi, avec un statut qui suit git.

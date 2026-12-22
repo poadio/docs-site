@@ -24,7 +24,7 @@ poad push --env recette --json      # un autre environnement, sortie stable pour
 
 - Le code part par `poad deploy` : git push du commit courant vers le remote `poad` (posé par `poad link`, identifiants de `poad login`), sur la branche de l’environnement. L’environnement se déploie tout ou rien et `poad push` attend son résultat.
 - Refusé avant tout envoi : un dossier qui n’est pas un dépôt git (`git init`), sans remote `poad` (`poad link`), ou avec des modifications non commitées dans `poad/` : commite d’abord, ou `poad push -m "message"` les commite pour toi.
-- Projet relié à GitHub ou GitLab : la forge fait foi, le dépôt de poad.io n’en est que le miroir et refuse un push en disant où pousser. Faites pointer le remote `poad` vers la forge : `poad push` y pousse puis attend que poad.io déploie ce commit.
+- Projet relié à GitHub, GitLab ou Bitbucket : la forge fait foi, le dépôt de poad.io n’en est que le miroir et refuse un push en disant où pousser. Faites pointer le remote `poad` vers la forge : `poad push` y pousse puis attend que poad.io déploie ce commit.
 - Production : confirmation forte (taper l’identifiant du projet ; hors terminal `--yes --confirm <id>`), sauvegarde de sa base avant d’écrire le jeu de données.
 
 ## poad pull

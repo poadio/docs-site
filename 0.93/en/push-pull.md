@@ -24,7 +24,7 @@ poad push --env staging --json      # another environment, stable output for a s
 
 - The code goes through `poad deploy`: git push of the current commit to the `poad` remote (set by `poad link`, credentials of `poad login`), on the branch of the environment. The environment deploys all or nothing and `poad push` waits for the result.
 - Refused before anything is sent: a folder that is not a git repository (`git init`), without a `poad` remote (`poad link`), or with uncommitted changes in `poad/`: commit first, or `poad push -m "message"` commits them for you.
-- Project linked to GitHub or GitLab: the forge holds the code, the poad.io repository is only its mirror and refuses a push, saying where to push. Point the `poad` remote at the forge: `poad push` pushes there, then waits for poad.io to deploy that commit.
+- Project linked to GitHub, GitLab or Bitbucket: the forge holds the code, the poad.io repository is only its mirror and refuses a push, saying where to push. Point the `poad` remote at the forge: `poad push` pushes there, then waits for poad.io to deploy that commit.
 - Production: strong confirmation (type the project id; outside a terminal `--yes --confirm <id>`), backup of its database before the data set is written.
 
 ## poad pull
