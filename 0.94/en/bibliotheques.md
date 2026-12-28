@@ -22,6 +22,33 @@ One line to start: `styles/all.css` gathers the tokens, the base and every compo
 
 To lighten later, import instead `tokens.css`, `base.css`, then the sheet of each component in use (`button.css`, `table.css`…). With Angular, only `tokens.css` and `base.css` need importing: each component’s sheet is bundled at build time.
 
+## Declaring the stores
+
+A store holds the rows of a table and gives them to the components. They are all declared at once: the key is the name of the store, and its table unless another one is written.
+
+```typescript
+import { createClient } from '@poadio/client-js';
+import { storeManager } from '@poadio/data';
+
+const poad = createClient(url, anonKey);
+
+export const stores = storeManager.connect(poad).define({
+  chantiers: { order: ['nom'], pageSize: 20 },
+  chantier: { table: 'chantiers', key: 42, version: 'version' },   // one record of the same table
+  taches: { parent: { store: 'chantier', column: 'chantier_id' } },
+  filtres: { data: { statut: 'en_cours' } },   // local data
+});
+```
+
+Everything else goes through `stores.`: `stores.chantier.set('nom', 'Pont neuf')`, `await stores.chantier.save()`. Keep what `define` returns: it holds your stores, and nothing else. Actions on all of them stay on `storeManager`, such as `storeManager.saveAll()`.
+
+- The key is used everywhere: `stores.chantier`, the bindings `{ store: 'chantier', field: 'nom' }`.
+- A source other than a table: `view`, `rpc`, `fn`, `room` or `data`.
+- `parent` and `dependsOn` take a key of the same object, or the store itself when it comes from elsewhere.
+- `row: {} as Chantier` gives TypeScript the type of the rows.
+
+It is the same description as in the console **designer**, where a store is placed on screen and bound with `{{ chantier.nom }}`. Requires `@poadio/data` 0.2.75 or later. Everything else is on [ui.poad.io](https://ui.poad.io).
+
 ## Engine version
 
 A recent library may call a route that an older engine does not serve. The component then shows “Engine X or later required”, and the browser console says so too. Today, `@poadio/data` 0.2.75 needs **engine 0.93.129 or later**.

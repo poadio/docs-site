@@ -22,6 +22,33 @@ Une seule ligne pour démarrer : `styles/all.css` rassemble les jetons, la base 
 
 Pour alléger ensuite, importez à la place `tokens.css`, `base.css`, puis la feuille de chaque composant employé (`button.css`, `table.css`…). Avec Angular, seuls `tokens.css` et `base.css` sont à importer : la feuille de chaque composant est incluse à la construction.
 
+## Déclarer les stores
+
+Un store garde les lignes d’une table et les donne aux composants. Tous se déclarent en une fois : la clé est le nom du store, et sa table si rien d’autre n’est écrit.
+
+```typescript
+import { createClient } from '@poadio/client-js';
+import { storeManager } from '@poadio/data';
+
+const poad = createClient(url, anonKey);
+
+export const stores = storeManager.connect(poad).define({
+  chantiers: { order: ['nom'], pageSize: 20 },
+  chantier: { table: 'chantiers', key: 42, version: 'version' },   // une fiche de la même table
+  taches: { parent: { store: 'chantier', column: 'chantier_id' } },
+  filtres: { data: { statut: 'en_cours' } },   // données locales
+});
+```
+
+Le reste se fait par `stores.` : `stores.chantier.set('nom', 'Pont neuf')`, `await stores.chantier.save()`. Garde ce que `define` rend : il contient tes stores, et rien d’autre. Les actions sur l’ensemble restent sur `storeManager`, comme `storeManager.saveAll()`.
+
+- La clé sert partout : `stores.chantier`, les liaisons `{ store: 'chantier', field: 'nom' }`.
+- Une autre source que la table : `view`, `rpc`, `fn`, `room` ou `data`.
+- `parent` et `dependsOn` prennent une clé du même objet, ou le store lui-même quand il vient d’ailleurs.
+- `row: {} as Chantier` donne à TypeScript le type des lignes.
+
+C’est la même description que celle du **designer** de la console, où un store se pose à l’écran et se lie par `{{ chantier.nom }}`. Demande `@poadio/data` 0.2.75 ou plus. Tout le reste est sur [ui.poad.io](https://ui.poad.io).
+
 ## Version de l’engine
 
 Une bibliothèque récente peut appeler une route qu’un engine ancien ne sert pas. Le composant affiche alors « Engine X ou plus requis », et la console du navigateur le dit aussi. Aujourd’hui, `@poadio/data` 0.2.75 demande **l’engine 0.93.129 ou plus**.
