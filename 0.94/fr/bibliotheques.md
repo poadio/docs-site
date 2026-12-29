@@ -51,7 +51,7 @@ C’est la même description que celle du **designer** de la console, où un sto
 
 ## Version de l’engine
 
-Une bibliothèque récente peut appeler une route qu’un engine ancien ne sert pas. Le composant affiche alors « Engine X ou plus requis », et la console du navigateur le dit aussi. Aujourd’hui, `@poadio/data` 0.2.75 demande **l’engine 0.93.129 ou plus**.
+Une bibliothèque récente peut appeler une route qu’un engine ancien ne sert pas. Le composant affiche alors « Engine X ou plus requis », et la console du navigateur le dit aussi. Aujourd’hui, `@poadio/data` 0.2.76 demande **l’engine 0.93.129 ou plus**.
 
 ### Par paquet
 

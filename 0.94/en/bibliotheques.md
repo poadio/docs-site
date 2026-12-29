@@ -51,7 +51,7 @@ It is the same description as in the console **designer**, where a store is plac
 
 ## Engine version
 
-A recent library may call a route that an older engine does not serve. The component then shows “Engine X or later required”, and the browser console says so too. Today, `@poadio/data` 0.2.75 needs **engine 0.93.129 or later**.
+A recent library may call a route that an older engine does not serve. The component then shows “Engine X or later required”, and the browser console says so too. Today, `@poadio/data` 0.2.76 needs **engine 0.93.129 or later**.
 
 ### By package
 
